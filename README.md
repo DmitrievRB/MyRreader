@@ -4,7 +4,7 @@
 
 **Кроссплатформенная экосистема для осознанного чтения (Windows + Android): единая библиотека `.fb2` / `.fb2.zip` / `.epub`, мульти-транспортная синхронизация, картотека цитат с локальным анализом и изучение английского в контексте**
 
-[![Release](https://img.shields.io/badge/release-1.2-blue?style=flat-square)](https://github.com/DmitrievRB/MyRreader/releases/tag/release-1.2)
+[![Release](https://img.shields.io/badge/release-1.3-blue?style=flat-square)](https://github.com/DmitrievRB/MyRreader/releases/tag/release-1.3)
 [![Windows](https://img.shields.io/badge/Windows-10%2F11%20(Go%20%2B%20Wails%20v2)-0078D6?style=flat-square&logo=windows)](https://github.com/DmitrievRB/MyRreader/releases)
 [![Android](https://img.shields.io/badge/Android-Kotlin%20%2B%20Compose-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/DmitrievRB/MyRreader/releases)
 [![Storage](https://img.shields.io/badge/SQLite-WAL%20(no%20CGO)-003B57?style=flat-square&logo=sqlite&logoColor=white)](#архитектура-и-структура-проекта)
@@ -207,9 +207,9 @@
 
 ## Быстрый старт
 
-### Вариант 1: Готовые сборки (`release-1.2`)
+### Вариант 1: Готовые сборки (`release-1.3`)
 
-1. Откройте раздел [Releases → release-1.2](https://github.com/DmitrievRB/MyRreader/releases/tag/release-1.2).
+1. Откройте раздел [Releases → release-1.3](https://github.com/DmitrievRB/MyRreader/releases/tag/release-1.3).
 2. **Для Windows:** скачайте портативный архив `.zip`, распакуйте в любую папку и запустите **`MyRreader.exe`**. Все данные хранятся портативно в папке `data/` рядом с программой.
 3. **Для Android:** скачайте и установите **`MyRreader-*.apk`**.
 

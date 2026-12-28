@@ -102,7 +102,7 @@ if (-not (Test-Path $ReleaseOutDir)) {
     New-Item -ItemType Directory -Path $ReleaseOutDir -Force | Out-Null
 }
 
-$ApkDest = Join-Path $ReleaseOutDir "MyRreader-android-v1.0.0.apk"
+$ApkDest = Join-Path $ReleaseOutDir "MyRreader-android-v1.3.0.apk"
 Copy-Item -Path $ApkSource -Destination $ApkDest -Force
 Write-Host "Copied release APK to $ApkDest"
 

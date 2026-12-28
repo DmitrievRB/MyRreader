@@ -1,7 +1,7 @@
 # Текущее состояние проекта
 
-- **Ветка / Статус:** `main` / Завершены этапы **1–15E**, полный сквозной аудит **QA-0 → QA-7** (`release-1.2`) и все этапы **`ADR-012`** (**П1–П4**: ядро профилей, мультипрофильный LAN, Wails API, UI профилей и передача книг).
-- **Последняя проверка:** 2026-12-25 (Этап П4): `scripts/verify.ps1 -SkipAndroid` (`go vet` 0,8 с, `staticcheck` 1,6 с, `go test` 35,3 с — все пакеты PASS, `node --test` 44/44 0,7 с, `npm run build` 1,2 с — `70 modules`, `profilesModal` 12,00 кБ, `index` 363,64 кБ < 500 кБ) — **PASS**.
+- **Ветка / Статус:** `main` / Завершены этапы **1–15E**, полный сквозной аудит **QA-0 → QA-7** (`release-1.2`), все этапы **`ADR-012`** (**П1–П4**) и опубликован релиз **`release-1.3`** (Windows portable + Android `v1.3.0`).
+- **Последняя проверка:** 2026-12-28 (Релиз `release-1.3`): `scripts/verify.ps1 -SkipAndroid` (`go vet` 0,4 с, `staticcheck` 0,4 с, `go test` 6,3 с — все пакеты PASS, `node --test` 44/44 0,6 с, `npm run build` 1,0 с — `70 modules`, `index` 361,81 кБ), `package-windows.ps1` (`MyRreader-portable-windows-amd64.zip`, 13,84 МБ) и `package-android.ps1` (`testDebugUnitTest` + `assembleRelease` + `apksigner v2`, `MyRreader-android-v1.3.0.apk`, 5,46 МБ) — **PASS**.
 
 ## Завершённые этапы
 *(Детализация по каждому этапу вынесена в [CHANGELOG_STAGES.md](CHANGELOG_STAGES.md).)*
@@ -41,6 +41,7 @@
 | Этап П2 | Мультипрофильный LAN (`ADR-012`): общий `directsync_secrets.dpapi` + миграция из `default`, `PairedClient.ProfileID`, роутинг `sync_hub/` с `HubCoordinator` на профиль, автозапуск LAN, фильтрация UI | Завершён |
 | Этап П3 | Wails API профилей (`ADR-012`): `app_profiles.go` (CRUD + защита активного/последнего), `SwitchProfile` (winstate + остановка синков/LAN + WAL + перезапуск `--profile`), `ShareBookToProfile` (копия + дедупликация MD5/SHA-256), тесты | Завершён |
 | Этап П4 | UI профилей (`ADR-012`): обёртки `wailsjs`/`api.js`, компактный переключатель в шапке (`ADR-007`), ленивая модалка управления (`profilesModal.js`, `index` 363,64 кБ), «Поделиться в профиль» (`ShareBookToProfile`) в `libraryBookModal.js`, тесты `profileLogic.test.mjs` | Завершён |
+| Релиз `release-1.3` | Публичный релиз ПК (`MyRreader-portable-windows-amd64.zip`, 13,84 МБ) + Android (`MyRreader-android-v1.3.0.apk`, 5,46 МБ, `versionCode=4`), включает семейные профили (`ADR-012` П1–П4) и очистку модалки Author.Today | Завершён |
 
 ## Следующая задача в очереди
 - **Текущая задача:** Ручная UI-приёмка профилей (`ADR-012`, П1–П4) на ПК (переключение, создание/переименование/удаление, передача книги между профилями) и переход к следующей задаче бэклога: **полное удаление `bookmarks`** (оставить только цитаты с якорями `TextQuoteSelector` на ПК и Android).
