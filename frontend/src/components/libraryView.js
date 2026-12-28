@@ -319,35 +319,9 @@ export function renderLibraryView(root, { onOpenBook, onRefresh, showToast }) {
         renderBookcaseOnly();
     };
 
-    const searchBookOnFlibusta = async ({ author = '', series = '', title = '' } = {}) => {
-        const catalogs = state.opdsCatalogs || [];
-        const flibusta =
-            catalogs.find((c) => c.builtinKey === 'flibusta') ||
-            catalogs.find((c) => /flibusta|флибуст/i.test(`${c.name || ''} ${c.url || ''}`));
-        if (!flibusta) {
-            showToast('OPDS-каталог Флибусты не найден. Добавьте его в «Источники и OPDS».', true);
-            return;
-        }
-        studyMainEl.scrollTo({ top: 0, behavior: 'smooth' });
-        try {
-            const opds = await ensureOpdsModule();
-            await opds.searchFlibustaForBook(
-                flibusta.id,
-                { author, series, title },
-                {
-                    onRenderBookcase: renderBookcaseOnly,
-                    onRenderSidebar: renderSidebarOnly,
-                    showToast,
-                }
-            );
-        } catch (err) {
-            showToast(`Ошибка загрузки OPDS: ${err}`, true);
-        }
-    };
-
     renderContent();
     renderAuthorTodayPanel(rightSidebarEl);
-    wireAuthorTodayPanel(rightSidebarEl, { showToast, onSearchFlibusta: searchBookOnFlibusta });
+    wireAuthorTodayPanel(rightSidebarEl, { showToast });
     ensureAuthorTodayLoaded(rightSidebarEl, { showToast });
     updateArchivistBannerInPlace(state.syncBanner);
 

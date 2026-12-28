@@ -5,15 +5,6 @@ let requestSeq = 0;
 let activeContextCleanup = null;
 let activeModalCleanup = null;
 
-export function extractFlibustaFields(book) {
-    if (!book) return { author: '', series: '', title: '' };
-    const rawAuthor = String(book.author || '').split(',')[0].trim();
-    const author = rawAuthor && rawAuthor !== 'Неизвестный автор' ? rawAuthor : '';
-    const series = String(book.seriesTitle || '').trim();
-    const title = String(book.title || '').trim();
-    return { author, series, title };
-}
-
 export function closeAuthorTodayContextMenu() {
     if (activeContextCleanup) {
         activeContextCleanup();
@@ -254,7 +245,7 @@ export function ensureAuthorTodayLoaded(panelEl, { showToast } = {}) {
     }
 }
 
-export function wireAuthorTodayPanel(panelEl, { showToast, onSearchFlibusta } = {}) {
+export function wireAuthorTodayPanel(panelEl, { showToast } = {}) {
     if (!panelEl) return;
 
     panelEl.addEventListener('contextmenu', (e) => {
@@ -264,7 +255,7 @@ export function wireAuthorTodayPanel(panelEl, { showToast, onSearchFlibusta } = 
         const book = state.authorToday.items.find((b) => Number(b.id) === id);
         if (!book) return;
         e.preventDefault();
-        openAuthorTodayContextMenu(e.clientX, e.clientY, book, { onSearchFlibusta });
+        openAuthorTodayContextMenu(e.clientX, e.clientY, book);
     });
 
     const scrollEl = panelEl.querySelector('.at-scroll');
@@ -361,17 +352,14 @@ export function wireAuthorTodayPanel(panelEl, { showToast, onSearchFlibusta } = 
             const id = Number(card.dataset.atBookId);
             const book = state.authorToday.items.find((b) => Number(b.id) === id);
             if (book) {
-                openAuthorTodayModal(book, { onSearchFlibusta });
+                openAuthorTodayModal(book);
             }
         }
     });
 }
 
-function openAuthorTodayContextMenu(clientX, clientY, book, { onSearchFlibusta } = {}) {
+function openAuthorTodayContextMenu(clientX, clientY, book) {
     closeAuthorTodayContextMenu();
-
-    const { author, series, title } = extractFlibustaFields(book);
-    const routeHint = [author, series || title].filter(Boolean).join(' → ');
 
     const menu = document.createElement('div');
     menu.id = 'at-context-menu';
@@ -379,16 +367,6 @@ function openAuthorTodayContextMenu(clientX, clientY, book, { onSearchFlibusta }
     menu.setAttribute('role', 'menu');
 
     menu.innerHTML = `
-        <button
-            type="button"
-            class="at-context-menu__item at-context-menu__item--primary"
-            data-at-ctx="flibusta"
-            role="menuitem"
-        >
-            <span class="at-context-menu__title">🔎 Найти на Флибусте</span>
-            ${routeHint ? `<span class="at-context-menu__query">${escapeHtml(routeHint)}</span>` : ''}
-        </button>
-        <div class="at-context-menu__sep" role="separator"></div>
         <button type="button" class="at-context-menu__item" data-at-ctx="details" role="menuitem">
             <span class="at-context-menu__title">📜 Подробнее о книге</span>
         </button>
@@ -425,19 +403,15 @@ function openAuthorTodayContextMenu(clientX, clientY, book, { onSearchFlibusta }
         if (!btn) return;
         const action = btn.dataset.atCtx;
         closeAuthorTodayContextMenu();
-        if (action === 'flibusta') {
-            if (onSearchFlibusta) {
-                onSearchFlibusta({ book, author, series, title });
-            }
-        } else if (action === 'details') {
-            openAuthorTodayModal(book, { onSearchFlibusta });
+        if (action === 'details') {
+            openAuthorTodayModal(book);
         } else if (action === 'web' && book.workUrl) {
             api.openExternalURL(book.workUrl);
         }
     });
 }
 
-export function openAuthorTodayModal(book, { onSearchFlibusta } = {}) {
+export function openAuthorTodayModal(book) {
     closeAuthorTodayModal();
 
     const backdrop = document.createElement('div');
@@ -492,11 +466,6 @@ export function openAuthorTodayModal(book, { onSearchFlibusta } = {}) {
             <div class="book-modal__footer at-modal__footer">
                 <button type="button" class="reader-btn" id="at-modal-dismiss">Закрыть</button>
                 <div class="at-modal__footer-actions">
-                    ${
-                        onSearchFlibusta
-                            ? `<button type="button" class="reader-btn" id="at-modal-flibusta">Найти на Флибусте</button>`
-                            : ''
-                    }
                     <button type="button" class="reader-btn reader-btn--primary" id="at-modal-open-web">Открыть на Author.Today ↗</button>
                 </div>
             </div>
@@ -517,13 +486,6 @@ export function openAuthorTodayModal(book, { onSearchFlibusta } = {}) {
 
     backdrop.querySelector('#at-modal-close')?.addEventListener('click', closeAuthorTodayModal);
     backdrop.querySelector('#at-modal-dismiss')?.addEventListener('click', closeAuthorTodayModal);
-    backdrop.querySelector('#at-modal-flibusta')?.addEventListener('click', () => {
-        const { author, series, title } = extractFlibustaFields(book);
-        closeAuthorTodayModal();
-        if (onSearchFlibusta) {
-            onSearchFlibusta({ book, author, series, title });
-        }
-    });
     backdrop.querySelector('#at-modal-open-web')?.addEventListener('click', () => {
         if (book.workUrl) {
             api.openExternalURL(book.workUrl);
