@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Полночный сливово-графитовый фон -->
+    <radialGradient id="bg-midnight-plum" cx="50%" cy="50%" r="68%">
+      <stop offset="0%" stop-color="#1D1426"/>
+      <stop offset="60%" stop-color="#120C19"/>
+      <stop offset="100%" stop-color="#0B0711"/>
+    </radialGradient>
+
+    <!-- Крупное сатиновое золото -->
+    <linearGradient id="monolith-gold-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF6DF"/>
+      <stop offset="42%" stop-color="#FFD66B"/>
+      <stop offset="100%" stop-color="#D19129"/>
+    </linearGradient>
+    <linearGradient id="monolith-gold-r" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFD66B"/>
+      <stop offset="55%" stop-color="#D19129"/>
+      <stop offset="100%" stop-color="#9E5F24"/>
+    </linearGradient>
+    <linearGradient id="chevron-bronze" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5A84A"/>
+      <stop offset="100%" stop-color="#9E5F24"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Полный фон -->
+  <rect width="512" height="512" fill="url(#bg-midnight-plum)"/>
+
+  <!-- 4 широких ступенчатых шеврона-потока со сторон света (внутри safe-zone) -->
+  <!-- Верхний шеврон -->
+  <polyline points="200,148 256,104 312,148"
+            fill="none" stroke="#FFD66B" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Нижний шеврон -->
+  <polyline points="200,364 256,408 312,364"
+            fill="none" stroke="url(#chevron-bronze)" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Левый шеврон -->
+  <polyline points="148,200 104,256 148,312"
+            fill="none" stroke="#FFF6DF" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter" opacity="0.9"/>
+  <!-- Правый шеврон -->
+  <polyline points="364,200 408,256 364,312"
+            fill="none" stroke="#D19129" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"/>
+
+  <!-- 4 крупных угловых ромба-источника (высокая читаемость в 64x64) -->
+  <polygon points="144,126 162,144 144,162 126,144" fill="#FFD66B"/>
+  <polygon points="368,126 386,144 368,162 350,144" fill="#FFF6DF"/>
+  <polygon points="144,350 162,368 144,386 126,368" fill="#FFF6DF"/>
+  <polygon points="368,350 386,368 368,386 350,368" fill="#D19129"/>
+
+  <!-- Крупный бритвенно-чёткий гранёный светоч-кристалл в центре -->
+  <polygon points="256,156 186,256 256,356" fill="url(#monolith-gold-l)"/>
+  <polygon points="256,156 326,256 256,356" fill="url(#monolith-gold-r)"/>
+
+  <!-- Яркое светящееся ядро -->
+  <polygon points="256,204 220,256 256,308 292,256" fill="#FFF6DF"/>
+  <polygon points="256,232 238,256 256,280 274,256" fill="#FFFFFF"/>
+</svg>

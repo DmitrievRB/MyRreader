@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <title>Флибуста (тест)</title>
+  <link rel="self" href="/opds" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="start" href="/opds" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="search" href="/opds/opensearch.xml" type="application/opensearchdescription+xml"/>
+  <link rel="http://opds-spec.org/facet" opds:facetGroup="Формат" title="Все форматы" href="/opds/facets/format" opds:activeFacet="true"/>
+  <link rel="http://opds-spec.org/facet" opds:facetGroup="Формат" title="Только FB2" href="/opds/facets/other"/>
+  <entry>
+    <title>Новые поступления</title>
+    <link rel="subsection" href="/opds/new" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <thr:count>120</thr:count>
+  </entry>
+  <entry>
+    <title>По жанрам</title>
+    <link rel="subsection" href="/opds/genres" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <thr:count>120</thr:count>
+  </entry>
+  <entry>
+    <title>По авторам</title>
+    <link rel="subsection" href="/opds/authors" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <thr:count>120</thr:count>
+  </entry>
+</feed>

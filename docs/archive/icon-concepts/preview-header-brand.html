@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Проект шапки главного окна «Источник» — кабинет архивариуса</title>
+  <style>
+    @font-face {
+      font-family: 'Cormorant Infant';
+      src: url('../../frontend/src/assets/fonts/CormorantInfant%5Bwght%5D.ttf') format('truetype');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Piazzolla';
+      src: url('../../frontend/src/assets/fonts/Piazzolla%5Bopsz,wght%5D.ttf') format('truetype');
+      font-weight: 400 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --font-heading: 'Cormorant Infant', Georgia, serif;
+      --font-body: 'Piazzolla', 'PT Serif', Georgia, serif;
+      --ui-bg: #1A1412;
+      --ui-surface: #281B14;
+      --ui-border: #4A3324;
+      --ui-text: #EFE4D2;
+      --ui-muted: #B9A38D;
+      --ui-accent: #D29A48;
+      --v3-header-top: #42281A;
+      --v3-header-gold: #84633E;
+      --v3-header-text: #ECD4A9;
+      --v3-search-bg: #4B382A;
+      --v3-search-border: #8E6A3D;
+      --v3-select-top: #E4D2B2;
+      --v3-select-bottom: #D5BE97;
+      --v3-select-text: #2B1A0E;
+      --v3-gold-btn-top: #DFAC69;
+      --v3-gold-btn-bottom: #BC7F3C;
+      --v3-gold-btn-text: #24140A;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 20px 56px;
+      font-family: var(--font-body);
+      background: var(--ui-bg);
+      color: var(--ui-text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      margin-bottom: 26px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--ui-border);
+    }
+
+    .page-header h1 {
+      margin: 0 0 6px;
+      font-family: var(--font-heading);
+      font-size: 32px;
+      color: #F3E5CE;
+    }
+
+    .page-header p {
+      margin: 0;
+      color: var(--ui-muted);
+      font-size: 15px;
+    }
+
+    .projects {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .project-card {
+      background: var(--ui-surface);
+      border: 1px solid var(--ui-border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .project-title {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 24px;
+      color: var(--v3-gold-btn-top);
+    }
+
+    .prompt-box {
+      background: #170F0B;
+      border: 1px solid var(--ui-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .prompt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .prompt-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ui-accent);
+    }
+
+    .copy-btn {
+      cursor: pointer;
+      background: transparent;
+      color: var(--ui-muted);
+      border: 1px solid var(--ui-border);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-family: inherit;
+    }
+
+    .copy-btn:hover {
+      color: var(--ui-text);
+      border-color: var(--ui-accent);
+    }
+
+    .prompt-text {
+      margin: 0;
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-size: 12.5px;
+      color: var(--ui-text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Реалистичный макет окна Windows + шапки .library-header */
+    .window-mockup {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #6A4933;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .win-titlebar {
+      height: 30px;
+      background: #1C130E;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      border-bottom: 1px solid #3B2518;
+      font-family: "Segoe UI", sans-serif;
+      font-size: 12px;
+      color: #E7D7BE;
+    }
+
+    .win-titlebar__left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .win-titlebar__icon {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    .win-controls {
+      display: flex;
+      gap: 14px;
+      opacity: 0.65;
+      font-size: 11px;
+    }
+
+    .library-header-sim {
+      display: grid;
+      grid-template-columns: minmax(max-content, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      column-gap: 14px;
+      padding: 10px 20px;
+      background-color: var(--v3-header-top);
+      background-image:
+        linear-gradient(180deg, rgba(66, 40, 26, 0.88) 0%, rgba(34, 19, 11, 0.95) 100%),
+        url('../../frontend/src/assets/images/wood-walnut.jpg');
+      background-size: auto, 360px 360px;
+      border-bottom: 1px solid var(--v3-header-gold);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 224, 174, 0.12),
+        inset 0 -1px 0 rgba(235, 192, 126, 0.18);
+    }
+
+    .brand-slot {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-emblem-36 {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
+    }
+
+    .brand-wordmark {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 31px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      background: linear-gradient(180deg, #FFF3D4 0%, #ECD4A9 48%, #D19744 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
+    }
+
+    .header-actions-sim {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sim-search {
+      background: var(--v3-search-bg);
+      border: 1px solid var(--v3-search-border);
+      color: #CDB79B;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 13px;
+      min-width: 190px;
+    }
+
+    .sim-select {
+      background: linear-gradient(180deg, var(--v3-select-top), var(--v3-select-bottom));
+      color: var(--v3-select-text);
+      border: 1px solid #8A6438;
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .sim-gold-btn {
+      background: linear-gradient(180deg, var(--v3-gold-btn-top), var(--v3-gold-btn-bottom));
+      color: var(--v3-gold-btn-text);
+      border: 1px solid #7A5222;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .header-right-sim {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--v3-header-text);
+      font-size: 12.5px;
+      opacity: 0.9;
+    }
+
+    /* Детальный просмотр эмблемы и масштабов */
+    .detail-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .detail-row {
+        grid-template-columns: 1fr;
+      }
+      .library-header-sim {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .header-right-sim {
+        justify-self: start;
+      }
+    }
+
+    .walnut-swatch {
+      width: 200px;
+      height: 180px;
+      border-radius: 12px;
+      border: 1px solid var(--v3-header-gold);
+      background-color: var(--v3-header-top);
+      background-image:
+        linear-gradient(180deg, rgba(66, 40, 26, 0.88) 0%, rgba(34, 19, 11, 0.95) 100%),
+        url('../../frontend/src/assets/images/wood-walnut.jpg');
+      background-size: auto, 300px 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.55);
+    }
+
+    .walnut-swatch svg {
+      width: 140px;
+      height: 140px;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
+    }
+
+    .scale-checks {
+      background: #1B120D;
+      border: 1px solid var(--ui-border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .scale-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .scale-label {
+      font-size: 12px;
+      color: var(--ui-muted);
+      min-width: 115px;
+    }
+
+    .brand-lockup-36 {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(66, 40, 26, 0.95), rgba(34, 19, 11, 0.98));
+      border: 1px solid var(--v3-header-gold);
+    }
+
+    .brand-lockup-28 {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 7px;
+      background: linear-gradient(180deg, rgba(66, 40, 26, 0.95), rgba(34, 19, 11, 0.98));
+      border: 1px solid var(--v3-header-gold);
+    }
+
+    .summary-box {
+      margin-top: 28px;
+      background: #211610;
+      border: 1px solid var(--v3-header-gold);
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-size: 14.5px;
+    }
+
+    .summary-box h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-heading);
+      font-size: 20px;
+      color: var(--v3-gold-btn-top);
+    }
+
+    .summary-box ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--ui-text);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Проект бренда «Источник» в шапке главного окна</h1>
+      <p>Стилизация загруженных вами эмблем (кристалл-призма + раскрытая книга) под текстуру тёмного ореха, античное золото, пергамент и шрифт Cormorant Infant из утверждённого интерфейса «Кабинет архивариуса».</p>
+    </header>
+
+    <main class="projects">
+      <!-- Проект А -->
+      <section class="project-card">
+        <h2 class="project-title">Проект А — «Золото и пергамент архивариуса»</h2>
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span class="prompt-label">Полный промпт</span>
+            <button class="copy-btn" type="button" data-copy="pa">Копировать промпт</button>
+          </div>
+          <pre class="prompt-text" id="pa">Эмблема бренда «Источник» для шапки главного окна в палитре «Уютный кабинет архивариуса»: гранёный хрустально-шампанский кристалл-призма над симметричной раскрытой книгой с кожаным переплётом цвета тёмного ореха (#42281A) и пергаментными страницами (#E8D5B2). Слева — тёплые золотистые дуги-потоки (#DFAC69) с миниатюрными пергаментными карточками знаний, справа — аккуратные закладки-разделители и строки текста, внизу — бордово-терракотовая шёлковая лента-закладка (#B44332). Прозрачный фон, без внешней рамки и без текста.</pre>
+        </div>
+
+        <div class="window-mockup">
+          <div class="win-titlebar">
+            <div class="win-titlebar__left">
+              <span class="win-titlebar__icon" data-svg="a"></span>
+              <span>Источник</span>
+            </div>
+            <div class="win-controls"><span>─</span><span>□</span><span>✕</span></div>
+          </div>
+          <div class="library-header-sim">
+            <div class="brand-slot">
+              <span class="brand-emblem-36" data-svg="a"></span>
+              <h1 class="brand-wordmark">Источник</h1>
+            </div>
+            <div class="header-actions-sim">
+              <span class="sim-search">Поиск по названию, автору, серии...</span>
+              <span class="sim-select">Все авторы ▾</span>
+              <span class="sim-select">Все серии ▾</span>
+              <span class="sim-gold-btn">+ Добавить книгу</span>
+            </div>
+            <div class="header-right-sim">
+              <span>Google Drive · Синхронизировано</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <div class="walnut-swatch" data-svg="a"></div>
+          <div class="scale-checks">
+            <div class="scale-item">
+              <span class="scale-label">В шапке (38 px):</span>
+              <div class="brand-lockup-36">
+                <span style="width:38px;height:38px;display:inline-block" data-svg="a"></span>
+                <span class="brand-wordmark" style="font-size:30px">Источник</span>
+              </div>
+            </div>
+            <div class="scale-item">
+              <span class="scale-label">Компакт (28 px):</span>
+              <div class="brand-lockup-28">
+                <span style="width:28px;height:28px;display:inline-block" data-svg="a"></span>
+                <span class="brand-wordmark" style="font-size:24px">Источник</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Проект Б -->
+      <section class="project-card">
+        <h2 class="project-title">Проект Б — «Чистый ювелирный знак (лаконичный)»</h2>
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span class="prompt-label">Полный промпт</span>
+            <button class="copy-btn" type="button" data-copy="pb">Копировать промпт</button>
+          </div>
+          <pre class="prompt-text" id="pb">Лаконичный ювелирный знак «Источник» для шапки окна и панели задач в палитре «Кабинет архивариуса»: чёткий гранёный кристалл-призма с толстым золотым контуром (#FFF4D4 / #DFAC69) над упрощённой симметричной раскрытой пергаментной книгой с кожаным переплётом и бордовой лентой-закладкой (#A93B2C). Без мелких летящих элементов, максимальная читаемость в малом размере (28–36 px). Прозрачный фон, без внешней рамки и без текста.</pre>
+        </div>
+
+        <div class="window-mockup">
+          <div class="win-titlebar">
+            <div class="win-titlebar__left">
+              <span class="win-titlebar__icon" data-svg="b"></span>
+              <span>Источник</span>
+            </div>
+            <div class="win-controls"><span>─</span><span>□</span><span>✕</span></div>
+          </div>
+          <div class="library-header-sim">
+            <div class="brand-slot">
+              <span class="brand-emblem-36" data-svg="b"></span>
+              <h1 class="brand-wordmark">Источник</h1>
+            </div>
+            <div class="header-actions-sim">
+              <span class="sim-search">Поиск по названию, автору, серии...</span>
+              <span class="sim-select">Все авторы ▾</span>
+              <span class="sim-select">Все серии ▾</span>
+              <span class="sim-gold-btn">+ Добавить книгу</span>
+            </div>
+            <div class="header-right-sim">
+              <span>Google Drive · Синхронизировано</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <div class="walnut-swatch" data-svg="b"></div>
+          <div class="scale-checks">
+            <div class="scale-item">
+              <span class="scale-label">В шапке (38 px):</span>
+              <div class="brand-lockup-36">
+                <span style="width:38px;height:38px;display:inline-block" data-svg="b"></span>
+                <span class="brand-wordmark" style="font-size:30px">Источник</span>
+              </div>
+            </div>
+            <div class="scale-item">
+              <span class="scale-label">Компакт (28 px):</span>
+              <div class="brand-lockup-28">
+                <span style="width:28px;height:28px;display:inline-block" data-svg="b"></span>
+                <span class="brand-wordmark" style="font-size:24px">Источник</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Проект В -->
+      <section class="project-card">
+        <h2 class="project-title">Проект В — «Янтарь и антикварная бирюзовая патина»</h2>
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span class="prompt-label">Полный промпт</span>
+            <button class="copy-btn" type="button" data-copy="pc">Копировать промпт</button>
+          </div>
+          <pre class="prompt-text" id="pc">Эмблема бренда «Источник» в шапке главного окна, сохраняющая цветовую двойственность исходного образа, но приглушённая под кабинет архивариуса: слева тёплые кораллово-янтарные потоки (#C96A42 / #DFAC69) и карточки, справа — страницы и закладки в благородной приглушённой бирюзовой патине (#6FA097 / #4B7570), в центре — хрустальный кристалл с золотым и патиновым переливом, внизу — бордовая лента-закладка (#B44332). Прозрачный фон, без внешней рамки и без текста.</pre>
+        </div>
+
+        <div class="window-mockup">
+          <div class="win-titlebar">
+            <div class="win-titlebar__left">
+              <span class="win-titlebar__icon" data-svg="c"></span>
+              <span>Источник</span>
+            </div>
+            <div class="win-controls"><span>─</span><span>□</span><span>✕</span></div>
+          </div>
+          <div class="library-header-sim">
+            <div class="brand-slot">
+              <span class="brand-emblem-36" data-svg="c"></span>
+              <h1 class="brand-wordmark">Источник</h1>
+            </div>
+            <div class="header-actions-sim">
+              <span class="sim-search">Поиск по названию, автору, серии...</span>
+              <span class="sim-select">Все авторы ▾</span>
+              <span class="sim-select">Все серии ▾</span>
+              <span class="sim-gold-btn">+ Добавить книгу</span>
+            </div>
+            <div class="header-right-sim">
+              <span>Google Drive · Синхронизировано</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <div class="walnut-swatch" data-svg="c"></div>
+          <div class="scale-checks">
+            <div class="scale-item">
+              <span class="scale-label">В шапке (38 px):</span>
+              <div class="brand-lockup-36">
+                <span style="width:38px;height:38px;display:inline-block" data-svg="c"></span>
+                <span class="brand-wordmark" style="font-size:30px">Источник</span>
+              </div>
+            </div>
+            <div class="scale-item">
+              <span class="scale-label">Компакт (28 px):</span>
+              <div class="brand-lockup-28">
+                <span style="width:28px;height:28px;display:inline-block" data-svg="c"></span>
+                <span class="brand-wordmark" style="font-size:24px">Источник</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="summary-box">
+      <h3>Как распределятся ассеты после вашего утверждения</h3>
+      <ul>
+        <li><strong>Левый верхний угол рамки окна Windows и панель задач:</strong> загруженные вами 3D-эмблемы (детальная для крупного размера и лаконичная для 16–32 px), собранные в <code>build/windows/icon.ico</code>.</li>
+        <li><strong>Шапка главного окна (<code>.library-header__left</code>):</strong> выбранный вами стилизованный вариант эмблемы + слово <strong>«Источник»</strong> шрифтом <em>Cormorant Infant</em> с золотым градиентом на фоне тёмного ореха.</li>
+        <li><strong>Заголовок окна (<code>wails.json</code>, <code>main.go</code>, <code>index.html</code>) и Android-название:</strong> «Источник» (папка проекта и внутренний репозиторий остаются <code>MyRreader</code>).</li>
+      </ul>
+    </aside>
+  </div>
+
+  <script>
+    const SVGS = {
+      a: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+        <defs>
+          <radialGradient id="__P__a-glow" cx="50%" cy="44%" r="48%">
+            <stop offset="0%" stop-color="#FFF3CF" stop-opacity="0.72"/>
+            <stop offset="48%" stop-color="#DFAC69" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#DFAC69" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="__P__a-stream" x1="0%" y1="30%" x2="100%" y2="70%">
+            <stop offset="0%" stop-color="#BC7F3C" stop-opacity="0.1"/>
+            <stop offset="45%" stop-color="#DFAC69" stop-opacity="0.75"/>
+            <stop offset="100%" stop-color="#FFF3CF" stop-opacity="0.95"/>
+          </linearGradient>
+          <linearGradient id="__P__a-cover" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#553D2D"/>
+            <stop offset="55%" stop-color="#42281A"/>
+            <stop offset="100%" stop-color="#2F1C11"/>
+          </linearGradient>
+          <linearGradient id="__P__a-page-l" x1="0%" y1="0%" x2="100%" y2="20%">
+            <stop offset="0%" stop-color="#DFAC69"/>
+            <stop offset="40%" stop-color="#E8D5B2"/>
+            <stop offset="100%" stop-color="#C8A26E"/>
+          </linearGradient>
+          <linearGradient id="__P__a-page-r" x1="100%" y1="0%" x2="0%" y2="20%">
+            <stop offset="0%" stop-color="#DEC195"/>
+            <stop offset="55%" stop-color="#E8D5B2"/>
+            <stop offset="100%" stop-color="#B9905C"/>
+          </linearGradient>
+          <linearGradient id="__P__a-facet-tl" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFDF5"/>
+            <stop offset="100%" stop-color="#F7DFAC"/>
+          </linearGradient>
+          <linearGradient id="__P__a-facet-tr" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFF3CF"/>
+            <stop offset="100%" stop-color="#DFAC69"/>
+          </linearGradient>
+          <linearGradient id="__P__a-facet-bl" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#BC7F3C"/>
+            <stop offset="100%" stop-color="#F3D69B"/>
+          </linearGradient>
+          <linearGradient id="__P__a-facet-br" x1="100%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#8A5922"/>
+            <stop offset="100%" stop-color="#D29A48"/>
+          </linearGradient>
+          <linearGradient id="__P__a-ribbon" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#C9523F"/>
+            <stop offset="100%" stop-color="#8A2A1E"/>
+          </linearGradient>
+        </defs>
+        <circle cx="128" cy="112" r="92" fill="url(#__P__a-glow)"/>
+        <path d="M 22 76 C 54 72, 82 90, 114 108" fill="none" stroke="url(#__P__a-stream)" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M 16 106 C 50 100, 82 110, 114 114" fill="none" stroke="url(#__P__a-stream)" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M 28 134 C 60 128, 86 124, 116 120" fill="none" stroke="url(#__P__a-stream)" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="34" y="64" width="16" height="12" rx="2" transform="rotate(-12 42 70)" fill="#E8D5B2" stroke="#BC7F3C" stroke-width="1"/>
+        <rect x="58" y="84" width="14" height="11" rx="2" transform="rotate(8 65 89)" fill="#FFF3CF" stroke="#BC7F3C" stroke-width="1"/>
+        <rect x="28" y="114" width="15" height="11" rx="2" transform="rotate(-6 35 119)" fill="#DEC195" stroke="#8A653E" stroke-width="1"/>
+        <circle cx="48" cy="96" r="2.2" fill="#FFF3CF"/>
+        <circle cx="76" cy="76" r="1.8" fill="#DFAC69"/>
+        <path d="M 38 152 C 74 142, 106 148, 128 164 C 150 148, 182 142, 218 152 L 210 194 C 176 184, 148 190, 128 204 C 108 190, 80 184, 46 194 Z" fill="url(#__P__a-cover)" stroke="#84633E" stroke-width="2"/>
+        <rect x="208" y="144" width="10" height="12" rx="2" fill="#DFAC69" stroke="#6A4933" stroke-width="1"/>
+        <rect x="212" y="158" width="10" height="12" rx="2" fill="#B44332" stroke="#6A4933" stroke-width="1"/>
+        <rect x="209" y="172" width="10" height="12" rx="2" fill="#8A653E" stroke="#42281A" stroke-width="1"/>
+        <path d="M 46 146 C 78 136, 108 144, 127 162 L 127 194 C 106 180, 78 176, 50 186 Z" fill="#B99567"/>
+        <path d="M 210 146 C 178 136, 148 144, 129 162 L 129 194 C 150 180, 178 176, 206 186 Z" fill="#B99567"/>
+        <path d="M 52 134 C 82 126, 108 136, 127 158 L 127 188 C 108 172, 82 168, 56 178 Z" fill="url(#__P__a-page-l)" stroke="#8A6438" stroke-width="1.2"/>
+        <path d="M 204 134 C 174 126, 148 136, 129 158 L 129 188 C 148 172, 174 168, 200 178 Z" fill="url(#__P__a-page-r)" stroke="#8A6438" stroke-width="1.2"/>
+        <g stroke="#8A6438" stroke-width="1.5" stroke-linecap="round" opacity="0.55">
+          <line x1="146" y1="148" x2="188" y2="142"/>
+          <line x1="146" y1="157" x2="184" y2="152"/>
+          <line x1="146" y1="166" x2="180" y2="162"/>
+        </g>
+        <path d="M 134 196 L 146 196 L 154 226 L 144 219 L 136 227 Z" fill="url(#__P__a-ribbon)" stroke="#631C14" stroke-width="1"/>
+        <polygon points="128,44 92,104 128,104" fill="url(#__P__a-facet-tl)" stroke="#FFFDF5" stroke-width="1"/>
+        <polygon points="128,44 164,104 128,104" fill="url(#__P__a-facet-tr)" stroke="#FFF3CF" stroke-width="1"/>
+        <polygon points="128,44 82,104 92,104" fill="#FFE6A8" opacity="0.85"/>
+        <polygon points="128,44 174,104 164,104" fill="#D29A48" opacity="0.85"/>
+        <polygon points="92,104 128,162 128,104" fill="url(#__P__a-facet-bl)" stroke="#FFF3CF" stroke-width="1"/>
+        <polygon points="164,104 128,162 128,104" fill="url(#__P__a-facet-br)" stroke="#DFAC69" stroke-width="1"/>
+        <polygon points="82,104 128,162 92,104" fill="#DFAC69" opacity="0.9"/>
+        <polygon points="174,104 128,162 164,104" fill="#8A5922" opacity="0.9"/>
+        <line x1="82" y1="104" x2="174" y2="104" stroke="#FFFDF5" stroke-width="1.6" opacity="0.9"/>
+        <line x1="128" y1="44" x2="128" y2="162" stroke="#FFFDF5" stroke-width="1.4" opacity="0.78"/>
+      </svg>`,
+
+      b: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+        <defs>
+          <linearGradient id="__P__b-cover" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#4A2C1D"/>
+            <stop offset="100%" stop-color="#28150C"/>
+          </linearGradient>
+          <linearGradient id="__P__b-page-l" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#DFAC69"/>
+            <stop offset="100%" stop-color="#F1DFBE"/>
+          </linearGradient>
+          <linearGradient id="__P__b-page-r" x1="100%" y1="0%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#C99658"/>
+            <stop offset="100%" stop-color="#E8D5B2"/>
+          </linearGradient>
+          <linearGradient id="__P__b-prism-tl" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#F5D38E"/>
+          </linearGradient>
+          <linearGradient id="__P__b-prism-tr" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFE8AD"/>
+            <stop offset="100%" stop-color="#DFAC69"/>
+          </linearGradient>
+          <linearGradient id="__P__b-prism-bl" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#BC7F3C"/>
+            <stop offset="100%" stop-color="#F0C674"/>
+          </linearGradient>
+          <linearGradient id="__P__b-prism-br" x1="100%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#7A4816"/>
+            <stop offset="100%" stop-color="#C68737"/>
+          </linearGradient>
+        </defs>
+        <path d="M 32 146 C 72 134, 106 142, 128 160 C 150 142, 184 134, 224 146 L 214 196 C 178 184, 148 192, 128 206 C 108 192, 78 184, 42 196 Z" fill="url(#__P__b-cover)" stroke="#DFAC69" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M 44 128 C 78 120, 106 130, 126 154 L 126 188 C 106 170, 78 166, 48 176 Z" fill="url(#__P__b-page-l)" stroke="#3B1603" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M 212 128 C 178 120, 150 130, 130 154 L 130 188 C 150 170, 178 166, 208 176 Z" fill="url(#__P__b-page-r)" stroke="#3B1603" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M 136 196 L 150 196 L 158 232 L 146 223 L 138 232 Z" fill="#A93B2C" stroke="#3B1603" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="128,32 76,100 128,100" fill="url(#__P__b-prism-tl)"/>
+        <polygon points="128,32 180,100 128,100" fill="url(#__P__b-prism-tr)"/>
+        <polygon points="76,100 128,162 128,100" fill="url(#__P__b-prism-bl)"/>
+        <polygon points="180,100 128,162 128,100" fill="url(#__P__b-prism-br)"/>
+        <polygon points="128,32 104,100 128,162 152,100" fill="#FFF7DF" opacity="0.32"/>
+        <polygon points="128,32 76,100 128,162 180,100" fill="none" stroke="#FFF4D4" stroke-width="3" stroke-linejoin="round"/>
+        <line x1="76" y1="100" x2="180" y2="100" stroke="#FFF4D4" stroke-width="2.5"/>
+        <line x1="128" y1="32" x2="128" y2="162" stroke="#FFF4D4" stroke-width="2"/>
+      </svg>`,
+
+      c: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+        <defs>
+          <radialGradient id="__P__c-glow" cx="50%" cy="44%" r="48%">
+            <stop offset="0%" stop-color="#FFF5D9" stop-opacity="0.65"/>
+            <stop offset="52%" stop-color="#6FA097" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#6FA097" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="__P__c-stream-warm" x1="0%" y1="30%" x2="100%" y2="70%">
+            <stop offset="0%" stop-color="#C96A42" stop-opacity="0.12"/>
+            <stop offset="50%" stop-color="#DFAC69" stop-opacity="0.82"/>
+            <stop offset="100%" stop-color="#FFF3CF" stop-opacity="0.95"/>
+          </linearGradient>
+          <linearGradient id="__P__c-page-warm" x1="0%" y1="0%" x2="100%" y2="20%">
+            <stop offset="0%" stop-color="#D98B5F"/>
+            <stop offset="45%" stop-color="#E8D5B2"/>
+            <stop offset="100%" stop-color="#C9A272"/>
+          </linearGradient>
+          <linearGradient id="__P__c-page-patina" x1="100%" y1="0%" x2="0%" y2="20%">
+            <stop offset="0%" stop-color="#5B8C85"/>
+            <stop offset="50%" stop-color="#8CB5AD"/>
+            <stop offset="100%" stop-color="#DFD7C4"/>
+          </linearGradient>
+          <linearGradient id="__P__c-facet-tl" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFDF5"/>
+            <stop offset="100%" stop-color="#F2C88B"/>
+          </linearGradient>
+          <linearGradient id="__P__c-facet-tr" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#D6EAE5"/>
+            <stop offset="100%" stop-color="#6FA097"/>
+          </linearGradient>
+          <linearGradient id="__P__c-facet-bl" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#C96A42"/>
+            <stop offset="100%" stop-color="#DFAC69"/>
+          </linearGradient>
+          <linearGradient id="__P__c-facet-br" x1="100%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#3C615C"/>
+            <stop offset="100%" stop-color="#7EB0A6"/>
+          </linearGradient>
+        </defs>
+        <circle cx="128" cy="112" r="92" fill="url(#__P__c-glow)"/>
+        <path d="M 22 78 C 54 74, 82 92, 114 108" fill="none" stroke="url(#__P__c-stream-warm)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M 18 108 C 52 102, 82 110, 114 114" fill="none" stroke="url(#__P__c-stream-warm)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 30 134 C 60 128, 86 124, 116 120" fill="none" stroke="url(#__P__c-stream-warm)" stroke-width="3.2" stroke-linecap="round"/>
+        <rect x="34" y="66" width="15" height="11" rx="2" transform="rotate(-12 41 71)" fill="#E8D5B2" stroke="#C96A42" stroke-width="1"/>
+        <rect x="58" y="86" width="13" height="10" rx="2" transform="rotate(8 64 91)" fill="#F5D39E" stroke="#BC7F3C" stroke-width="1"/>
+        <circle cx="44" cy="116" r="2.5" fill="#DFAC69"/>
+        <path d="M 38 152 C 74 142, 106 148, 128 164 C 150 148, 182 142, 218 152 L 210 194 C 176 184, 148 190, 128 204 C 108 190, 80 184, 46 194 Z" fill="#332018" stroke="#84633E" stroke-width="2"/>
+        <rect x="208" y="144" width="10" height="12" rx="2" fill="#6FA097" stroke="#3C615C" stroke-width="1"/>
+        <rect x="212" y="158" width="10" height="12" rx="2" fill="#DFAC69" stroke="#6A4933" stroke-width="1"/>
+        <rect x="209" y="172" width="10" height="12" rx="2" fill="#4B7570" stroke="#2D4A46" stroke-width="1"/>
+        <path d="M 52 134 C 82 126, 108 136, 127 158 L 127 188 C 108 172, 82 168, 56 178 Z" fill="url(#__P__c-page-warm)" stroke="#8A6438" stroke-width="1.2"/>
+        <path d="M 204 134 C 174 126, 148 136, 129 158 L 129 188 C 148 172, 174 168, 200 178 Z" fill="url(#__P__c-page-patina)" stroke="#4B7570" stroke-width="1.2"/>
+        <g stroke="#2F4D49" stroke-width="1.5" stroke-linecap="round" opacity="0.55">
+          <line x1="146" y1="148" x2="188" y2="142"/>
+          <line x1="146" y1="157" x2="184" y2="152"/>
+          <line x1="146" y1="166" x2="180" y2="162"/>
+        </g>
+        <path d="M 134 196 L 146 196 L 154 226 L 144 219 L 136 227 Z" fill="#B44332" stroke="#631C14" stroke-width="1"/>
+        <polygon points="128,44 92,104 128,104" fill="url(#__P__c-facet-tl)" stroke="#FFFDF5" stroke-width="1"/>
+        <polygon points="128,44 164,104 128,104" fill="url(#__P__c-facet-tr)" stroke="#E3F0ED" stroke-width="1"/>
+        <polygon points="128,44 82,104 92,104" fill="#F2C88B" opacity="0.85"/>
+        <polygon points="128,44 174,104 164,104" fill="#6FA097" opacity="0.85"/>
+        <polygon points="92,104 128,162 128,104" fill="url(#__P__c-facet-bl)" stroke="#FFF3CF" stroke-width="1"/>
+        <polygon points="164,104 128,162 128,104" fill="url(#__P__c-facet-br)" stroke="#9CC4BC" stroke-width="1"/>
+        <polygon points="82,104 128,162 92,104" fill="#DFAC69" opacity="0.9"/>
+        <polygon points="174,104 128,162 164,104" fill="#4B7570" opacity="0.9"/>
+        <line x1="82" y1="104" x2="174" y2="104" stroke="#FFFDF5" stroke-width="1.6" opacity="0.9"/>
+        <line x1="128" y1="44" x2="128" y2="162" stroke="#FFFDF5" stroke-width="1.4" opacity="0.78"/>
+      </svg>`
+    };
+
+    document.querySelectorAll('[data-svg]').forEach((el, idx) => {
+      const k = el.getAttribute('data-svg');
+      if (SVGS[k]) {
+        el.innerHTML = SVGS[k].replaceAll('__P__', `hb_${idx}_`);
+      }
+    });
+
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const t = document.getElementById(btn.getAttribute('data-copy'));
+        if (!t) return;
+        navigator.clipboard?.writeText(t.textContent.trim()).then(() => {
+          const prev = btn.textContent;
+          btn.textContent = 'Скопировано';
+          setTimeout(() => { btn.textContent = prev; }, 1400);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

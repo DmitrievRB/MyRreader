@@ -1,0 +1,343 @@
+@font-face {
+    font-family: 'Cormorant Infant';
+    src: url('../assets/fonts/CormorantInfant[wght].ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Cormorant Infant';
+    src: url('../assets/fonts/CormorantInfant[wght].ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Cormorant Infant';
+    src: url('../assets/fonts/CormorantInfant[wght].ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Piazzolla';
+    src: url('../assets/fonts/Piazzolla[opsz,wght].ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Piazzolla';
+    src: url('../assets/fonts/Piazzolla[opsz,wght].ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Piazzolla';
+    src: url('../assets/fonts/Piazzolla[opsz,wght].ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Piazzolla';
+    src: url('../assets/fonts/Piazzolla-Italic[opsz,wght].ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Piazzolla';
+    src: url('../assets/fonts/Piazzolla-Italic[opsz,wght].ttf') format('truetype');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Piazzolla';
+    src: url('../assets/fonts/Piazzolla-Italic[opsz,wght].ttf') format('truetype');
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+}
+
+:root {
+    --font-heading: 'Cormorant Infant', Georgia, serif;
+    --font-body: 'Piazzolla', 'PT Serif', Georgia, serif;
+    --font-antiqua-display: var(--font-heading);
+    --font-antiqua: var(--font-body);
+
+    --reader-bg: #FBF8F1;
+    --reader-fg: #24211E;
+    --reader-font: Georgia, serif;
+    --reader-size: 18px;
+    --reader-line-height: 1.65;
+    --reader-width: 720px;
+
+    --ui-bg: #1A1412;
+    --ui-surface: #281B14;
+    --ui-surface-elevated: #322219;
+    --ui-header-bg: #21150F;
+    --ui-header-text: #F3E5CE;
+    --ui-border: #4A3324;
+    --ui-border-strong: #6A4933;
+    --ui-text: #EFE4D2;
+    --ui-muted: #B9A38D;
+    --ui-accent: #D29A48;
+    --ui-accent-hover: #E1AD5D;
+    --ui-accent-text: #23160D;
+    --ui-accent-soft: rgba(210, 154, 72, 0.18);
+    --ui-hover: #3B281D;
+    --ui-danger: #E06B5E;
+    --ui-danger-bg: rgba(185, 56, 44, 0.20);
+    --ui-danger-border: rgba(224, 107, 94, 0.45);
+    --ui-ok: #67C587;
+    --ui-ok-bg: rgba(38, 115, 71, 0.22);
+    --ui-ok-border: rgba(103, 197, 135, 0.40);
+    --ui-warn: #E6B566;
+    --ui-warn-bg: rgba(210, 154, 72, 0.18);
+    --ui-warn-border: rgba(230, 181, 102, 0.42);
+    --ui-info: #E3CFAF;
+    --ui-info-bg: rgba(239, 230, 213, 0.10);
+    --ui-info-border: rgba(239, 230, 213, 0.24);
+    --ui-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+    --ui-modal-backdrop: rgba(10, 7, 5, 0.72);
+    --ui-scrollbar-thumb: rgba(185, 163, 141, 0.28);
+    --ui-scrollbar-thumb-hover: rgba(210, 154, 72, 0.45);
+
+    /* Variant 3: Archivist Workshop (strict antiquarian palette) */
+    --v3-bg-warm: #73431E;
+    --v3-bg-shadow: #431E0A;
+    --v3-header-top: #42281A;
+    --v3-header-bottom: #26150C;
+    --v3-header-gold: #84633E;
+    --v3-header-text: #ECD4A9;
+    --v3-search-bg: #4B382A;
+    --v3-search-border: #8E6A3D;
+    --v3-select-top: #E4D2B2;
+    --v3-select-bottom: #D5BE97;
+    --v3-select-text: #2B1A0E;
+    --v3-gold-btn-top: #DFAC69;
+    --v3-gold-btn-bottom: #BC7F3C;
+    --v3-gold-btn-text: #24140A;
+    --v3-leather-base: #2F1C11;
+    --v3-leather-head: #553D2D;
+    --v3-leather-card: #413329;
+    --v3-leather-card-deep: #2B1E16;
+    --v3-leather-border: #8A653E;
+    --v3-leather-stitch: #B98E56;
+    --v3-leather-active: #614C35;
+    --v3-walnut-pillar: #3B1603;
+    --v3-walnut-back: #441A05;
+    --v3-shelf-top: #703713;
+    --v3-shelf-front: #5B280A;
+    --v3-parchment-top: #E8D5B2;
+    --v3-parchment-bottom: #DEC195;
+    --v3-parchment-label: #E1CCA4;
+    --v3-parchment-text: #24160B;
+    --v3-parchment-border: #8A6438;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body, #app {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: var(--font-body);
+    background: var(--ui-bg);
+    color: var(--ui-text);
+    overflow: hidden;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+/* Custom subtle scrollbars */
+.study-main::-webkit-scrollbar,
+.leather-sidebar__tree::-webkit-scrollbar,
+.corner-scroll::-webkit-scrollbar,
+.sync-modal__body::-webkit-scrollbar,
+.drive-browser__list::-webkit-scrollbar,
+.match-list::-webkit-scrollbar,
+.sync-log-list::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.study-main::-webkit-scrollbar-track,
+.leather-sidebar__tree::-webkit-scrollbar-track,
+.corner-scroll::-webkit-scrollbar-track,
+.sync-modal__body::-webkit-scrollbar-track,
+.drive-browser__list::-webkit-scrollbar-track,
+.match-list::-webkit-scrollbar-track,
+.sync-log-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.study-main::-webkit-scrollbar-thumb,
+.leather-sidebar__tree::-webkit-scrollbar-thumb,
+.corner-scroll::-webkit-scrollbar-thumb,
+.sync-modal__body::-webkit-scrollbar-thumb,
+.drive-browser__list::-webkit-scrollbar-thumb,
+.match-list::-webkit-scrollbar-thumb,
+.sync-log-list::-webkit-scrollbar-thumb {
+    background: var(--ui-scrollbar-thumb);
+    border-radius: 999px;
+}
+
+.study-main::-webkit-scrollbar-thumb:hover,
+.leather-sidebar__tree::-webkit-scrollbar-thumb:hover,
+.corner-scroll::-webkit-scrollbar-thumb:hover,
+.sync-modal__body::-webkit-scrollbar-thumb:hover,
+.drive-browser__list::-webkit-scrollbar-thumb:hover,
+.match-list::-webkit-scrollbar-thumb:hover,
+.sync-log-list::-webkit-scrollbar-thumb:hover {
+    background: var(--ui-scrollbar-thumb-hover);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--ui-border);
+    background: var(--ui-surface-elevated);
+    color: var(--ui-text);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+    background: var(--ui-hover);
+    border-color: var(--ui-border-strong);
+}
+
+.btn--primary {
+    background: var(--ui-accent);
+    border-color: var(--ui-accent);
+    color: var(--ui-accent-text);
+}
+
+.btn--primary:hover:not(:disabled) {
+    background: var(--ui-accent-hover);
+    border-color: var(--ui-accent-hover);
+}
+
+.btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+}
+
+.btn--small {
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+.icon-btn {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    opacity: 0.72;
+    transition: opacity 0.15s, background 0.15s;
+}
+
+.icon-btn:hover {
+    opacity: 1;
+    background: var(--ui-accent-soft);
+}
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--ui-header-bg);
+    color: var(--ui-header-text);
+    border: 1px solid var(--ui-border-strong);
+    font-size: 13px;
+    box-shadow: var(--ui-shadow);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    max-width: 380px;
+}
+
+.toast--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast--error {
+    background: var(--ui-danger-bg);
+    color: var(--ui-danger);
+    border-color: var(--ui-danger-border);
+}
+
+.toast--action {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 480px;
+    pointer-events: auto;
+}
+
+.toast__text {
+    flex: 1 1 auto;
+}
+
+.toast__action-btn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--ui-accent);
+    background: var(--ui-accent-soft);
+    color: var(--ui-header-text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.toast__action-btn:hover {
+    background: var(--ui-accent);
+    color: #1f140c;
+}
+
+.toast__close-btn {
+    padding: 2px 6px;
+    border: none;
+    background: transparent;
+    color: var(--ui-header-text);
+    opacity: 0.7;
+    cursor: pointer;
+    font-size: 12px;
+    line-height: 1;
+}
+
+.toast__close-btn:hover {
+    opacity: 1;
+}

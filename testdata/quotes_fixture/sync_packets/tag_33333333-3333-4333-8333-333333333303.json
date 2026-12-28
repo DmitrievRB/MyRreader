@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "entityType": "tag",
+  "entityUuid": "33333333-3333-4333-8333-333333333303",
+  "action": "upsert",
+  "deviceId": "android-phone",
+  "timestampMs": 1765780003000,
+  "tag": {
+    "name": "агорафобия",
+    "normalizedName": "агорафобия",
+    "isAnchor": true,
+    "anchorBookMd5": "fixture-md5-001",
+    "anchorChapterIdx": 3,
+    "anchorCharOffset": 232,
+    "anchorTextAnchorJson": "{\"prefix\":\"описывали как \",\"anchor\":\"агорафобия\",\"suffix\":\", связывая его\"}",
+    "anchorExcerpt": "агорафобия",
+    "createdAt": 1765780003000,
+    "updatedAt": 1765780003000,
+    "deletedAt": 0
+  }
+}

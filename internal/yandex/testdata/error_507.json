@@ -1,0 +1,5 @@
+{
+    "error":  "DiskStorageQuotaExhaustedError",
+    "description":  "Insufficient storage.",
+    "message":  "Недостаточно места на Диске."
+}

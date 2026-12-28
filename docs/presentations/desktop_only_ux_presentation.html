@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Источник — Пользовательский опыт (только ПК-версия)</title>
+<style>
+  :root {
+    --bg-deep: #15100c;
+    --bg-card: #211913;
+    --bg-soft: #2a2018;
+    --parchment: #fbf8f1;
+    --ink-light: #f3ead9;
+    --ink-muted: #c2b39c;
+    --ink-dark: #24211e;
+    --gold: #d4af63;
+    --gold-dim: rgba(212, 175, 99, 0.28);
+    --green: #3fb978;
+    --green-bg: rgba(63, 185, 120, 0.14);
+    --amber: #e2a048;
+    --amber-bg: rgba(226, 160, 72, 0.14);
+    --border: rgba(212, 175, 99, 0.24);
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: radial-gradient(circle at top center, #2b2016 0%, var(--bg-deep) 68%);
+    color: var(--ink-light);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    backdrop-filter: blur(12px);
+    background: rgba(21, 16, 12, 0.88);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand { display: flex; align-items: center; gap: 12px; }
+
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, #e5c47c 0%, #a57c35 100%);
+    color: #1c140e; display: grid; place-items: center;
+    font-family: Georgia, serif; font-weight: 700; font-size: 18px;
+    box-shadow: 0 4px 14px rgba(212, 175, 99, 0.25);
+  }
+
+  .brand-title { font-family: Georgia, serif; font-size: 19px; font-weight: 700; color: var(--gold); }
+  .brand-sub { font-size: 12px; color: var(--ink-muted); }
+  .brand-sub a { color: var(--gold); text-decoration: none; border-bottom: 1px dotted rgba(212,175,99,0.5); }
+
+  .nav-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .nav-pill {
+    background: transparent; border: 1px solid var(--border); color: var(--ink-muted);
+    padding: 6px 13px; border-radius: 999px; font-size: 13px; cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .nav-pill:hover { border-color: var(--gold); color: var(--ink-light); }
+  .nav-pill.active { background: var(--gold); color: #1c140e; border-color: var(--gold); font-weight: 700; }
+
+  .slide-controls { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-muted); }
+
+  .ctrl-btn {
+    background: var(--bg-soft); border: 1px solid var(--border); color: var(--ink-light);
+    padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px;
+  }
+  .ctrl-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+  .ctrl-btn:disabled { opacity: 0.35; cursor: default; }
+
+  main.deck { flex: 1; max-width: 1320px; width: 100%; margin: 0 auto; padding: 26px 24px 48px; }
+
+  .slide { display: none; animation: fadeUp 0.25s ease-out; }
+  .slide.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero {
+    display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 28px; align-items: center;
+    background: linear-gradient(160deg, rgba(42, 32, 24, 0.92), rgba(24, 18, 13, 0.96));
+    border: 1px solid var(--border); border-radius: 22px; padding: 28px;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+  }
+
+  .eyebrow {
+    display: inline-block; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold); background: rgba(212, 175, 99, 0.12); border: 1px solid var(--gold-dim);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+  }
+
+  h1, h2 { font-family: Georgia, serif; color: var(--ink-light); line-height: 1.2; }
+  h1 { font-size: 31px; margin-bottom: 12px; }
+  h2 { font-size: 26px; margin-bottom: 8px; }
+  h3 { font-size: 17px; color: var(--gold); margin-bottom: 8px; }
+
+  .lead { color: var(--ink-muted); font-size: 15px; margin-bottom: 18px; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 18px; }
+
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px;
+  }
+  .card-highlight {
+    border-color: rgba(212, 175, 99, 0.55);
+    background: linear-gradient(180deg, rgba(46, 34, 24, 0.95), rgba(30, 22, 16, 0.98));
+  }
+
+  .badge-ok {
+    display: inline-block; font-size: 11.5px; font-weight: 700;
+    color: var(--green); background: var(--green-bg); border: 1px solid rgba(63, 185, 120, 0.35);
+    padding: 2px 9px; border-radius: 999px;
+  }
+  .badge-warn {
+    display: inline-block; font-size: 11.5px; font-weight: 700;
+    color: var(--amber); background: var(--amber-bg); border: 1px solid rgba(226, 160, 72, 0.35);
+    padding: 2px 9px; border-radius: 999px;
+  }
+
+  .shot-frame {
+    background: #120d09; border: 1px solid var(--border); border-radius: 14px;
+    padding: 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .shot-frame img {
+    width: 100%; height: auto; border-radius: 8px; display: block;
+    cursor: zoom-in; border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .shot-caption { font-size: 12px; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+  .split { display: grid; grid-template-columns: 0.95fr 1.25fr; gap: 20px; align-items: start; margin-top: 18px; }
+  .split-rev { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 20px; align-items: start; margin-top: 18px; }
+
+  .flow-steps { display: flex; flex-direction: column; gap: 10px; }
+  .flow-step {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(212, 175, 99, 0.16);
+    border-radius: 12px; padding: 11px 13px; font-size: 13.5px; color: var(--ink-muted);
+  }
+  .flow-step strong { color: var(--ink-light); }
+  .flow-num {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: #1c140e;
+    font-weight: 700; font-size: 13px; display: grid; place-items: center; flex-shrink: 0;
+  }
+
+  ul.clean { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: var(--ink-muted); }
+  ul.clean li strong { color: var(--ink-light); }
+  code {
+    background: rgba(212, 175, 99, 0.12); color: #edd193;
+    padding: 1px 6px; border-radius: 5px; font-size: 0.92em;
+    font-family: Consolas, "Courier New", monospace;
+  }
+
+  table.matrix { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13.5px; }
+  table.matrix th, table.matrix td {
+    padding: 10px 12px; border-bottom: 1px solid rgba(212, 175, 99, 0.18);
+    text-align: left; vertical-align: top;
+  }
+  table.matrix th { color: var(--gold); font-weight: 700; background: rgba(212, 175, 99, 0.07); }
+
+  .wizard-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  .wizard-tab {
+    background: var(--bg-soft); border: 1px solid var(--border); color: var(--ink-muted);
+    padding: 7px 14px; border-radius: 10px; font-size: 13px; cursor: pointer;
+  }
+  .wizard-tab.active { background: var(--gold); color: #1c140e; border-color: var(--gold); font-weight: 700; }
+  .wizard-panel { display: none; }
+  .wizard-panel.active { display: block; }
+
+  .sec-note {
+    margin-top: 12px; font-size: 12.5px; color: var(--ink-muted);
+    border-left: 3px solid var(--gold); padding-left: 10px;
+  }
+
+  .path-tree {
+    font-family: Consolas, "Courier New", monospace; font-size: 12.5px; line-height: 1.7;
+    background: #140f0b; border: 1px solid rgba(212, 175, 99, 0.22);
+    border-radius: 12px; padding: 12px 14px; color: #e8dac0;
+  }
+
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(10, 8, 6, 0.9);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; padding: 24px; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 95vw; max-height: 92vh; border-radius: 12px;
+    border: 1px solid var(--gold); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+  }
+
+  @media (max-width: 960px) {
+    .hero, .split, .split-rev, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">И</div>
+    <div>
+      <div class="brand-title">Источник — Только ПК-версия</div>
+      <div class="brand-sub">
+        Windows (Go + Wails v2) · Без облаков и аккаунтов ·
+        <a href="./android_only_ux_presentation.html">Только Android</a> ·
+        <a href="./multi_transport_sync_presentation.html">Синхронизация ПК ↔ Android</a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav-pills" id="slide-nav">
+    <button class="nav-pill active" data-slide="0">1. Обзор и data/</button>
+    <button class="nav-pill" data-slide="1">2. Меню и OPDS</button>
+    <button class="nav-pill" data-slide="2">3. Читалка и вид</button>
+    <button class="nav-pill" data-slide="3">4. Картотека и слои</button>
+    <button class="nav-pill" data-slide="4">5. Английский</button>
+    <button class="nav-pill" data-slide="5">6. Итоговая матрица</button>
+  </nav>
+
+  <div class="slide-controls">
+    <button class="ctrl-btn" id="prev-slide">← Назад</button>
+    <span id="slide-counter">1 / 6</span>
+    <button class="ctrl-btn" id="next-slide">Далее →</button>
+  </div>
+</header>
+
+<main class="deck">
+
+  <!-- SLIDE 1: OVERVIEW & STORAGE -->
+  <section class="slide active" data-index="0">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">100% локально · Без регистрации и облаков</span>
+        <h1>Ставите только на ПК — получаете полный функционал</h1>
+        <p class="lead">
+          «Источник» работает автономно прямо из папки на Windows: никаких обязательных подписок, Яндекс Дисков, Google-аккаунтов и серверов. Вы сами решаете, откуда брать книги — перетащить мышкой со своего диска или скачать напрямую из OPDS-библиотеки.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+          <span class="badge-ok">FB2 · FB2.ZIP · EPUB</span>
+          <span class="badge-ok">100% возможностей на ПК</span>
+          <span class="badge-ok">Портативное хранение в data/</span>
+        </div>
+        <p class="sec-note">
+          Все скриншоты ниже сняты в реальном собранном интерфейсе «Источника» (<code>frontend/dist</code>) с выключенной синхронизацией. Нажмите на любой снимок, чтобы открыть его во весь экран.
+        </p>
+      </div>
+      <div class="shot-frame">
+        <img src="./assets/pc_library_shelf.png" alt="Главный экран библиотеки Источник на ПК" class="zoomable">
+        <div class="shot-caption">
+          <span>«Уютный кабинет архивариуса» — локальная библиотека на ПК</span>
+          <span>Иконка облака не требуется</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card card-highlight">
+        <h3>Где хранится ваша библиотека</h3>
+        <div class="path-tree">
+          MyRreader/<br>
+          ├── MyRreader.exe<br>
+          └── data/<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;├── library.db &nbsp;&nbsp;(SQLite WAL)<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;├── books/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(файлы книг)<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;├── covers/ &nbsp;&nbsp;&nbsp;&nbsp;(обложки)<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;├── fonts/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(ваши шрифты)<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;└── layers/ &nbsp;&nbsp;&nbsp;&nbsp;(слои EN)
+        </div>
+      </div>
+      <div class="card">
+        <h3>Перенос без головной боли</h3>
+        <ul class="clean">
+          <li><strong>• Портативность:</strong> вся коллекция, закладки, цитаты, настройки и шрифты живут рядом с <code>MyRreader.exe</code>.</li>
+          <li><strong>• Бэкап в 1 действие:</strong> достаточно скопировать папку <code>data/</code> на флешку или другой диск.</li>
+          <li><strong>• Никакого мусора в системе:</strong> программа не требует базы в облаке и не привязана к реестру Windows.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Нужен ли интернет?</h3>
+        <ul class="clean">
+          <li><span class="badge-ok">Офлайн</span> чтение, импорт с диска, полки, поиск, цитаты, закладки, Картотека и «Осмысление» (встроенный Go-движок).</li>
+          <li><span class="badge-warn">По желанию</span> интернет нужен только для скачивания книг из OPDS-каталогов и обновления витрины Author.Today.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: MENUS & BOOK SOURCES -->
+  <section class="slide" data-index="1">
+    <span class="eyebrow">Навигация и пополнение библиотеки</span>
+    <h2>Обзор всех меню и источников книг</h2>
+    <p class="lead">
+      Весь интерфейс «Уютного кабинета архивариуса» разделён на четыре понятные зоны: верхняя шапка, левый «Читательский уголок», центральные полки (или OPDS / Картотека) и правая витрина Author.Today.
+    </p>
+
+    <div class="split">
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div><strong>Верхняя шапка:</strong> поиск по названию/автору/серии, фильтры <em>«Все авторы»</em> и <em>«Все серии»</em>, группировка (<em>«По автору»</em> / <em>«По сериям»</em>), кнопка <code>⚙</code> (формат подписи под обложкой), индикатор облака (можно игнорировать) и <code>+ Добавить книгу</code>.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div><strong>Левая панель «Читательский уголок»:</strong> карточка <em>«Продолжить чтение»</em>, переход в локальную библиотеку, список OPDS-каталогов, кнопка <code>+ Добавить OPDS-каталог</code>, раздел <em>«Закладки и коллекции»</em> (недавние, Картотека архивариуса) и фасеты по жанрам/тегам.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div><strong>Как добавлять книги:</strong> кнопкой <code>+ Добавить книгу</code>, перетаскиванием файлов в окно (<strong>Drag-and-Drop</strong>: <code>.fb2</code>, <code>.fb2.zip</code>, <code>.epub</code>, поддержка UTF-8 и Windows-1251) или скачиванием из OPDS в 1 клик.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">4</div>
+          <div><strong>Встроенный OPDS 1.2 браузер:</strong> предустановлены <em>Флибуста</em>, <em>Либрусек</em>, а также пресеты для <em>локального Calibre</em>, <em>Standard Ebooks</em> и <em>Project Gutenberg</em> — плюс любые свои адреса с поддержкой авторизации.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">5</div>
+          <div><strong>Правая панель Author.Today:</strong> витрина <em>«Популярное»</em> / <em>«Бестселлеры»</em> прямо рядом с полками (сворачивается кнопкой <code>»</code>, если не нужна).</div>
+        </div>
+      </div>
+
+      <div class="shot-frame">
+        <img src="./assets/pc_opds_catalog.png" alt="Встроенный OPDS-каталог в кабинете архивариуса" class="zoomable">
+        <div class="shot-caption">
+          <span>Реальный экран OPDS («Флибуста»): разделы, поиск и скачивание FB2.ZIP / EPUB</span>
+          <span>Облако в шапке неактивно — оно не мешает</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Правка карточек книг</h3>
+        <p style="font-size:13.5px;color:var(--ink-muted);">Правый клик по обложке открывает меню книги: можно поправить название, автора, серию и номер тома, сбросить прогресс или удалить файл с диска.</p>
+      </div>
+      <div class="card">
+        <h3>Режим дерева в левой панели</h3>
+        <p style="font-size:13.5px;color:var(--ink-muted);">Кнопка <code>≡</code> в заголовке «Читательского уголка» переключает панель между классическим обзором и деревом авторов/серий для больших библиотек.</p>
+      </div>
+      <div class="card">
+        <h3>Автоподдержка Calibre</h3>
+        <p style="font-size:13.5px;color:var(--ink-muted);">Если вы уже ведёте архив в Calibre на своём ПК — подключите <code>http://localhost:8080/opds</code> и забирайте книги без интернета.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: READER & APPEARANCE -->
+  <section class="slide" data-index="2">
+    <span class="eyebrow">Движок чтения Canvas 2D</span>
+    <h2>Читалка: три режима и полная свобода оформления</h2>
+    <p class="lead">
+      Текст рисуется на плавном Canvas 2D с русскими переносами и типографикой. Все настройки хранятся локально в <code>library.db</code>.
+    </p>
+
+    <div class="wizard-tabs" id="reader-tabs">
+      <button class="wizard-tab active" data-wtab="spread">Книжный разворот</button>
+      <button class="wizard-tab" data-wtab="appearance">Панель «Aa Оформление»</button>
+    </div>
+
+    <div class="wizard-panel active" data-wpanel="spread">
+      <div class="split-rev">
+        <div class="shot-frame">
+          <img src="./assets/pc_reader_spread.png" alt="Читалка Источник в режиме Разворот" class="zoomable">
+          <div class="shot-caption">
+            <span>Режим «Разворот» — верхняя панель и статусная строка прогресса</span>
+            <span>Поддержка сносок и полноэкранного режима Zen</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Что есть внутри читалки</h3>
+          <ul class="clean">
+            <li><strong>• Три режима чтения:</strong> <code>Разворот</code> (две страницы как в бумажной книге), <code>Секретер</code> (настольная подача) и <code>Лента</code> (вертикальный поток с опциональной «линейкой чтения»).</li>
+            <li><strong>• Навигация:</strong> <code>← Библиотека</code>, боковая шторка <code>☰ Оглавление</code>, кнопки перехода по главам <code>‹ ›</code> и кликабельные сноски во всплывающем окне.</li>
+            <li><strong>• Поиск по всей книге:</strong> <code>🔍 Поиск</code> (<code>Ctrl+F</code>) ищет слово или фразу от 2 букв с переходом к месту.</li>
+            <li><strong>• Надёжная позиция:</strong> позиция привязана к текстовому якорю <code>TextQuoteSelector</code> и автоматически сохраняется при чтении и переходе по главам.</li>
+            <li><strong>• Режим Zen:</strong> убирает лишние панели, оставляя только текст.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="wizard-panel" data-wpanel="appearance">
+      <div class="split-rev">
+        <div class="shot-frame">
+          <img src="./assets/pc_reader_appearance.png" alt="Панель внешнего вида и выбора цветов" class="zoomable">
+          <div class="shot-caption">
+            <span>Боковая панель «Внешний вид» с живым предпросмотром и цветовой пипеткой</span>
+            <span>Текстуры, прозрачность, шрифты и свои темы</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Никаких жёстких фиксированных тем</h3>
+          <ul class="clean">
+            <li><strong>• Свои темы (пресеты):</strong> сохраняйте, загружайте и удаляйте собственные наборы оформления в выпадающем списке <em>«Мои темы»</em>.</li>
+            <li><strong>• Текстура фона:</strong> <code>Нет</code>, <code>Сланец</code>, <code>Пергамент</code>, <code>Кожа</code>, <code>Бумага</code>, <code>Камень</code> + ползунок прозрачности цветной подложки.</li>
+            <li><strong>• Произвольный цвет фона и текста:</strong> полная цветовая палитра (HEX/ARGB) и расчёт контрастности для защиты глаз (например, <code>15.1:1 ✓ комфортно</code>).</li>
+            <li><strong>• Свои шрифты:</strong> кнопка <em>«Загрузить шрифт»</em> импортирует <code>.ttf</code>, <code>.otf</code> и <code>.woff2</code> прямо в <code>data/fonts/</code>.</li>
+            <li><strong>• Типографика:</strong> размер шрифта, межстрочный интервал и ширина колонки под ваш монитор.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: QUOTES, CARDFILE & REFLECTION -->
+  <section class="slide" data-index="3">
+    <span class="eyebrow">Работа с мыслями и знаниями</span>
+    <h2>Цитаты, закладки, Картотека и «Осмысление»</h2>
+    <p class="lead">
+      На ПК доступна полноценная система работы с выписками — от быстрого выделения в книге до тематического разбора и экспорта в Markdown.
+    </p>
+
+    <div class="split">
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div><strong>Захват прямо в тексте:</strong> выделите фрагмент в читалке → выберите роль «пасьянса» (<span style="color:#f5d061;">🟡 Цитата / Контекст</span>, <span style="color:#6ee7a0;">🟢 Факт / За</span>, <span style="color:#f28b82;">🔴 Спорно</span>), добавьте комментарий и теги или поставьте <strong>тег-якорь</strong>.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div><strong>5 вкладок Картотеки архивариуса:</strong>
+            <br><code>📥 Входящие</code> — разбор свежих цитат;
+            <br><code>🃏 По тегам</code> — межкнижные подборки и пасьянс статусов;
+            <br><code>🔖 Закладки и якоря</code> — быстрый возврат к важным местам;
+            <br><code>📜 Выводы и архив</code> — ваши итоговые заметки;
+            <br><code>🧠 Осмысление</code> — кластеры и предложения метатегов.
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div><strong>Слой 2 «Осмысление» (работает без интернета):</strong> анализирует накопленные цитаты, собирает смысловые кластеры и предлагает зонтичные метатеги. Может обогащать выводы через локальный <strong>LM Studio</strong>, а если он выключен — автоматически работает <strong>встроенный автономный Go-движок</strong>.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">4</div>
+          <div><strong>Экспорт в Markdown:</strong> кнопка <code>⬇ Экспорт в Markdown</code> собирает готовую подборку по тегу или метатегу для Obsidian, Notion или личных заметок.</div>
+        </div>
+      </div>
+
+      <div class="shot-frame">
+        <img src="./assets/pc_cardfile_workspace.png" alt="Картотека архивариуса на ПК" class="zoomable">
+        <div class="shot-caption">
+          <span>Картотека архивариуса — все 5 вкладок, фильтры по книгам/цветам и экспорт в Markdown</span>
+          <span>Кнопка «Осмыслить +3» напоминает о новых выписках</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: ENGLISH IN CONTEXT -->
+  <section class="slide" data-index="4">
+    <span class="eyebrow">Обучение английскому прямо в книгах</span>
+    <h2>«Английский в контексте» — полный цикл на ПК</h2>
+    <p class="lead">
+      Подсистема мягко заменяет часть русских слов и выражений в книге на английские эквиваленты. Генерация языкового слоя происходит локально на вашем компьютере.
+    </p>
+
+    <div class="split-rev">
+      <div class="shot-frame">
+        <img src="./assets/pc_english_context.png" alt="Английский в контексте на Canvas и панель настроек" class="zoomable">
+        <div class="shot-caption">
+          <span>Вкрапление «memory» прямо в тексте Canvas + настройки справа</span>
+          <span>Подчёркивание кликабельно: перевод, IPA, озвучка</span>
+        </div>
+      </div>
+      <div class="card card-highlight">
+        <h3>Как это устроено на одном ПК</h3>
+        <ul class="clean">
+          <li><strong>• Локальная генерация слоя (<code>.layer.json</code>):</strong> ПК-версия анализирует книгу и через локальный <strong>LM Studio</strong> (OpenAI-совместимый <code>/v1</code>) создаёт файл слоя в <code>data/layers/</code>. Интернет и платные API не нужны.</li>
+          <li><strong>• Плотность на лету:</strong> переключайте <code>~1%</code>, <code>~2%</code> или <code>~3.5%</code> без перегенерации книги.</li>
+          <li><strong>• Всплывающая карточка слова:</strong> клик по английскому слову показывает русский перевод, контекстную подсказку, транскрипцию (IPA) и озвучку.</li>
+          <li><strong>• Два профиля проверки:</strong> <em>«Для слышащих (с TTS)»</em> через Web Speech API (голоса <code>en-*</code>) или <em>«Без аудио (пропуски ...)»</em>.</li>
+          <li><strong>• Умный трекер прогресса:</strong> система считает естественные встречи слов (<code>exposure</code>) и каждые <code>1–3 главы</code> предлагает короткую проверку (<code>WordCheckModal</code>) на 3–5 слов.</li>
+        </ul>
+        <p class="sec-note">
+          Без LM Studio читать книги можно как обычно — языковая подсистема просто ждёт, когда вы решите сгенерировать слой.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: SUMMARY MATRIX -->
+  <section class="slide" data-index="5">
+    <span class="eyebrow">Итог для автономного использования на ПК</span>
+    <h2>Что вы получаете сразу, а что подключаете по желанию</h2>
+    <p class="lead">
+      ПК-версия «Источника» — это полностью самодостаточное приложение. Синхронизация и мобильный клиент нужны только тогда, когда вы захотите читать ту же библиотеку в дороге.
+    </p>
+
+    <div class="card">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>Функционал</th>
+            <th>Только ПК (без облаков)</th>
+            <th>Что нужно дополнительно</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Библиотека, серии, теги, правка метаданных</strong></td>
+            <td><span class="badge-ok">100% доступно</span></td>
+            <td>Ничего — локальный SQLite WAL в <code>data/library.db</code></td>
+          </tr>
+          <tr>
+            <td><strong>Чтение <code>.fb2</code>, <code>.fb2.zip</code>, <code>.epub</code></strong></td>
+            <td><span class="badge-ok">100% доступно</span></td>
+            <td>Ничего — перетаскивание мышкой или <code>+ Добавить книгу</code></td>
+          </tr>
+          <tr>
+            <td><strong>Режимы Разворот / Секретер / Лента, Zen, цвета, свои шрифты</strong></td>
+            <td><span class="badge-ok">100% доступно</span></td>
+            <td>Ничего — шрифты копируются в <code>data/fonts/</code></td>
+          </tr>
+          <tr>
+            <td><strong>Цитаты, закладки, теги-якоря, Картотека (5 вкладок), Markdown</strong></td>
+            <td><span class="badge-ok">100% доступно</span></td>
+            <td>Ничего — всё хранится и экспортируется локально</td>
+          </tr>
+          <tr>
+            <td><strong>Слой 2 «Осмысление»</strong></td>
+            <td><span class="badge-ok">100% доступно</span></td>
+            <td>Работает встроенный Go-движок; LM Studio улучшает выводы по желанию</td>
+          </tr>
+          <tr>
+            <td><strong>Встроенный OPDS-браузер и Calibre</strong></td>
+            <td><span class="badge-ok">100% доступно</span></td>
+            <td>Интернет (для онлайн-каталогов) или локальный сервер Calibre</td>
+          </tr>
+          <tr>
+            <td><strong>Витрина Author.Today</strong></td>
+            <td><span class="badge-warn">По желанию</span></td>
+            <td>Требуется интернет; панель легко скрыть кнопкой <code>»</code></td>
+          </tr>
+          <tr>
+            <td><strong>Английский в контексте (генерация + чтение + проверка)</strong></td>
+            <td><span class="badge-warn">По желанию</span></td>
+            <td>Локальный LM Studio для генерации <code>.layer.json</code>; Web Speech голос <code>en-*</code> для озвучки</td>
+          </tr>
+          <tr>
+            <td><strong>Яндекс Диск / Google Drive / Wi-Fi синхронизация</strong></td>
+            <td><span class="badge-ok">Не требуется</span></td>
+            <td>Включается только если позже поставите приложение на телефон</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-highlight">
+        <h3>Кому идеально подходит «только ПК»</h3>
+        <ul class="clean">
+          <li><strong>• Тем, кто читает за столом или ноутбуком</strong> и хочет красивый, спокойный интерфейс без лишней настройки.</li>
+          <li><strong>• Тем, кто работает с большими книгами и конспектами</strong> — Картотека, <code>.epub</code>, «Осмысление» и экспорт в Markdown раскрываются на большом экране.</li>
+          <li><strong>• Тем, кто ценит приватность:</strong> вся библиотека в одной папке <code>data/</code>, ни один файл не уходит на сторонние серверы.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Смотрите также</h3>
+        <ul class="clean">
+          <li>• <a href="./android_only_ux_presentation.html" style="color:var(--gold);font-weight:600;">Презентация «Только Android-версия» →</a> — честный обзор того, что работает на смартфоне без ПК.</li>
+          <li>• <a href="./multi_transport_sync_presentation.html" style="color:var(--gold);font-weight:600;">Презентация «Синхронизация ПК ↔ Android» →</a> — Яндекс Диск, Google Drive, Wi-Fi и локальная папка.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="lightbox" id="lightbox" title="Нажмите, чтобы закрыть">
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const navBtns = Array.from(document.querySelectorAll('.nav-pill'));
+  const prevBtn = document.getElementById('prev-slide');
+  const nextBtn = document.getElementById('next-slide');
+  const counterEl = document.getElementById('slide-counter');
+  let current = 0;
+
+  function showSlide(idx) {
+    current = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    navBtns.forEach((b, i) => b.classList.toggle('active', i === current));
+    counterEl.textContent = (current + 1) + ' / ' + slides.length;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === slides.length - 1;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  navBtns.forEach((b) => b.addEventListener('click', () => showSlide(Number(b.dataset.slide))));
+  prevBtn.addEventListener('click', () => showSlide(current - 1));
+  nextBtn.addEventListener('click', () => showSlide(current + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (document.getElementById('lightbox').classList.contains('open')) {
+      if (e.key === 'Escape') closeLightbox();
+      return;
+    }
+    if (e.key === 'ArrowRight') showSlide(current + 1);
+    if (e.key === 'ArrowLeft') showSlide(current - 1);
+  });
+
+  const wTabs = Array.from(document.querySelectorAll('.wizard-tab'));
+  const wPanels = Array.from(document.querySelectorAll('.wizard-panel'));
+  wTabs.forEach((t) => {
+    t.addEventListener('click', () => {
+      const target = t.dataset.wtab;
+      wTabs.forEach((x) => x.classList.toggle('active', x === t));
+      wPanels.forEach((p) => p.classList.toggle('active', p.dataset.wpanel === target));
+    });
+  });
+
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  function closeLightbox() { lb.classList.remove('open'); lbImg.src = ''; }
+  document.querySelectorAll('img.zoomable').forEach((img) => {
+    img.addEventListener('click', () => {
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click', closeLightbox);
+
+  showSlide(0);
+})();
+</script>
+</body>
+</html>

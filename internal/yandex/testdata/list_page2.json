@@ -1,0 +1,20 @@
+{
+  "_embedded": {
+    "items": [
+      {
+        "name": "book2.epub",
+        "type": "file",
+        "path": "app:/Books/book2.epub",
+        "size": 123456,
+        "md5": "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7",
+        "sha256": "f4b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "modified": "2024-01-15T11:45:00+03:00",
+        "revision": 2,
+        "mime_type": "application/epub+zip"
+      }
+    ],
+    "limit": 2,
+    "offset": 2,
+    "total": 3
+  }
+}

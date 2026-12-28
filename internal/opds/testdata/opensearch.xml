@@ -1,0 +1,4 @@
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>Flibusta</ShortName>
+  <Url type="application/atom+xml;profile=opds-catalog" template="/opds/search?searchType=books&amp;searchTerm={searchTerms}&amp;page={startPage?}"/>
+</OpenSearchDescription>

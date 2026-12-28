@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Глубокий обсидианово-эспрессовый фон -->
+    <radialGradient id="bg-obsidian-espresso" cx="50%" cy="48%" r="68%">
+      <stop offset="0%" stop-color="#241612"/>
+      <stop offset="58%" stop-color="#150D0B"/>
+      <stop offset="100%" stop-color="#0C0807"/>
+    </radialGradient>
+
+    <!-- Шампанское золото и античная латунь -->
+    <linearGradient id="champagne-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9E8"/>
+      <stop offset="38%" stop-color="#FFE69B"/>
+      <stop offset="75%" stop-color="#C98E2E"/>
+      <stop offset="100%" stop-color="#8A5915"/>
+    </linearGradient>
+
+    <linearGradient id="copper-brass" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F2B484"/>
+      <stop offset="55%" stop-color="#D9783B"/>
+      <stop offset="100%" stop-color="#8C4219"/>
+    </linearGradient>
+
+    <!-- Градиенты центрального кристалла-светоча -->
+    <linearGradient id="sun-crystal-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="45%" stop-color="#FFE69B"/>
+      <stop offset="100%" stop-color="#C98E2E"/>
+    </linearGradient>
+    <linearGradient id="sun-crystal-r" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE69B"/>
+      <stop offset="50%" stop-color="#D9783B"/>
+      <stop offset="100%" stop-color="#9A4E1E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Полный фон -->
+  <rect width="512" height="512" fill="url(#bg-obsidian-espresso)"/>
+
+  <!-- Ступенчатые веерные арки / шевроны Ар-Деко (верх и низ) -->
+  <!-- Верхняя веерная корона -->
+  <polyline points="122,202 184,132 256,104 328,132 390,202"
+            fill="none" stroke="url(#champagne-gold)" stroke-width="3.5" opacity="0.72"/>
+  <polyline points="148,220 198,158 256,134 314,158 364,220"
+            fill="none" stroke="url(#copper-brass)" stroke-width="2.5" opacity="0.65"/>
+
+  <!-- Нижняя ступенчатая чаша-опора -->
+  <polyline points="134,312 192,374 256,404 320,374 378,312"
+            fill="none" stroke="url(#champagne-gold)" stroke-width="3.5" opacity="0.72"/>
+  <polyline points="160,294 206,348 256,374 306,348 352,294"
+            fill="none" stroke="url(#copper-brass)" stroke-width="2.5" opacity="0.65"/>
+
+  <!-- Витражные лучи, сходящиеся к центру -->
+  <g stroke-linecap="square">
+    <line x1="256" y1="104" x2="256" y2="176" stroke="#FFE69B" stroke-width="4"/>
+    <line x1="256" y1="404" x2="256" y2="336" stroke="#C98E2E" stroke-width="4"/>
+    <line x1="184" y1="132" x2="228" y2="218" stroke="#D9783B" stroke-width="3" opacity="0.85"/>
+    <line x1="328" y1="132" x2="284" y2="218" stroke="#FFF9E8" stroke-width="3" opacity="0.85"/>
+    <line x1="122" y1="202" x2="206" y2="246" stroke="#FFF9E8" stroke-width="3" opacity="0.8"/>
+    <line x1="390" y1="202" x2="306" y2="246" stroke="#D9783B" stroke-width="3" opacity="0.8"/>
+    <line x1="134" y1="312" x2="208" y2="274" stroke="#D9783B" stroke-width="3" opacity="0.8"/>
+    <line x1="378" y1="312" x2="304" y2="274" stroke="#FFF9E8" stroke-width="3" opacity="0.8"/>
+  </g>
+
+  <!-- 6 гранёных узлов-источников на вершинах веерной короны -->
+  <!-- Верхний центральный узел -->
+  <polygon points="256,92 267,104 256,116 245,104" fill="#FFF9E8"/>
+  <!-- Верхний левый / правый -->
+  <polygon points="184,121 194,132 184,143 174,132" fill="#D9783B"/>
+  <polygon points="328,121 338,132 328,143 318,132" fill="#FFE69B"/>
+  <!-- Боковые левый / правый -->
+  <polygon points="122,191 132,202 122,213 112,202" fill="#FFE69B"/>
+  <polygon points="390,191 400,202 390,213 380,202" fill="#D9783B"/>
+  <!-- Нижний центральный узел-основание -->
+  <polygon points="256,393 266,404 256,415 246,404" fill="#C98E2E"/>
+
+  <!-- Высокий гранёный кристалл-светоч в центре -->
+  <polygon points="256,164 202,256 256,348" fill="url(#sun-crystal-l)"/>
+  <polygon points="256,164 310,256 256,348" fill="url(#sun-crystal-r)"/>
+  <!-- Внутренний светящийся ромб-ядро -->
+  <polygon points="256,204 228,256 256,308 284,256" fill="#FFF9E8" opacity="0.94"/>
+  <!-- Чёткая центральная ось -->
+  <line x1="256" y1="176" x2="256" y2="336" stroke="#FFFFFF" stroke-width="2" opacity="0.75"/>
+</svg>

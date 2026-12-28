@@ -1,0 +1,5 @@
+{
+    "error":  "TooManyRequestsError",
+    "description":  "Too Many Requests",
+    "message":  "Превышен лимит запросов."
+}

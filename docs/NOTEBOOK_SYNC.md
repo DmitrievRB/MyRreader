@@ -1,0 +1,65 @@
+# Notebook Sync — Источник (MyRreader)
+
+- **Обновлено:** 2026-12-28 10:15
+- **Ветка:** `main`
+- **Последний коммит:** `9940ad2` (2026-12-28 — Initial public release of Источник (MyRreader))
+
+## 1. Краткий статус этапов и активный шаг
+- **Статус:** `main` / Завершены этапы **1–15E**, полный сквозной аудит **QA-0 → QA-7** (`release-1.2`) и все этапы **`ADR-012`** (**П1–П4**: ядро профилей, мультипрофильный LAN, Wails API, UI профилей и передача книг).
+- **Последняя проверка:** 2026-12-25 (Этап П4): `scripts/verify.ps1 -SkipAndroid` (`go vet` 0,8 с, `staticcheck` 1,6 с, `go test` 35,3 с — все пакеты PASS, `node --test` 44/44 0,7 с, `npm run build` 1,2 с — `70 modules`, `profilesModal` 12,00 кБ, `index` 363,64 кБ < 500 кБ) — **PASS**.
+
+| Этап | Кратко | Статус |
+|---|---|---|
+| Ранние (29) | См. подробную историю в `docs/CHANGELOG_STAGES.md` | Завершены |
+| Этап П1 | Ядро профилей (`ADR-012`): `internal/profiles`, разделение `data/shared/` + `data/profiles/<id>/`, автомиграция, `--profile`, `DirectSyncSecretsPath` | Завершён |
+| Этап П2 | Мультипрофильный LAN (`ADR-012`): общий `directsync_secrets.dpapi` + миграция из `default`, `PairedClient.ProfileID`, роутинг `sync_hub/` с `HubCoordinator` на профиль, автозапуск LAN, фильтрация UI | Завершён |
+| Этап П3 | Wails API профилей (`ADR-012`): `app_profiles.go` (CRUD + защита активного/последнего), `SwitchProfile` (winstate + остановка синков/LAN + WAL + перезапуск `--profile`), `ShareBookToProfile` (копия + дедупликация MD5/SHA-256), тесты | Завершён |
+| Этап П4 | UI профилей (`ADR-012`): обёртки `wailsjs`/`api.js`, компактный переключатель в шапке (`ADR-007`), ленивая модалка управления (`profilesModal.js`, `index` 363,64 кБ), «Поделиться в профиль» (`ShareBookToProfile`) в `libraryBookModal.js`, тесты `profileLogic.test.mjs` | Завершён |
+
+## 2. Изменённые файлы и последние коммиты
+### Рабочее дерево (`git status --short`, без `data/`)
+Рабочее дерево чистое.
+
+### Последние 5 коммитов
+- `9940ad2` (2026-12-28) Initial public release of Источник (MyRreader)
+
+### Топ-изменения за последние коммиты (без `data/`)
+Нет изменений между коммитами.
+
+## 3. Файлы в фокусе и критичные инварианты
+- **Файлы в фокусе:** `frontend/src/components/libraryHeader.js`, `frontend/src/components/profilesModal.js`, `frontend/src/components/libraryBookModal.js`, `frontend/src/components/profileLogic.js`.
+
+### Инварианты и запреты (из `GEMINI.md`)
+- Никакого CGO: только `modernc.org/sqlite` (имя драйвера `"sqlite"`).
+- Пользовательские данные хранить только в `data/` рядом с бинарником (`library.db`, `books/`, `fonts/`, `covers/`); никогда не коммитить `data/` и `*.exe`.
+- В `main.go` сохранять добавление `wails.localhost` в `WAILS_DEV_ALLOWED_HOSTS` и не включать `DisableWebViewDrop: true` при `EnableFileDrop: true`.
+- Никаких жёстких фиксированных тем — произвольный выбор цветов фона/текста и пользовательские пресеты.
+- Утверждённый UI библиотеки («Уютный кабинет архивариуса», Вариант 3 — шапка с центрированным меню и золотой иконкой Drive, левая кожаная панель «Читательский уголок» с плашкой встык и 9-slice тиснёными рамками, стеллаж с 3D-полками) заморожен (ADR-007): не переделывать и не ломать его на последующих этапах, новый функционал встраивать строго в существующие слоты и в той же эстетике.
+- Запрещено переписывать замороженные модули и утверждённый UI (`ADR-001`..`ADR-009`) без явной задачи.
+- Папки `data/backups_*` и `data/preview_*` строго исключены из поиска и чтения агентом (сами файлы в `data/` не удалять без спроса пользователя).
+- Не хранить фрагменты кода, временные задачи, даты и логи внутри `GEMINI.md`.
+
+### Реестр решений (из `docs/DECISIONS.md`)
+- **ADR-001** (Базовый стек и хранение): Go + Wails v2 + vanilla JS + pure-Go SQLite (`modernc.org/sqlite`), данные в `data/` рядом с бинарником.
+- **ADR-002** (Windows WebView2 (dev и DnD)): Добавлять `wails.localhost` в `WAILS_DEV_ALLOWED_HOSTS`; при `EnableFileDrop` не ставить `DisableWebViewDrop`.
+- **ADR-003** (Гибридный якорь и защита `.po`): Внутри MyRreader использовать `TextQuoteSelector`; для текущего обмена позициями ПК ↔ Android в `Books/.myreader_positions/` временно сохранён `.po` (`chapter_idx` + fallback на `progress_percent` и бэкап `.po`).
+- **ADR-004** (Поглавная подгрузка и медиа-кэш): Отдавать главы по одной из RAM-кэша, внутренние картинки через `/book-asset/`, обложки ресайзить до ~360px.
+- **ADR-005** (Типографика и режимы чтения): 2 колонки через горизонтальную пагинацию, русские переносы в Go (`&shy;`) + CSS, пресеты вместо фиксированных тем.
+- **ADR-006** (Надёжность БД и Drive-дедупликация): Версионные миграции (`PRAGMA user_version`), WAL + `synchronous=NORMAL`, двойной ключ `file_hash` (SHA-256) + `file_md5`.
+- **ADR-007** (Заморозка UI библиотеки (Вариант 3)): Утверждённый визуал библиотеки («Уютный кабинет архивариуса», Вариант 3) заморожен; новый функционал встраивается в существующие слоты без ломки вёрстки.
+- **ADR-008** (Android-клиент MyReader (стек и архитектура)): Kotlin + Compose + Room + WorkManager + Drive API; переиспользование JS/Canvas-движка читалки в WebView; потоковый парсер FB2/FB2.ZIP на Kotlin.
+- **ADR-009** (Цитаты, закладки и «Осмысление» (Этап 8)): Единый сценарий захвата с обязательным тегом; событийные JSON-пакеты в Drive (`Books/.myreader_quotes/`); Слой 2 на ПК (автономный Go-движок + опциональный модель-агностичный LM Studio `/v1`).
+- **ADR-010** («Английский в контексте» (Этап 10)): Sidecar-слой `<file_hash>.layer.json` (генерация только на ПК через LM Studio с Go-префильтром; fallback = очередь `queued`), Event-Sourced прогресс в `Books/.myreader_vocab/` с детерминированной проекцией, приоритет слоёв на Canvas и нативный офлайн-TTS на Android.
+- **ADR-011** (Мульти-транспортная синхронизация «Источник» (Этап 11)): Единый потоковый контракт `Transport` (`io.ReadSeeker` / `bodyProvider` + `Move`), таблица `remote_state`, hub-модель `direct` + `HubCoordinator`, DPAPI в `data/sync_secrets.dpapi`, zero-dependency HTTP на Android и ограничения `drive.file`.
+- **ADR-012** (Домашняя станция с профилями и мультипрофильный LAN): Изоляция профилей по папкам `data/profiles/<id>/` + общий кэш `data/shared/` (`fonts`, `layers`, `directsync` TLS + `directsync_secrets.dpapi`); переключение через перезапуск `--profile`; мультипрофильный LAN-хаб без изменений Android; без PIN.
+
+## 4. Следующий шаг / открытые вопросы
+- **Критерий готовности:** Все сценарии профилей проверены пользователем на живом ПК-сборке (`wails dev` / `wails build`); для бэклога по `bookmarks` — удаление устаревших методов/таблиц с сохранением зелёного `scripts/verify.ps1`.
+
+### Открытые вопросы и актуальные ограничения
+- Пост-аудит завершён (19.12): мусор удалён, закрыта утечка Basic Auth OPDS (ПК + Android), добавлен `scripts/verify.ps1` с `staticcheck` (исправлены `SA4011` в `lmstudio_ensure.go` и 2 `U1000`), обновлены `README.md`, `frontend/jsconfig.json`, golden-тесты Go ↔ Kotlin, `app.go` разрезан на 6 файлов, текстуры ПК (13,37 → 2,51 МБ) и 2 тяжёлых Android-ресурса (1,55 → 0,17 МБ) пережаты в WebP. На решение пользователя: ручная чистка `data/backups_*`.
+- Папки `data/backups_*` и `data/preview_*` исключены из поиска и чтения агентом (не удалять без спроса пользователя).
+- Единая проверка: `powershell -ExecutionPolicy Bypass -File scripts\verify.ps1` (`-SkipAndroid`, `-SkipFrontendBuild`). Актуальные метрики прогонов — в поле «Последняя проверка» выше.
+- `go`, `wails`, `node`/`npm` отсутствуют в дефолтном PATH шелла — добавлять `C:\Program Files\Go\bin;$env:USERPROFILE\go\bin;C:\Program Files\nodejs`.
+- Для Gradle-сборки Android задавать `JAVA_HOME=$env:USERPROFILE\AndroidTools\jdk-17` и добавлять `$env:JAVA_HOME\bin` в `PATH`; при ошибке песочницы `Access is denied` (exit code 5) сразу запускать с `BypassSandbox: true`. В `scripts\verify.ps1` и `scripts\package-android.ps1` уже прописаны `--no-daemon --max-workers=1` для предотвращения фоновых daemon и OOM при сборке.
+- Room `MigrationTestHelper` под Robolectric читает `schemas/` только из `sourceSets.debug.assets` (настроено в `android/app/build.gradle.kts`, вне `release`-APK); Robolectric-тесты миграций должны иметь `@Config(application = Application::class)`.

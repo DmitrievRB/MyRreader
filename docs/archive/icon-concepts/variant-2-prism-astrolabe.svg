@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Глубокий индиго-графитовый фон -->
+    <radialGradient id="bg-indigo" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#1E2B48"/>
+      <stop offset="60%" stop-color="#11192C"/>
+      <stop offset="100%" stop-color="#090E1A"/>
+    </radialGradient>
+
+    <!-- Свечение центральной призмы -->
+    <radialGradient id="prism-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFBE6" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#F6C453" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F6C453" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Градиенты граней кристалла -->
+    <linearGradient id="facet-top-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF2"/>
+      <stop offset="100%" stop-color="#F5C451"/>
+    </linearGradient>
+    <linearGradient id="facet-top-r" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCE49C"/>
+      <stop offset="100%" stop-color="#D48C2A"/>
+    </linearGradient>
+    <linearGradient id="facet-bot-l" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C97B2B"/>
+      <stop offset="100%" stop-color="#F2B84B"/>
+    </linearGradient>
+    <linearGradient id="facet-bot-r" x1="100%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#8C4E19"/>
+      <stop offset="100%" stop-color="#C9802B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Полный фон -->
+  <rect width="512" height="512" fill="url(#bg-indigo)"/>
+
+  <!-- Внешнее тонкое кольцо астролябии (safe-zone) -->
+  <circle cx="256" cy="256" r="134" fill="none" stroke="#D4A13B" stroke-width="3.5" opacity="0.55"/>
+  <circle cx="256" cy="256" r="108" fill="none" stroke="#90A4C8" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.45"/>
+
+  <!-- Разные геометрические лучи (золото, медь, слоновая кость), сходящиеся к центру -->
+  <!-- Луч 1: Золото (верх-лево) -->
+  <line x1="130" y1="130" x2="220" y2="220" stroke="#F6C453" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="130" cy="130" r="8" fill="#F6C453"/>
+
+  <!-- Луч 2: Медь (верх-право) -->
+  <line x1="382" y1="130" x2="292" y2="220" stroke="#D97B48" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="382" cy="130" r="8" fill="#D97B48"/>
+
+  <!-- Луч 3: Слоновая кость (низ-лево) -->
+  <line x1="130" y1="382" x2="220" y2="292" stroke="#EDE3CE" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="130" cy="382" r="8" fill="#EDE3CE"/>
+
+  <!-- Луч 4: Тёплое золото (низ-право) -->
+  <line x1="382" y1="382" x2="292" y2="292" stroke="#E2B14C" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="382" cy="382" r="8" fill="#E2B14C"/>
+
+  <!-- 4 кардинальных тонких луча-ориентира -->
+  <line x1="256" y1="98" x2="256" y2="180" stroke="#F5DDA0" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+  <line x1="256" y1="414" x2="256" y2="332" stroke="#F5DDA0" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+  <line x1="98" y1="256" x2="180" y2="256" stroke="#F5DDA0" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+  <line x1="414" y1="256" x2="332" y2="256" stroke="#F5DDA0" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- Свечение за призмой -->
+  <circle cx="256" cy="256" r="96" fill="url(#prism-glow)"/>
+
+  <!-- Центральный гранёный кристалл-призма -->
+  <polygon points="256,176 188,256 256,256" fill="url(#facet-top-l)"/>
+  <polygon points="256,176 324,256 256,256" fill="url(#facet-top-r)"/>
+  <polygon points="188,256 256,336 256,256" fill="url(#facet-bot-l)"/>
+  <polygon points="324,256 256,336 256,256" fill="url(#facet-bot-r)"/>
+
+  <!-- Яркая внутренняя грань-ядро -->
+  <polygon points="256,220 226,256 256,292 286,256" fill="#FFFDF5" opacity="0.9"/>
+</svg>

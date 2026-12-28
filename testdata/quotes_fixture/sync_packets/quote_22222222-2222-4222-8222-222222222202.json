@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "entityType": "quote",
+  "entityUuid": "22222222-2222-4222-8222-222222222202",
+  "action": "upsert",
+  "deviceId": "android-phone",
+  "timestampMs": 1765780002000,
+  "quote": {
+    "bookFileMd5": "fixture-md5-001",
+    "bookFilename": "sample_quotes_book.fb2",
+    "bookTitle": "Записки о доверии, стойкости и путях",
+    "bookAuthor": "Алексей Архивариус",
+    "kind": "quote",
+    "role": "yellow",
+    "text": "Настоящая надёжность в дружбе видна не на празднике, а в будничной внимательности к мелочам.",
+    "contextBefore": "дают редкое чувство опоры.",
+    "contextAfter": "Умение слушать без немедленного осуждения делает разговор целебным даже в трудный период.",
+    "comment": "Надиктовано с телефона",
+    "chapterIdx": 1,
+    "charOffset": 540,
+    "textAnchorJson": "{\"prefix\":\"чувство опоры. \",\"anchor\":\"Настоящая надёжность в дружбе видна\",\"suffix\":\" не на празднике\"}",
+    "progressPercent": 47.0,
+    "status": "inbox",
+    "tags": ["дружба"],
+    "createdAt": 1765780002000,
+    "updatedAt": 1765780002000,
+    "deletedAt": 0
+  }
+}

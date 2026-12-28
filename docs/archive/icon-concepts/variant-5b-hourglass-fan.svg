@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Глубокий винно-обсидиановый фон -->
+    <radialGradient id="bg-wine" cx="50%" cy="50%" r="68%">
+      <stop offset="0%" stop-color="#2D1219"/>
+      <stop offset="60%" stop-color="#190A0E"/>
+      <stop offset="100%" stop-color="#0F0609"/>
+    </radialGradient>
+
+    <!-- Витражные сектора -->
+    <linearGradient id="stained-amber" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFD466" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#E59B2E" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="stained-bronze" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#B8642B" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#FFD466" stop-opacity="0.05"/>
+    </linearGradient>
+
+    <!-- Центральный кристалл -->
+    <linearGradient id="hg-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7E3"/>
+      <stop offset="50%" stop-color="#FFD466"/>
+      <stop offset="100%" stop-color="#E59B2E"/>
+    </linearGradient>
+    <linearGradient id="hg-r" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFD466"/>
+      <stop offset="55%" stop-color="#B8642B"/>
+      <stop offset="100%" stop-color="#7D3B16"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Полный фон -->
+  <rect width="512" height="512" fill="url(#bg-wine)"/>
+
+  <!-- Полупрозрачные витражные сектора (верхний веер -> центр) -->
+  <polygon points="256,256 128,178 186,126" fill="url(#stained-bronze)"/>
+  <polygon points="256,256 186,126 256,104" fill="url(#stained-amber)"/>
+  <polygon points="256,256 256,104 326,126" fill="url(#stained-amber)"/>
+  <polygon points="256,256 326,126 384,178" fill="url(#stained-bronze)"/>
+
+  <!-- Полупрозрачные витражные сектора (нижний веер -> центр) -->
+  <polygon points="256,256 128,334 186,386" fill="url(#stained-bronze)"/>
+  <polygon points="256,256 186,386 256,408" fill="url(#stained-amber)"/>
+  <polygon points="256,256 256,408 326,386" fill="url(#stained-amber)"/>
+  <polygon points="256,256 326,386 384,334" fill="url(#stained-bronze)"/>
+
+  <!-- Золотые рёбра витража (верхний и нижний веера) -->
+  <g stroke="#FFD466" stroke-width="2.5" opacity="0.78">
+    <line x1="256" y1="104" x2="256" y2="408"/>
+    <line x1="186" y1="126" x2="326" y2="386"/>
+    <line x1="326" y1="126" x2="186" y2="386"/>
+    <line x1="128" y1="178" x2="384" y2="334"/>
+    <line x1="384" y1="178" x2="128" y2="334"/>
+  </g>
+
+  <!-- Двойные дугообразные-ступенчатые контуры верхнего и нижнего вееров -->
+  <polyline points="128,178 186,126 256,104 326,126 384,178"
+            fill="none" stroke="#FFD466" stroke-width="3.5" opacity="0.88"/>
+  <polyline points="154,194 202,150 256,132 310,150 358,194"
+            fill="none" stroke="#B8642B" stroke-width="2.5" opacity="0.7"/>
+
+  <polyline points="128,334 186,386 256,408 326,386 384,334"
+            fill="none" stroke="#FFD466" stroke-width="3.5" opacity="0.88"/>
+  <polyline points="154,318 202,362 256,380 310,362 358,318"
+            fill="none" stroke="#B8642B" stroke-width="2.5" opacity="0.7"/>
+
+  <!-- 6 гранёных узлов-источников по вершинам обоих вееров -->
+  <polygon points="256,92 267,104 256,116 245,104" fill="#FFF7E3"/>
+  <polygon points="256,396 267,408 256,420 245,408" fill="#FFF7E3"/>
+  <polygon points="128,167 139,178 128,189 117,178" fill="#FFD466"/>
+  <polygon points="384,167 395,178 384,189 373,178" fill="#B8642B"/>
+  <polygon points="128,323 139,334 128,345 117,334" fill="#B8642B"/>
+  <polygon points="384,323 395,334 384,345 373,334" fill="#FFD466"/>
+
+  <!-- Крупный гранёный ромб-светоч в центре -->
+  <polygon points="256,178 194,256 256,334" fill="url(#hg-l)"/>
+  <polygon points="256,178 318,256 256,334" fill="url(#hg-r)"/>
+  <polygon points="256,214 224,256 256,298 288,256" fill="#FFF7E3" opacity="0.95"/>
+</svg>

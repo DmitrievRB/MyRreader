@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Концепты иконки приложения «Источник»</title>
+  <style>
+    :root {
+      --bg: #12100e;
+      --card: #1c1916;
+      --border: #332c25;
+      --text: #f3ede4;
+      --muted: #b0a494;
+      --accent: #e5b34b;
+      --phone-bg: #181c24;
+      --phone-text: #f5f5f5;
+      --phone-border: #2c3340;
+    }
+
+    body.light-preview {
+      --phone-bg: #eef1f6;
+      --phone-text: #1b1e24;
+      --phone-border: #cfd6e0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 20px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .toggle-btn {
+      cursor: pointer;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card-header h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: var(--accent);
+    }
+
+    .card-header p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .hero-preview {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .hero-box {
+      width: 180px;
+      height: 180px;
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .masks-panel {
+      background: var(--phone-bg);
+      border: 1px solid var(--phone-border);
+      border-radius: 12px;
+      padding: 16px 12px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .masks-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--phone-text);
+      opacity: 0.7;
+      text-align: center;
+      margin: 0 0 14px;
+    }
+
+    .masks-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .launcher-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 82px;
+    }
+
+    .mask {
+      width: 64px;
+      height: 64px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .mask svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .mask-circle {
+      border-radius: 50%;
+    }
+
+    .mask-squircle {
+      border-radius: 22px;
+    }
+
+    .mask-rounded {
+      border-radius: 14px;
+    }
+
+    .app-label {
+      font-size: 12px;
+      color: var(--phone-text);
+      font-weight: 500;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .mask-caption {
+      font-size: 11px;
+      color: var(--phone-text);
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Концепты иконки приложения «Источник»</h1>
+        <p class="subtitle">Сравнение трёх вариантов для Android APK (адаптивные маски) и ПК-версии. Без текста и водяных мотивов.</p>
+      </div>
+      <button class="toggle-btn" id="themeToggle" type="button">Переключить обои телефона (Тёмные / Светлые)</button>
+    </header>
+
+    <main class="grid">
+      <!-- Вариант 1 -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Вариант 1 — «Схождение потоков в книгу»</h2>
+          <p>Тёплая эстетика кабинета архивариуса: фон эспрессо, раскрытая книга и золотые световые потоки, сходящиеся в единое ядро над переплётом.</p>
+        </div>
+        <div class="hero-preview">
+          <div class="hero-box" data-svg="v1"></div>
+        </div>
+        <div class="masks-panel">
+          <p class="masks-title">На экране смартфона (64×64)</p>
+          <div class="masks-row">
+            <div class="launcher-item">
+              <div class="mask mask-circle" data-svg="v1"></div>
+              <span class="app-label">Источник</span>
+              <span class="mask-caption">Круг</span>
+            </div>
+            <div class="launcher-item">
+              <div class="mask mask-squircle" data-svg="v1"></div>
+              <span class="app-label">Источник</span>
+              <span class="mask-caption">Сквиркл</span>
+            </div>
+            <div class="launcher-item">
+              <div class="mask mask-rounded" data-svg="v1"></div>
+              <span class="app-label">Источник</span>
+              <span class="mask-caption">Квадрат</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Вариант 2 -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Вариант 2 — «Кристалл-фокус / Астролябия»</h2>
+          <p>Строгий минимализм на тёмно-синем фоне: разнооттеночные лучи (золото, медь, слоновая кость) сходятся через кольцо астролябии в гранёную призму.</p>
+        </div>
+        <div class="hero-preview">
+          <div class="hero-box" data-svg="v2"></div>
+        </div>
+        <div class="masks-panel">
+          <p class="masks-title">На экране смартфона (64×64)</p>
+          <div class="masks-row">
+            <div class="launcher-item">
+              <div class="mask mask-circle" data-svg="v2"></div>
+              <span class="app-label">Источник</span>
+              <span class="mask-caption">Круг</span>
+            </div>
+            <div class="launcher-item">
+              <div class="mask mask-squircle" data-svg="v2"></div>
+              <span class="app-label">Источник</span>
+              <span class="mask-caption">Сквиркл</span>
+            </div>
+            <div class="launcher-item">
+              <div class="mask mask-rounded" data-svg="v2"></div>
+              <span class="app-label">Источник</span>
+              <span class="mask-caption">Квадрат</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Вариант 3 -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Вариант 3 — «Светоч / Созвездие архивариуса»</h2>
+          <p>Благородная печать-медальон на тёмно-бордовом фоне: центральный золотой светоч знания и созвездие узлов-источников, стянутых к центру.</p>
+        </div>
+        <div class="hero-preview">
+          <div class="hero-box" data-svg="v3"></div>
+        </div>
+        <div class="masks-panel">
+          <p class="masks-title">На экране смартфона (64×64)</p>
+          <div class="masks-row">
+            <div class="launcher-item">
+              <div class="mask mask-circle" data-svg="v3"></div>
+              <span class="app-label">Источник</span>
+              <span class="mask-caption">Круг</span>
+            </div>
+            <div class="launcher-item">
+              <div class="mask mask-squircle" data-svg="v3"></div>
+              <span class="app-label">Источник</span>
+              <span class="mask-caption">Сквиркл</span>
+            </div>
+            <div class="launcher-item">
+              <div class="mask mask-rounded" data-svg="v3"></div>
+              <span class="app-label">Источник</span>
+              <span class="mask-caption">Квадрат</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const SVG_TEMPLATES = {
+      v1: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <defs>
+          <radialGradient id="__PREFIX__bg-espresso" cx="50%" cy="46%" r="65%">
+            <stop offset="0%" stop-color="#3E2723"/>
+            <stop offset="55%" stop-color="#241512"/>
+            <stop offset="100%" stop-color="#140B09"/>
+          </radialGradient>
+          <radialGradient id="__PREFIX__core-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF7D6" stop-opacity="1"/>
+            <stop offset="30%" stop-color="#FFD54F" stop-opacity="0.9"/>
+            <stop offset="65%" stop-color="#D49A2A" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#D49A2A" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="__PREFIX__stream-gold-l" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#D49A2A" stop-opacity="0.15"/>
+            <stop offset="55%" stop-color="#F5C35A" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#FFF2B2" stop-opacity="1"/>
+          </linearGradient>
+          <linearGradient id="__PREFIX__stream-gold-r" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#D49A2A" stop-opacity="0.15"/>
+            <stop offset="55%" stop-color="#F5C35A" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#FFF2B2" stop-opacity="1"/>
+          </linearGradient>
+          <linearGradient id="__PREFIX__page-left" x1="0%" y1="0%" x2="100%" y2="15%">
+            <stop offset="0%" stop-color="#D9C3A3"/>
+            <stop offset="70%" stop-color="#F3E5CE"/>
+            <stop offset="100%" stop-color="#C8AE8A"/>
+          </linearGradient>
+          <linearGradient id="__PREFIX__page-right" x1="100%" y1="0%" x2="0%" y2="15%">
+            <stop offset="0%" stop-color="#D9C3A3"/>
+            <stop offset="70%" stop-color="#F7ECDA"/>
+            <stop offset="100%" stop-color="#C8AE8A"/>
+          </linearGradient>
+          <linearGradient id="__PREFIX__cover-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#8E6222"/>
+            <stop offset="50%" stop-color="#D4A13B"/>
+            <stop offset="100%" stop-color="#8E6222"/>
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" fill="url(#__PREFIX__bg-espresso)"/>
+        <circle cx="256" cy="236" r="140" fill="url(#__PREFIX__core-glow)" opacity="0.55"/>
+        <path d="M 122 132 C 165 138, 212 172, 256 236" fill="none" stroke="url(#__PREFIX__stream-gold-l)" stroke-width="10" stroke-linecap="round"/>
+        <path d="M 122 132 C 165 138, 212 172, 256 236" fill="none" stroke="#FFF3C4" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+        <path d="M 390 132 C 347 138, 300 172, 256 236" fill="none" stroke="url(#__PREFIX__stream-gold-r)" stroke-width="10" stroke-linecap="round"/>
+        <path d="M 390 132 C 347 138, 300 172, 256 236" fill="none" stroke="#FFF3C4" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+        <path d="M 104 218 C 154 206, 206 214, 256 236" fill="none" stroke="url(#__PREFIX__stream-gold-l)" stroke-width="8" stroke-linecap="round"/>
+        <path d="M 408 218 C 358 206, 306 214, 256 236" fill="none" stroke="url(#__PREFIX__stream-gold-r)" stroke-width="8" stroke-linecap="round"/>
+        <path d="M 256 106 L 256 236" fill="none" stroke="url(#__PREFIX__stream-gold-l)" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+        <circle cx="122" cy="132" r="7" fill="#F5C35A"/>
+        <circle cx="390" cy="132" r="7" fill="#F5C35A"/>
+        <circle cx="104" cy="218" r="6" fill="#E6A942"/>
+        <circle cx="408" cy="218" r="6" fill="#E6A942"/>
+        <circle cx="256" cy="106" r="6" fill="#FFE082"/>
+        <path d="M 118 286 C 166 274, 220 280, 256 300 C 292 280, 346 274, 394 286 L 386 382 C 340 370, 290 376, 256 394 C 222 376, 172 370, 126 382 Z" fill="url(#__PREFIX__cover-gold)"/>
+        <path d="M 130 274 C 174 262, 222 270, 254 294 L 254 378 C 222 358, 176 354, 134 366 Z" fill="url(#__PREFIX__page-left)"/>
+        <path d="M 382 274 C 338 262, 290 270, 258 294 L 258 378 C 290 358, 336 354, 378 366 Z" fill="url(#__PREFIX__page-right)"/>
+        <rect x="253" y="294" width="6" height="84" rx="3" fill="#8E6222" opacity="0.65"/>
+        <circle cx="256" cy="236" r="46" fill="url(#__PREFIX__core-glow)"/>
+        <circle cx="256" cy="236" r="18" fill="#FFF8DC"/>
+        <circle cx="256" cy="236" r="10" fill="#FFFFFF"/>
+      </svg>`,
+
+      v2: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <defs>
+          <radialGradient id="__PREFIX__bg-indigo" cx="50%" cy="50%" r="65%">
+            <stop offset="0%" stop-color="#1E2B48"/>
+            <stop offset="60%" stop-color="#11192C"/>
+            <stop offset="100%" stop-color="#090E1A"/>
+          </radialGradient>
+          <radialGradient id="__PREFIX__prism-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFBE6" stop-opacity="0.95"/>
+            <stop offset="40%" stop-color="#F6C453" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#F6C453" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="__PREFIX__facet-top-l" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFDF2"/>
+            <stop offset="100%" stop-color="#F5C451"/>
+          </linearGradient>
+          <linearGradient id="__PREFIX__facet-top-r" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FCE49C"/>
+            <stop offset="100%" stop-color="#D48C2A"/>
+          </linearGradient>
+          <linearGradient id="__PREFIX__facet-bot-l" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#C97B2B"/>
+            <stop offset="100%" stop-color="#F2B84B"/>
+          </linearGradient>
+          <linearGradient id="__PREFIX__facet-bot-r" x1="100%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#8C4E19"/>
+            <stop offset="100%" stop-color="#C9802B"/>
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" fill="url(#__PREFIX__bg-indigo)"/>
+        <circle cx="256" cy="256" r="134" fill="none" stroke="#D4A13B" stroke-width="3.5" opacity="0.55"/>
+        <circle cx="256" cy="256" r="108" fill="none" stroke="#90A4C8" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.45"/>
+        <line x1="130" y1="130" x2="220" y2="220" stroke="#F6C453" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="130" cy="130" r="8" fill="#F6C453"/>
+        <line x1="382" y1="130" x2="292" y2="220" stroke="#D97B48" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="382" cy="130" r="8" fill="#D97B48"/>
+        <line x1="130" y1="382" x2="220" y2="292" stroke="#EDE3CE" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="130" cy="382" r="8" fill="#EDE3CE"/>
+        <line x1="382" y1="382" x2="292" y2="292" stroke="#E2B14C" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="382" cy="382" r="8" fill="#E2B14C"/>
+        <line x1="256" y1="98" x2="256" y2="180" stroke="#F5DDA0" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+        <line x1="256" y1="414" x2="256" y2="332" stroke="#F5DDA0" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+        <line x1="98" y1="256" x2="180" y2="256" stroke="#F5DDA0" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+        <line x1="414" y1="256" x2="332" y2="256" stroke="#F5DDA0" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+        <circle cx="256" cy="256" r="96" fill="url(#__PREFIX__prism-glow)"/>
+        <polygon points="256,176 188,256 256,256" fill="url(#__PREFIX__facet-top-l)"/>
+        <polygon points="256,176 324,256 256,256" fill="url(#__PREFIX__facet-top-r)"/>
+        <polygon points="188,256 256,336 256,256" fill="url(#__PREFIX__facet-bot-l)"/>
+        <polygon points="324,256 256,336 256,256" fill="url(#__PREFIX__facet-bot-r)"/>
+        <polygon points="256,220 226,256 256,292 286,256" fill="#FFFDF5" opacity="0.9"/>
+      </svg>`,
+
+      v3: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <defs>
+          <radialGradient id="__PREFIX__bg-burgundy" cx="50%" cy="48%" r="65%">
+            <stop offset="0%" stop-color="#4A1E24"/>
+            <stop offset="58%" stop-color="#2B1115"/>
+            <stop offset="100%" stop-color="#17080B"/>
+          </radialGradient>
+          <radialGradient id="__PREFIX__beacon-aura" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF4CC" stop-opacity="1"/>
+            <stop offset="38%" stop-color="#F2B84B" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#F2B84B" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="__PREFIX__flame-gold" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#FFFDF0"/>
+            <stop offset="45%" stop-color="#FFD466"/>
+            <stop offset="100%" stop-color="#C97F24"/>
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" fill="url(#__PREFIX__bg-burgundy)"/>
+        <circle cx="256" cy="256" r="154" fill="none" stroke="#C59244" stroke-width="4" opacity="0.55"/>
+        <circle cx="256" cy="256" r="142" fill="none" stroke="#C59244" stroke-width="1.5" opacity="0.35"/>
+        <g stroke="#E3B15A" stroke-width="2.5" opacity="0.65">
+          <line x1="256" y1="126" x2="256" y2="256"/>
+          <line x1="368" y1="191" x2="256" y2="256"/>
+          <line x1="368" y1="321" x2="256" y2="256"/>
+          <line x1="256" y1="386" x2="256" y2="256"/>
+          <line x1="144" y1="321" x2="256" y2="256"/>
+          <line x1="144" y1="191" x2="256" y2="256"/>
+        </g>
+        <g>
+          <circle cx="256" cy="126" r="10" fill="#FFE08A"/>
+          <circle cx="368" cy="191" r="9" fill="#E8A94B"/>
+          <circle cx="368" cy="321" r="9" fill="#F2E2C4"/>
+          <circle cx="256" cy="386" r="10" fill="#E8A94B"/>
+          <circle cx="144" cy="321" r="9" fill="#FFE08A"/>
+          <circle cx="144" cy="191" r="9" fill="#F2E2C4"/>
+        </g>
+        <circle cx="256" cy="256" r="88" fill="url(#__PREFIX__beacon-aura)"/>
+        <path d="M 256 184 C 282 218, 298 242, 298 268 C 298 294, 279 314, 256 314 C 233 314, 214 294, 214 268 C 214 242, 230 218, 256 184 Z" fill="url(#__PREFIX__flame-gold)"/>
+        <path d="M 256 218 C 269 238, 276 254, 276 270 C 276 284, 267 294, 256 294 C 245 294, 236 284, 236 270 C 236 254, 243 238, 256 218 Z" fill="#FFFDF5"/>
+      </svg>`
+    };
+
+    document.querySelectorAll('[data-svg]').forEach((el, idx) => {
+      const key = el.getAttribute('data-svg');
+      const tpl = SVG_TEMPLATES[key];
+      if (tpl) {
+        el.innerHTML = tpl.replaceAll('__PREFIX__', `inst_${idx}_`);
+      }
+    });
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.body.classList.toggle('light-preview');
+    });
+  </script>
+</body>
+</html>

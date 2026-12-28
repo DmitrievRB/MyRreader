@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Источник — Пользовательский опыт (только Android-версия)</title>
+<style>
+  :root {
+    --bg-deep: #15100c;
+    --bg-card: #211913;
+    --bg-soft: #2a2018;
+    --parchment: #fbf8f1;
+    --ink-light: #f3ead9;
+    --ink-muted: #c2b39c;
+    --ink-dark: #24211e;
+    --gold: #d4af63;
+    --gold-dim: rgba(212, 175, 99, 0.28);
+    --green: #3fb978;
+    --green-bg: rgba(63, 185, 120, 0.14);
+    --amber: #e2a048;
+    --amber-bg: rgba(226, 160, 72, 0.14);
+    --border: rgba(212, 175, 99, 0.24);
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: radial-gradient(circle at top center, #2b2016 0%, var(--bg-deep) 68%);
+    color: var(--ink-light);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header.topbar {
+    position: sticky; top: 0; z-index: 30; backdrop-filter: blur(12px);
+    background: rgba(21, 16, 12, 0.88); border-bottom: 1px solid var(--border);
+    padding: 12px 24px; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, #e5c47c 0%, #a57c35 100%);
+    color: #1c140e; display: grid; place-items: center;
+    font-family: Georgia, serif; font-weight: 700; font-size: 18px;
+    box-shadow: 0 4px 14px rgba(212, 175, 99, 0.25);
+  }
+  .brand-title { font-family: Georgia, serif; font-size: 19px; font-weight: 700; color: var(--gold); }
+  .brand-sub { font-size: 12px; color: var(--ink-muted); }
+  .brand-sub a { color: var(--gold); text-decoration: none; border-bottom: 1px dotted rgba(212,175,99,0.5); }
+
+  .nav-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-pill {
+    background: transparent; border: 1px solid var(--border); color: var(--ink-muted);
+    padding: 6px 13px; border-radius: 999px; font-size: 13px; cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .nav-pill:hover { border-color: var(--gold); color: var(--ink-light); }
+  .nav-pill.active { background: var(--gold); color: #1c140e; border-color: var(--gold); font-weight: 700; }
+
+  .slide-controls { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-muted); }
+  .ctrl-btn {
+    background: var(--bg-soft); border: 1px solid var(--border); color: var(--ink-light);
+    padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px;
+  }
+  .ctrl-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+  .ctrl-btn:disabled { opacity: 0.35; cursor: default; }
+
+  main.deck { flex: 1; max-width: 1320px; width: 100%; margin: 0 auto; padding: 26px 24px 48px; }
+
+  .slide { display: none; animation: fadeUp 0.25s ease-out; }
+  .slide.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero {
+    display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: center;
+    background: linear-gradient(160deg, rgba(42, 32, 24, 0.92), rgba(24, 18, 13, 0.96));
+    border: 1px solid var(--border); border-radius: 22px; padding: 28px;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+  }
+
+  .eyebrow {
+    display: inline-block; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold); background: rgba(212, 175, 99, 0.12); border: 1px solid var(--gold-dim);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+  }
+
+  h1, h2 { font-family: Georgia, serif; color: var(--ink-light); line-height: 1.2; }
+  h1 { font-size: 31px; margin-bottom: 12px; }
+  h2 { font-size: 26px; margin-bottom: 8px; }
+  h3 { font-size: 17px; color: var(--gold); margin-bottom: 8px; }
+
+  .lead { color: var(--ink-muted); font-size: 15px; margin-bottom: 18px; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 18px; }
+  .phones-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px;
+  }
+  .card-highlight {
+    border-color: rgba(212, 175, 99, 0.55);
+    background: linear-gradient(180deg, rgba(46, 34, 24, 0.95), rgba(30, 22, 16, 0.98));
+  }
+
+  .badge-ok {
+    display: inline-block; font-size: 11.5px; font-weight: 700;
+    color: var(--green); background: var(--green-bg); border: 1px solid rgba(63, 185, 120, 0.35);
+    padding: 2px 9px; border-radius: 999px;
+  }
+  .badge-warn {
+    display: inline-block; font-size: 11.5px; font-weight: 700;
+    color: var(--amber); background: var(--amber-bg); border: 1px solid rgba(226, 160, 72, 0.35);
+    padding: 2px 9px; border-radius: 999px;
+  }
+
+  .shot-frame {
+    background: #120d09; border: 1px solid var(--border); border-radius: 16px;
+    padding: 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .shot-phone { max-width: 300px; margin: 0 auto; width: 100%; }
+  .shot-frame img {
+    width: 100%; height: auto; border-radius: 10px; display: block;
+    cursor: zoom-in; border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .shot-caption { font-size: 12px; color: var(--ink-muted); text-align: center; }
+
+  .split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 22px; align-items: start; margin-top: 18px; }
+  .split-phone { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 22px; align-items: start; margin-top: 18px; }
+
+  .flow-steps { display: flex; flex-direction: column; gap: 10px; }
+  .flow-step {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(212, 175, 99, 0.16);
+    border-radius: 12px; padding: 11px 13px; font-size: 13.5px; color: var(--ink-muted);
+  }
+  .flow-step strong { color: var(--ink-light); }
+  .flow-num {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: #1c140e;
+    font-weight: 700; font-size: 13px; display: grid; place-items: center; flex-shrink: 0;
+  }
+
+  ul.clean { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: var(--ink-muted); }
+  ul.clean li strong { color: var(--ink-light); }
+  code {
+    background: rgba(212, 175, 99, 0.12); color: #edd193;
+    padding: 1px 6px; border-radius: 5px; font-size: 0.92em;
+    font-family: Consolas, "Courier New", monospace;
+  }
+
+  table.matrix { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13.5px; }
+  table.matrix th, table.matrix td {
+    padding: 10px 12px; border-bottom: 1px solid rgba(212, 175, 99, 0.18);
+    text-align: left; vertical-align: top;
+  }
+  table.matrix th { color: var(--gold); font-weight: 700; background: rgba(212, 175, 99, 0.07); }
+
+  .sec-note {
+    margin-top: 12px; font-size: 12.5px; color: var(--ink-muted);
+    border-left: 3px solid var(--gold); padding-left: 10px;
+  }
+
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(10, 8, 6, 0.9);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; padding: 24px; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 95vw; max-height: 92vh; border-radius: 12px;
+    border: 1px solid var(--gold); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+  }
+
+  @media (max-width: 960px) {
+    .hero, .split, .split-phone, .grid-3, .grid-2, .phones-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">И</div>
+    <div>
+      <div class="brand-title">Источник — Только Android-версия</div>
+      <div class="brand-sub">
+        Jetpack Compose + WebView Canvas · Без ПК и облаков ·
+        <a href="./desktop_only_ux_presentation.html">Только ПК</a> ·
+        <a href="./multi_transport_sync_presentation.html">Синхронизация ПК ↔ Android</a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav-pills" id="slide-nav">
+    <button class="nav-pill active" data-slide="0">1. Обзор и хранение</button>
+    <button class="nav-pill" data-slide="1">2. Полки и OPDS</button>
+    <button class="nav-pill" data-slide="2">3. Читалка и 5 шторок</button>
+    <button class="nav-pill" data-slide="3">4. Цитаты и закладки</button>
+    <button class="nav-pill" data-slide="4">5. Честные границы</button>
+    <button class="nav-pill" data-slide="5">6. Android vs Android + ПК</button>
+  </nav>
+
+  <div class="slide-controls">
+    <button class="ctrl-btn" id="prev-slide">← Назад</button>
+    <span id="slide-counter">1 / 6</span>
+    <button class="ctrl-btn" id="next-slide">Далее →</button>
+  </div>
+</header>
+
+<main class="deck">
+
+  <!-- SLIDE 1: OVERVIEW & STORAGE -->
+  <section class="slide active" data-index="0">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Автономная библиотека в кармане</span>
+        <h1>Ставите только на телефон — что получаете сразу</h1>
+        <p class="lead">
+          Android-приложение «Источник» полностью работает само по себе, без ПК, Яндекс Диска и Google-аккаунта: можно загружать книги из памяти смартфона или скачивать из встроенного OPDS-браузера, настраивать цвета и шрифты, сохранять цитаты и закладки.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+          <span class="badge-ok">FB2 · FB2.ZIP</span>
+          <span class="badge-ok">Офлайн Room WAL</span>
+          <span class="badge-ok">Папка Books/MyReader/</span>
+          <span class="badge-warn">EPUB — только на ПК</span>
+        </div>
+        <p class="sec-note">
+          Экраны воспроизведены по актуальной Jetpack Compose-вёрстке <code>HubScreen.kt</code>, <code>LibraryScreen.kt</code>, <code>OpdsScreen.kt</code>, <code>ReaderScreen.kt</code>, <code>ReaderPanels.kt</code> и <code>QuoteCaptureSheet.kt</code> с настоящей кожаной текстурой и эмблемой. Нажмите на любой снимок для увеличения.
+        </p>
+      </div>
+      <div class="shot-frame shot-phone">
+        <img src="./assets/android_hub_screen.png" alt="Стартовый экран Мои библиотеки на Android" class="zoomable">
+        <div class="shot-caption">Стартовый экран «Мои библиотеки» (серая точка — облако не подключено)</div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card card-highlight">
+        <h3>Где живут ваши книги</h3>
+        <ul class="clean">
+          <li><strong>• Общая папка <code>Books/MyReader/</code>:</strong> после выдачи доступа к <code>Books/</code> там хранятся <code>books/</code>, <code>covers/</code>, <code>fonts/</code>, <code>backgrounds/</code>, <code>layers/</code> и <code>po_backups/</code>.</li>
+          <li><strong>• Переживает переустановку:</strong> даже если удалить APK и поставить снова, файлы останутся на месте.</li>
+          <li><strong>• Кнопка <code>≡</code> в заголовке:</strong> пересканирует папку и подхватит новые <code>.fb2</code> / <code>.fb2.zip</code>, закинутые вручную.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Поддерживаемые форматы</h3>
+        <ul class="clean">
+          <li><span class="badge-ok">Да</span> <strong><code>.fb2</code> и <code>.fb2.zip</code></strong> — с автоопределением кодировки (UTF-8 / Windows-1251), обложками, иллюстрациями и русскими переносами.</li>
+          <li><span class="badge-warn">Нет</span> <strong><code>.epub</code></strong> — мобильный парсер пока не поддерживает EPUB; этот формат открывается на ПК.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Нужны ли облака?</h3>
+        <ul class="clean">
+          <li><strong>• Не обязательны:</strong> локальная библиотека, поиск, чтение, оформление, цитаты и закладки работают в самолёте без сети.</li>
+          <li><strong>• Интернет по желанию:</strong> только если вы решите скачать новую книгу через OPDS-каталог.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: SHELVES & OPDS -->
+  <section class="slide" data-index="1">
+    <span class="eyebrow">Хранилище и пополнение библиотеки</span>
+    <h2>Локальные полки и встроенный OPDS-браузер</h2>
+    <p class="lead">
+      На главном экране «Мои библиотеки» объединены ваша локальная библиотека и подключённые OPDS-каталоги. Книги, скачанные из OPDS, сразу попадают на полки и в <code>Books/MyReader/</code>.
+    </p>
+
+    <div class="split">
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div><strong>Карточка «Локальная библиотека»:</strong> показывает путь <code>Books/MyReader</code> и количество книг. Кнопка <em>«Открыть полки»</em> ведёт к обложкам, а если библиотека пустая — сразу открывает импорт файла.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div><strong>Полки с фильтрами и фасетами:</strong> карточка <em>«Продолжить чтение»</em>, группировка по автору, поиск, фильтры <em>«Авторы ▾»</em>, <em>«Серии ▾»</em>, <em>«Теги ▾»</em>, кнопка добавления <code>+ FB2</code> и обзор закладок/цитат.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div><strong>Встроенный OPDS 1.2:</strong> по умолчанию подключены <em>Флибуста</em> и <em>Либрусек</em>. Кнопка <code>+ Подключить библиотеку</code> позволяет добавить любой свой OPDS-сервер (включая домашний Calibre по Wi-Fi или каталог с логином/паролем).</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">4</div>
+          <div><strong>Скачивание в 1 тап:</strong> найдите книгу в каталоге, нажмите <em>«Скачать FB2.ZIP»</em> — приложение само сохранит файл, вытащит обложку и добавит книгу в базу.</div>
+        </div>
+      </div>
+
+      <div class="phones-row">
+        <div class="shot-frame">
+          <img src="./assets/android_library_shelf.png" alt="Локальная библиотека на Android" class="zoomable">
+          <div class="shot-caption">Локальная библиотека: «Продолжить чтение» и полки</div>
+        </div>
+        <div class="shot-frame">
+          <img src="./assets/android_opds_screen.png" alt="OPDS-каталог на Android" class="zoomable">
+          <div class="shot-caption">OPDS-браузер: поиск и загрузка FB2.ZIP в 1 тап</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: MOBILE READER & 5 SHEETS -->
+  <section class="slide" data-index="2">
+    <span class="eyebrow">Мобильный движок WebView Canvas</span>
+    <h2>Читалка и нижние шторки настроек</h2>
+    <p class="lead">
+      Страницы рисуются общим Canvas-рендерером (<code>MobilePageRenderer</code>) — та же типографика, отступы, русские переносы и сноски, что и на ПК. Панели скрываются тапом по центру, чтобы ничто не отвлекало.
+    </p>
+
+    <div class="split">
+      <div class="card">
+        <h3>Управление и 3 шторки</h3>
+        <ul class="clean">
+          <li><strong>• Перелистывание:</strong> свайпы, тапы по краям экрана и опционально <em>кнопки громкости</em>.</li>
+          <li><strong>• Быстрый размер текста:</strong> кнопки <code>A-</code> / <code>A+</code> прямо над нижней панелью (от 12 до 32 sp).</li>
+          <li><strong>• <code>☰ Оглавление</code>:</strong> переход к любой главе книги.</li>
+          <li><strong>• <code>🔍 Поиск</code>:</strong> поиск по тексту внутри открытой книги.</li>
+          <li><strong>• <code>Aa Вид</code>:</strong> пресеты оформления, <em>любой</em> цвет фона и текста, размер шрифта, межстрочный интервал, импорт своих шрифтов (<code>.ttf</code>/<code>.otf</code>/<code>.woff2</code>) и фоновых изображений.</li>
+          <li><strong>• Выделение текста:</strong> долгое нажатие открывает панель цитат и тегов-якорей (со списком цитат этой книги внутри шторки <em>«Цитаты и теги»</em>).</li>
+        </ul>
+      </div>
+
+      <div class="phones-row">
+        <div class="shot-frame">
+          <img src="./assets/android_reader_screen.png" alt="Экран чтения на Android" class="zoomable">
+          <div class="shot-caption">Читалка: верхняя/нижняя кожаные панели и 3 кнопки</div>
+        </div>
+        <div class="shot-frame">
+          <img src="./assets/android_appearance_sheet.png" alt="Шторка Вид на Android" class="zoomable">
+          <div class="shot-caption">Шторка «Вид»: цвета, пресеты, шрифты и громкость</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: QUOTES & BOOKMARKS -->
+  <section class="slide" data-index="3">
+    <span class="eyebrow">Захват мыслей на ходу</span>
+    <h2>Цитаты, закладки и теги-якоря в телефоне</h2>
+    <p class="lead">
+      Выделяйте важные фразы прямо во время чтения — они подсвечиваются на Canvas-странице и сохраняются локально в базе Room с привязкой к текстовому якорю.
+    </p>
+
+    <div class="split-phone">
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div><strong>Плавающая панель выделения:</strong> при долгом нажатии на слово появляется компактная кожаная панель (не перекрывающая бегунки выделения):
+            <br><span style="color:#f5d061;">🟡 Цитата</span> · <span style="color:#6ee7a0;">🟢 Факт/За</span> · <span style="color:#f28b82;">🔴 Спорно</span> · <code>🏷️ В тег</code> · <code>📋 Копировать</code>.
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div><strong>Шторка <code>QuoteCaptureSheet</code>:</strong> позволяет уточнить роль фрагмента, присвоить или создать теги, привязать тег-якорь к месту в тексте и дописать личную заметку.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div><strong>Просмотр и возврат:</strong> все сохранённые выписки и теги-якоря этой книги доступны из шторки захвата через переход в <em>«Цитаты и теги»</em>.</div>
+        </div>
+        <div class="card" style="margin-top:4px;">
+          <h3 style="color:var(--amber);">Честно о разнице с ПК</h3>
+          <p style="font-size:13.5px;color:var(--ink-muted);">
+            На одном Android <strong>нет</strong> глобальной Картотеки архивариуса (5 вкладок с разбором и пасьянсом по всем книгам), <strong>нет</strong> экспорта подборок в Markdown и <strong>нет</strong> Слоя 2 «Осмысление». Эти инструменты живут на ПК.
+          </p>
+        </div>
+      </div>
+
+      <div class="shot-frame shot-phone">
+        <img src="./assets/android_quote_sheet.png" alt="Панель выделения и шторка сохранения цитаты на Android" class="zoomable">
+        <div class="shot-caption">Выделение → выбор роли, тегов и заметки в 1 экран</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: HONEST LIMITATIONS -->
+  <section class="slide" data-index="4">
+    <span class="eyebrow">Без прикрас — реальные границы</span>
+    <h2>Что недоступно на одном Android без ПК</h2>
+    <p class="lead">
+      Чтобы не было неожиданностей, честно перечисляем всё, что в автономном Android-приложении не создаётся само или работает только в связке с ПК.
+    </p>
+
+    <div class="split-phone">
+      <div class="grid-2" style="margin-top:0;">
+        <div class="card card-highlight">
+          <span class="badge-warn" style="margin-bottom:8px;">Нужен ПК для создания слоя</span>
+          <h3>Английский в контексте</h3>
+          <ul class="clean">
+            <li><strong>• В APK уже встроены:</strong> рендер английских вкраплений, выбор плотности (<code>~1%</code>, <code>~2%</code>, <code>~3.5%</code>), два профиля проверки (<em>Для слышащих</em> и <em>Без аудио</em>), карточки проверки слов и <strong>нативный офлайн-TTS</strong> (<code>AndroidTtsManager</code>).</li>
+            <li><strong>• Чего нет без ПК:</strong> телефон <strong>не генерирует</strong> языковой слой (<code>.layer.json</code>). Без файла слоя от ПК вы увидите статус <em>«Слой ещё не создан (генерация на ПК)»</em>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge-warn" style="margin-bottom:8px;">Только на ПК</span>
+          <h3>Формат EPUB</h3>
+          <ul class="clean">
+            <li>• Мобильный парсер (<code>Fb2Parser.kt</code>) работает с <strong><code>.fb2</code> и <code>.fb2.zip</code></strong>.</li>
+            <li>• Книги <code>.epub</code> сейчас открываются и парсятся только в Windows-приложении.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge-warn" style="margin-bottom:8px;">Только на ПК</span>
+          <h3>Картотека, Markdown и «Осмысление»</h3>
+          <ul class="clean">
+            <li>• 5-вкладочная Картотека архивариуса, слияние кластеров и метатегов (Слой 2 «Осмысление») и экспорт Markdown работают на ПК.</li>
+            <li>• Android служит удобным «сборщиком цитат» в дороге и хранит их внутри книги.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge-warn" style="margin-bottom:8px;">Только на ПК</span>
+          <h3>Панель Author.Today</h3>
+          <ul class="clean">
+            <li>• Боковая витрина «Популярное / Бестселлеры» с Author.Today встроена только в ПК-версию.</li>
+            <li>• На телефоне для онлайн-библиотек используется OPDS.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="shot-frame shot-phone">
+        <img src="./assets/android_english_panel.png" alt="Раздел Английский в контексте на Android" class="zoomable">
+        <div class="shot-caption">Реальный статус в шторке «Вид» без ПК + готовый офлайн-TTS</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: COMPARISON -->
+  <section class="slide" data-index="5">
+    <span class="eyebrow">Итоговая картина</span>
+    <h2>Только Android vs Связка Android + ПК</h2>
+    <p class="lead">
+      Один телефон уже даёт полноценную, быструю и красивую читалку для FB2 с OPDS, цитатами и полным оформлением. ПК добавляет тяжёлую аналитику, EPUB и генерацию английских слоёв.
+    </p>
+
+    <div class="card">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>Возможность</th>
+            <th>Только Android (без ПК)</th>
+            <th>Что добавит подключение ПК</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Чтение <code>.fb2</code> / <code>.fb2.zip</code> и русские переносы</strong></td>
+            <td><span class="badge-ok">100% автономно</span></td>
+            <td>Общая позиция чтения между телефоном и компьютером</td>
+          </tr>
+          <tr>
+            <td><strong>Чтение <code>.epub</code></strong></td>
+            <td><span class="badge-warn">Нет</span></td>
+            <td>Доступно на ПК</td>
+          </tr>
+          <tr>
+            <td><strong>Хранение в <code>Books/MyReader/</code> (переживает переустановку)</strong></td>
+            <td><span class="badge-ok">100% автономно</span></td>
+            <td>Зеркалирование библиотеки (Яндекс / Drive / Wi-Fi)</td>
+          </tr>
+          <tr>
+            <td><strong>OPDS-каталоги (Флибуста, Либрусек, свой Calibre)</strong></td>
+            <td><span class="badge-ok">100% автономно</span></td>
+            <td>Дополнительно панель Author.Today на ПК</td>
+          </tr>
+          <tr>
+            <td><strong>Оформление: цвета, пресеты, свои шрифты и фоны, кнопки громкости</strong></td>
+            <td><span class="badge-ok">100% автономно</span></td>
+            <td>Режимы «Разворот» и «Секретер» на широком экране</td>
+          </tr>
+          <tr>
+            <td><strong>Цитаты (🟡/🟢/🔴), закладки и теги-якоря в книге</strong></td>
+            <td><span class="badge-ok">100% автономно</span></td>
+            <td>Автоматический перенос цитат в 5-вкладочную Картотеку и Markdown</td>
+          </tr>
+          <tr>
+            <td><strong>Слой 2 «Осмысление» (кластеры и метатеги)</strong></td>
+            <td><span class="badge-warn">Только на ПК</span></td>
+            <td>Анализ всех ваших цитат с телефона (Go-движок или LM Studio)</td>
+          </tr>
+          <tr>
+            <td><strong>Английский в контексте + офлайн-TTS</strong></td>
+            <td><span class="badge-warn">Плеер готов, слой — с ПК</span></td>
+            <td>Генерация <code>.layer.json</code> через LM Studio + синхронизация словаря</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-highlight">
+        <h3>Кому подходит «только Android»</h3>
+        <ul class="clean">
+          <li><strong>• Тем, кто читает FB2/FB2.ZIP в дороге или перед сном</strong> и не хочет зависеть от компьютера или облаков.</li>
+          <li><strong>• Тем, кто берёт книги напрямую из OPDS</strong> (Флибуста, Либрусек, домашний Calibre) и хранит их в <code>Books/MyReader/</code>.</li>
+          <li><strong>• Тем, кому важна гибкая читалка</strong> с любыми цветами, своими шрифтами, закладками и быстрыми цитатами.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Смотрите также</h3>
+        <ul class="clean">
+          <li>• <a href="./desktop_only_ux_presentation.html" style="color:var(--gold);font-weight:600;">Презентация «Только ПК-версия» →</a> — полный функционал программы на Windows без облаков.</li>
+          <li>• <a href="./multi_transport_sync_presentation.html" style="color:var(--gold);font-weight:600;">Презентация «Синхронизация ПК ↔ Android» →</a> — как объединить телефон и ПК за 1–2 минуты.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="lightbox" id="lightbox" title="Нажмите, чтобы закрыть">
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const navBtns = Array.from(document.querySelectorAll('.nav-pill'));
+  const prevBtn = document.getElementById('prev-slide');
+  const nextBtn = document.getElementById('next-slide');
+  const counterEl = document.getElementById('slide-counter');
+  let current = 0;
+
+  function showSlide(idx) {
+    current = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    navBtns.forEach((b, i) => b.classList.toggle('active', i === current));
+    counterEl.textContent = (current + 1) + ' / ' + slides.length;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === slides.length - 1;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  navBtns.forEach((b) => b.addEventListener('click', () => showSlide(Number(b.dataset.slide))));
+  prevBtn.addEventListener('click', () => showSlide(current - 1));
+  nextBtn.addEventListener('click', () => showSlide(current + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (document.getElementById('lightbox').classList.contains('open')) {
+      if (e.key === 'Escape') closeLightbox();
+      return;
+    }
+    if (e.key === 'ArrowRight') showSlide(current + 1);
+    if (e.key === 'ArrowLeft') showSlide(current - 1);
+  });
+
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  function closeLightbox() { lb.classList.remove('open'); lbImg.src = ''; }
+  document.querySelectorAll('img.zoomable').forEach((img) => {
+    img.addEventListener('click', () => {
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click', closeLightbox);
+
+  showSlide(0);
+})();
+</script>
+</body>
+</html>

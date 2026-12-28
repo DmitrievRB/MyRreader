@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Глубокий сливово-индиговый фон -->
+    <radialGradient id="bg-modern" cx="50%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#261428"/>
+      <stop offset="58%" stop-color="#190E20"/>
+      <stop offset="100%" stop-color="#110A16"/>
+    </radialGradient>
+
+    <!-- Мягкое сияние ядра -->
+    <radialGradient id="modern-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF9E6" stop-opacity="1"/>
+      <stop offset="36%" stop-color="#FFD066" stop-opacity="0.65"/>
+      <stop offset="75%" stop-color="#D98A4E" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#D98A4E" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Шлейфы света -->
+    <linearGradient id="trail-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD56B" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFF6D6" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="trail-rose" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E89E7C" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFF6D6" stop-opacity="0.1"/>
+    </linearGradient>
+
+    <!-- Ядро-светоч -->
+    <linearGradient id="core-flame" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#E09438"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Полный фон -->
+  <rect width="512" height="512" fill="url(#bg-modern)"/>
+
+  <!-- Лёгкие разомкнутые орбитальные дуги (без лишнего орнамента) -->
+  <path d="M 136 176 A 144 144 0 0 1 344 142" fill="none" stroke="#F5C76B" stroke-width="2.5" stroke-linecap="round" opacity="0.35"/>
+  <path d="M 378 334 A 144 144 0 0 1 168 370" fill="none" stroke="#E89E7C" stroke-width="2.5" stroke-linecap="round" opacity="0.35"/>
+  <path d="M 148 296 A 116 116 0 0 1 206 150" fill="none" stroke="#F4EBDC" stroke-width="2" stroke-linecap="round" opacity="0.25"/>
+
+  <!-- Мягкие световые шлейфы, втекающие в центр -->
+  <path d="M 170 140 Q 214 196 256 256" fill="none" stroke="url(#trail-gold)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 374 176 Q 312 214 256 256" fill="none" stroke="url(#trail-rose)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 358 358 Q 306 306 256 256" fill="none" stroke="url(#trail-gold)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 218 386 Q 238 320 256 256" fill="none" stroke="url(#trail-rose)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 122 266 Q 190 262 256 256" fill="none" stroke="url(#trail-gold)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 294 114 Q 274 186 256 256" fill="none" stroke="url(#trail-rose)" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- 6 разноразмерных светящихся сфер-источников -->
+  <circle cx="170" cy="140" r="12" fill="#FFD56B"/>
+  <circle cx="374" cy="176" r="10" fill="#E89E7C"/>
+  <circle cx="358" cy="358" r="13" fill="#F5E9D6"/>
+  <circle cx="218" cy="386" r="9" fill="#F2A950"/>
+  <circle cx="122" cy="266" r="11" fill="#F5E9D6"/>
+  <circle cx="294" cy="114" r="8" fill="#FFD56B"/>
+
+  <!-- Аура центрального узла -->
+  <circle cx="256" cy="256" r="94" fill="url(#modern-glow)"/>
+
+  <!-- Лаконичный сияющий светоч-ядро -->
+  <path d="M 256 188 C 282 220, 296 244, 296 268 C 296 292, 278 310, 256 310 C 234 310, 216 292, 216 268 C 216 244, 230 220, 256 188 Z"
+        fill="url(#core-flame)"/>
+  <circle cx="256" cy="264" r="16" fill="#FFFFFF" opacity="0.92"/>
+</svg>

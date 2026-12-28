@@ -1,0 +1,5 @@
+{
+    "error":  "DiskPathPointsToExistentDirectoryError",
+    "description":  "Specified path points to existent directory.",
+    "message":  "По указанному пути уже существует папка."
+}

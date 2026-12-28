@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Тёплый фон кабинета архивариуса: эспрессо и кожа -->
+    <radialGradient id="bg-espresso" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#3E2723"/>
+      <stop offset="55%" stop-color="#241512"/>
+      <stop offset="100%" stop-color="#140B09"/>
+    </radialGradient>
+
+    <!-- Золотое свечение ядра -->
+    <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF7D6" stop-opacity="1"/>
+      <stop offset="30%" stop-color="#FFD54F" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#D49A2A" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#D49A2A" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Градиент золотых потоков -->
+    <linearGradient id="stream-gold-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D49A2A" stop-opacity="0.15"/>
+      <stop offset="55%" stop-color="#F5C35A" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFF2B2" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="stream-gold-r" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D49A2A" stop-opacity="0.15"/>
+      <stop offset="55%" stop-color="#F5C35A" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFF2B2" stop-opacity="1"/>
+    </linearGradient>
+
+    <!-- Страницы раскрытой книги -->
+    <linearGradient id="page-left" x1="0%" y1="0%" x2="100%" y2="15%">
+      <stop offset="0%" stop-color="#D9C3A3"/>
+      <stop offset="70%" stop-color="#F3E5CE"/>
+      <stop offset="100%" stop-color="#C8AE8A"/>
+    </linearGradient>
+    <linearGradient id="page-right" x1="100%" y1="0%" x2="0%" y2="15%">
+      <stop offset="0%" stop-color="#D9C3A3"/>
+      <stop offset="70%" stop-color="#F7ECDA"/>
+      <stop offset="100%" stop-color="#C8AE8A"/>
+    </linearGradient>
+    <linearGradient id="cover-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8E6222"/>
+      <stop offset="50%" stop-color="#D4A13B"/>
+      <stop offset="100%" stop-color="#8E6222"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Полный фон для адаптивных масок Android -->
+  <rect width="512" height="512" fill="url(#bg-espresso)"/>
+
+  <!-- Мягкое фоновое сияние в центре -->
+  <circle cx="256" cy="236" r="140" fill="url(#core-glow)" opacity="0.55"/>
+
+  <!-- Сходящиеся потоки знаний (4 направления -> единый фокус над переплётом) -->
+  <!-- Верхний левый поток -->
+  <path d="M 122 132 C 165 138, 212 172, 256 236"
+        fill="none" stroke="url(#stream-gold-l)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 122 132 C 165 138, 212 172, 256 236"
+        fill="none" stroke="#FFF3C4" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Верхний правый поток -->
+  <path d="M 390 132 C 347 138, 300 172, 256 236"
+        fill="none" stroke="url(#stream-gold-r)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 390 132 C 347 138, 300 172, 256 236"
+        fill="none" stroke="#FFF3C4" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Боковой левый поток -->
+  <path d="M 104 218 C 154 206, 206 214, 256 236"
+        fill="none" stroke="url(#stream-gold-l)" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Боковой правый поток -->
+  <path d="M 408 218 C 358 206, 306 214, 256 236"
+        fill="none" stroke="url(#stream-gold-r)" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Центральный вертикальный луч-ось -->
+  <path d="M 256 106 L 256 236"
+        fill="none" stroke="url(#stream-gold-l)" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- Малые искры-источники на концах дуг -->
+  <circle cx="122" cy="132" r="7" fill="#F5C35A"/>
+  <circle cx="390" cy="132" r="7" fill="#F5C35A"/>
+  <circle cx="104" cy="218" r="6" fill="#E6A942"/>
+  <circle cx="408" cy="218" r="6" fill="#E6A942"/>
+  <circle cx="256" cy="106" r="6" fill="#FFE082"/>
+
+  <!-- Раскрытая книга в нижней половине (внутри safe-zone) -->
+  <!-- Золотая обложка / подложка книги -->
+  <path d="M 118 286 C 166 274, 220 280, 256 300 C 292 280, 346 274, 394 286 L 386 382 C 340 370, 290 376, 256 394 C 222 376, 172 370, 126 382 Z"
+        fill="url(#cover-gold)"/>
+
+  <!-- Левая страница -->
+  <path d="M 130 274 C 174 262, 222 270, 254 294 L 254 378 C 222 358, 176 354, 134 366 Z"
+        fill="url(#page-left)"/>
+
+  <!-- Правая страница -->
+  <path d="M 382 274 C 338 262, 290 270, 258 294 L 258 378 C 290 358, 336 354, 378 366 Z"
+        fill="url(#page-right)"/>
+
+  <!-- Центральный корешок/тень переплёта -->
+  <rect x="253" y="294" width="6" height="84" rx="3" fill="#8E6222" opacity="0.65"/>
+
+  <!-- Единое сияющее ядро в точке схождения над переплётом -->
+  <circle cx="256" cy="236" r="46" fill="url(#core-glow)"/>
+  <circle cx="256" cy="236" r="18" fill="#FFF8DC"/>
+  <circle cx="256" cy="236" r="10" fill="#FFFFFF"/>
+</svg>

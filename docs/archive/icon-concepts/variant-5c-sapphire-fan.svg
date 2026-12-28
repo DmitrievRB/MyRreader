@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Полночный сапфировый фон -->
+    <radialGradient id="bg-sapphire" cx="50%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#121E36"/>
+      <stop offset="58%" stop-color="#0B1324"/>
+      <stop offset="100%" stop-color="#070C18"/>
+    </radialGradient>
+
+    <linearGradient id="sap-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8E6"/>
+      <stop offset="45%" stop-color="#FFD86E"/>
+      <stop offset="100%" stop-color="#CFA034"/>
+    </linearGradient>
+
+    <linearGradient id="sap-crystal-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#FFD86E"/>
+      <stop offset="100%" stop-color="#CFA034"/>
+    </linearGradient>
+    <linearGradient id="sap-crystal-r" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFD86E"/>
+      <stop offset="55%" stop-color="#E08A45"/>
+      <stop offset="100%" stop-color="#9A531E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Полный фон -->
+  <rect width="512" height="512" fill="url(#bg-sapphire)"/>
+
+  <!-- Двухъярусный плотный веер (читается в 64x64) -->
+  <polyline points="116,220 176,144 256,112 336,144 396,220"
+            fill="none" stroke="url(#sap-gold)" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter"/>
+  <polyline points="150,242 198,176 256,150 314,176 362,242"
+            fill="none" stroke="#E08A45" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter" opacity="0.88"/>
+
+  <!-- Плотные лучи-потоки от 5 крупных узлов к центру -->
+  <line x1="256" y1="112" x2="256" y2="174" stroke="#FFD86E" stroke-width="6"/>
+  <line x1="176" y1="144" x2="226" y2="230" stroke="#FFF8E6" stroke-width="5" opacity="0.9"/>
+  <line x1="336" y1="144" x2="286" y2="230" stroke="#E08A45" stroke-width="5" opacity="0.9"/>
+  <line x1="116" y1="220" x2="206" y2="262" stroke="#FFD86E" stroke-width="5" opacity="0.85"/>
+  <line x1="396" y1="220" x2="306" y2="262" stroke="#FFD86E" stroke-width="5" opacity="0.85"/>
+
+  <!-- 5 крупных ромбов-источников по дуге короны -->
+  <polygon points="256,96 272,112 256,128 240,112" fill="#FFF8E6"/>
+  <polygon points="176,129 191,144 176,159 161,144" fill="#FFD86E"/>
+  <polygon points="336,129 351,144 336,159 321,144" fill="#E08A45"/>
+  <polygon points="116,205 131,220 116,235 101,220" fill="#E08A45"/>
+  <polygon points="396,205 411,220 396,235 381,220" fill="#FFD86E"/>
+
+  <!-- Лаконичная V-образная ступенчатая опора внизу -->
+  <polyline points="146,304 256,404 366,304"
+            fill="none" stroke="url(#sap-gold)" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter"/>
+  <polyline points="184,304 256,370 328,304"
+            fill="none" stroke="#E08A45" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" opacity="0.85"/>
+
+  <!-- Широкий гранёный светоч-кристалл в центре -->
+  <polygon points="256,164 192,260 256,348" fill="url(#sap-crystal-l)"/>
+  <polygon points="256,164 320,260 256,348" fill="url(#sap-crystal-r)"/>
+  <polygon points="256,208 224,260 256,312 288,260" fill="#FFF8E6"/>
+</svg>

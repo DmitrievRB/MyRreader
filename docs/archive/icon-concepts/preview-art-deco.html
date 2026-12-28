@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Гранёный Ар-Деко — три варианта иконки «Источник»</title>
+  <style>
+    :root {
+      --bg: #12100e;
+      --card: #1c1916;
+      --prompt-bg: #14110f;
+      --border: #332c25;
+      --text: #f3ede4;
+      --muted: #b0a494;
+      --accent: #e5b34b;
+      --phone-bg: #181c24;
+      --phone-text: #f5f5f5;
+      --phone-border: #2c3340;
+    }
+
+    body.light-preview {
+      --phone-bg: #eef1f6;
+      --phone-text: #1b1e24;
+      --phone-border: #cfd6e0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 20px 56px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .toggle-btn {
+      cursor: pointer;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .variant-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .variant-title {
+      margin: 0;
+      font-size: 20px;
+      color: var(--accent);
+    }
+
+    .prompt-box {
+      background: var(--prompt-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .prompt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .prompt-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .copy-btn {
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .copy-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .prompt-text {
+      margin: 0;
+      font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+      font-size: 13px;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .visual-row {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 720px) {
+      .visual-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-preview {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 18px;
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .hero-box {
+      width: 220px;
+      height: 220px;
+      border-radius: 42px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .masks-panel {
+      background: var(--phone-bg);
+      border: 1px solid var(--phone-border);
+      border-radius: 12px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .masks-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--phone-text);
+      opacity: 0.72;
+      text-align: center;
+      margin: 0 0 18px;
+    }
+
+    .masks-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .launcher-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      width: 88px;
+    }
+
+    .mask {
+      width: 64px;
+      height: 64px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .mask svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .mask-circle {
+      border-radius: 50%;
+    }
+
+    .mask-squircle {
+      border-radius: 22px;
+    }
+
+    .mask-rounded {
+      border-radius: 14px;
+    }
+
+    .app-label {
+      font-size: 12px;
+      color: var(--phone-text);
+      font-weight: 500;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .mask-caption {
+      font-size: 11px;
+      color: var(--phone-text);
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Гранёный Ар-Деко — три варианта иконки «Источник»</h1>
+        <p class="subtitle">Развитие Варианта 3B: разные палитры, геометрия и масштаб знака. Формат: полный промпт → изображение.</p>
+      </div>
+      <button class="toggle-btn" id="themeToggle" type="button">Переключить обои телефона (Тёмные / Светлые)</button>
+    </header>
+
+    <main class="stack">
+      <!-- Вариант 4A -->
+      <section class="variant-card">
+        <h2 class="variant-title">Вариант 4A — «Солнечный витраж / Веерный Ар-Деко»</h2>
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span class="prompt-label">Полный промпт</span>
+            <button class="copy-btn" type="button" data-copy="p4a">Копировать промпт</button>
+          </div>
+          <pre class="prompt-text" id="p4a">Квадратная иконка приложения (1:1) для программы чтения и сбора знаний «Источник». Стиль: гранёный Ар-Деко, солнечный витраж и ступенчатая веерная архитектура. Фон: глубокий обсидианово-эспрессовый (#241612 → #0C0807). Внутри безопасной зоны (~20% отступ от краёв под адаптивные маски Android) — двойная верхняя веерная корона и нижняя ступенчатая чаша-опора из линий шампанского золота (#FFE69B) и меди (#D9783B). В центре — высокий гранёный кристалл-светоч с ярким ромбовидным ядром цвета слоновой кости (#FFF9E8) и чёткой вертикальной осью. К центру сходятся 8 витражных лучей от 6 ромбовидных узлов-источников на вершинах веерной короны. Строго без текста, букв и цифр, без водяной тематики (никаких капель, волн, фонтанов). Чёткая геометрия и высокая контрастность в мелком размере.</pre>
+        </div>
+        <div class="visual-row">
+          <div class="hero-preview">
+            <div class="hero-box" data-svg="v4a"></div>
+          </div>
+          <div class="masks-panel">
+            <p class="masks-title">Предпросмотр в адаптивных масках Android (64×64)</p>
+            <div class="masks-row">
+              <div class="launcher-item">
+                <div class="mask mask-circle" data-svg="v4a"></div>
+                <span class="app-label">Источник</span>
+                <span class="mask-caption">Круг</span>
+              </div>
+              <div class="launcher-item">
+                <div class="mask mask-squircle" data-svg="v4a"></div>
+                <span class="app-label">Источник</span>
+                <span class="mask-caption">Сквиркл</span>
+              </div>
+              <div class="launcher-item">
+                <div class="mask mask-rounded" data-svg="v4a"></div>
+                <span class="app-label">Источник</span>
+                <span class="mask-caption">Квадрат</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Вариант 4B -->
+      <section class="variant-card">
+        <h2 class="variant-title">Вариант 4B — «Изумруд и латунь / Библиотечный Ар-Деко»</h2>
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span class="prompt-label">Полный промпт</span>
+            <button class="copy-btn" type="button" data-copy="p4b">Копировать промпт</button>
+          </div>
+          <pre class="prompt-text" id="p4b">Квадратная иконка приложения (1:1) для программы чтения и сбора знаний «Источник». Стиль: библиотечный Ар-Деко в эстетике зелёного сукна и полированной латуни. Фон: глубокий изумрудно-малахитовый (#10332C → #061513). Внутри безопасной зоны (~20% отступ от краёв) — строгая восьмиугольная двойная рамка со срезанными углами и угловыми золотыми скобками (#F7CF65 и медь #D47D45). В центре — четырёхгранная призма-светоч с бело-золотым сияющим ядром. От 8 ромбовидных узлов-источников (золото, медь, слоновая кость #F5EBD4) по периметру восьмиугольника сходятся прямые геометрические каналы к центру. Строго без текста, букв и цифр, без водяной тематики. Благородный, спокойный и мгновенно читаемый силуэт.</pre>
+        </div>
+        <div class="visual-row">
+          <div class="hero-preview">
+            <div class="hero-box" data-svg="v4b"></div>
+          </div>
+          <div class="masks-panel">
+            <p class="masks-title">Предпросмотр в адаптивных масках Android (64×64)</p>
+            <div class="masks-row">
+              <div class="launcher-item">
+                <div class="mask mask-circle" data-svg="v4b"></div>
+                <span class="app-label">Источник</span>
+                <span class="mask-caption">Круг</span>
+              </div>
+              <div class="launcher-item">
+                <div class="mask mask-squircle" data-svg="v4b"></div>
+                <span class="app-label">Источник</span>
+                <span class="mask-caption">Сквиркл</span>
+              </div>
+              <div class="launcher-item">
+                <div class="mask mask-rounded" data-svg="v4b"></div>
+                <span class="app-label">Источник</span>
+                <span class="mask-caption">Квадрат</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Вариант 4C -->
+      <section class="variant-card">
+        <h2 class="variant-title">Вариант 4C — «Монолит / Нео-Ар-Деко (Крупный знак)»</h2>
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span class="prompt-label">Полный промпт</span>
+            <button class="copy-btn" type="button" data-copy="p4c">Копировать промпт</button>
+          </div>
+          <pre class="prompt-text" id="p4c">Квадратная иконка приложения (1:1) для программы чтения и сбора знаний «Источник». Стиль: крупный лаконичный Нео-Ар-Деко с максимальной читаемостью на маленьком экране смартфона. Фон: глубокий полночный сливово-графитовый (#1D1426 → #0B0711). Внутри безопасной зоны (~20% отступ от краёв) — 4 широких ступенчатых шеврона-потока со сторон света (сатиновое золото #FFD66B, бронза #9E5F24, тёплый крем #FFF6DF) и 4 крупных угловых ромба-источника. В центре — большой бритвенно-чёткий гранёный светоч-кристалл с яркой бело-кремовой сердцевиной. Строго без текста, букв и цифр, без водяной тематики. Минимум мелких линий, максимум выразительности и узнаваемости в размере 64×64.</pre>
+        </div>
+        <div class="visual-row">
+          <div class="hero-preview">
+            <div class="hero-box" data-svg="v4c"></div>
+          </div>
+          <div class="masks-panel">
+            <p class="masks-title">Предпросмотр в адаптивных масках Android (64×64)</p>
+            <div class="masks-row">
+              <div class="launcher-item">
+                <div class="mask mask-circle" data-svg="v4c"></div>
+                <span class="app-label">Источник</span>
+                <span class="mask-caption">Круг</span>
+              </div>
+              <div class="launcher-item">
+                <div class="mask mask-squircle" data-svg="v4c"></div>
+                <span class="app-label">Источник</span>
+                <span class="mask-caption">Сквиркл</span>
+              </div>
+              <div class="launcher-item">
+                <div class="mask mask-rounded" data-svg="v4c"></div>
+                <span class="app-label">Источник</span>
+                <span class="mask-caption">Квадрат</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const SVG_TEMPLATES = {
+      v4a: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <defs>
+          <radialGradient id="__PREFIX__bg-obsidian-espresso" cx="50%" cy="48%" r="68%">
+            <stop offset="0%" stop-color="#241612"/>
+            <stop offset="58%" stop-color="#150D0B"/>
+            <stop offset="100%" stop-color="#0C0807"/>
+          </radialGradient>
+          <linearGradient id="__PREFIX__champagne-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFF9E8"/>
+            <stop offset="38%" stop-color="#FFE69B"/>
+            <stop offset="75%" stop-color="#C98E2E"/>
+            <stop offset="100%" stop-color="#8A5915"/>
+          </linearGradient>
+          <linearGradient id="__PREFIX__copper-brass" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#F2B484"/>
+            <stop offset="55%" stop-color="#D9783B"/>
+            <stop offset="100%" stop-color="#8C4219"/>
+          </linearGradient>
+          <linearGradient id="__PREFIX__sun-crystal-l" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFDF5"/>
+            <stop offset="45%" stop-color="#FFE69B"/>
+            <stop offset="100%" stop-color="#C98E2E"/>
+          </linearGradient>
+          <linearGradient id="__PREFIX__sun-crystal-r" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFE69B"/>
+            <stop offset="50%" stop-color="#D9783B"/>
+            <stop offset="100%" stop-color="#9A4E1E"/>
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" fill="url(#__PREFIX__bg-obsidian-espresso)"/>
+        <polyline points="122,202 184,132 256,104 328,132 390,202" fill="none" stroke="url(#__PREFIX__champagne-gold)" stroke-width="3.5" opacity="0.72"/>
+        <polyline points="148,220 198,158 256,134 314,158 364,220" fill="none" stroke="url(#__PREFIX__copper-brass)" stroke-width="2.5" opacity="0.65"/>
+        <polyline points="134,312 192,374 256,404 320,374 378,312" fill="none" stroke="url(#__PREFIX__champagne-gold)" stroke-width="3.5" opacity="0.72"/>
+        <polyline points="160,294 206,348 256,374 306,348 352,294" fill="none" stroke="url(#__PREFIX__copper-brass)" stroke-width="2.5" opacity="0.65"/>
+        <g stroke-linecap="square">
+          <line x1="256" y1="104" x2="256" y2="176" stroke="#FFE69B" stroke-width="4"/>
+          <line x1="256" y1="404" x2="256" y2="336" stroke="#C98E2E" stroke-width="4"/>
+          <line x1="184" y1="132" x2="228" y2="218" stroke="#D9783B" stroke-width="3" opacity="0.85"/>
+          <line x1="328" y1="132" x2="284" y2="218" stroke="#FFF9E8" stroke-width="3" opacity="0.85"/>
+          <line x1="122" y1="202" x2="206" y2="246" stroke="#FFF9E8" stroke-width="3" opacity="0.8"/>
+          <line x1="390" y1="202" x2="306" y2="246" stroke="#D9783B" stroke-width="3" opacity="0.8"/>
+          <line x1="134" y1="312" x2="208" y2="274" stroke="#D9783B" stroke-width="3" opacity="0.8"/>
+          <line x1="378" y1="312" x2="304" y2="274" stroke="#FFF9E8" stroke-width="3" opacity="0.8"/>
+        </g>
+        <polygon points="256,92 267,104 256,116 245,104" fill="#FFF9E8"/>
+        <polygon points="184,121 194,132 184,143 174,132" fill="#D9783B"/>
+        <polygon points="328,121 338,132 328,143 318,132" fill="#FFE69B"/>
+        <polygon points="122,191 132,202 122,213 112,202" fill="#FFE69B"/>
+        <polygon points="390,191 400,202 390,213 380,202" fill="#D9783B"/>
+        <polygon points="256,393 266,404 256,415 246,404" fill="#C98E2E"/>
+        <polygon points="256,164 202,256 256,348" fill="url(#__PREFIX__sun-crystal-l)"/>
+        <polygon points="256,164 310,256 256,348" fill="url(#__PREFIX__sun-crystal-r)"/>
+        <polygon points="256,204 228,256 256,308 284,256" fill="#FFF9E8" opacity="0.94"/>
+        <line x1="256" y1="176" x2="256" y2="336" stroke="#FFFFFF" stroke-width="2" opacity="0.75"/>
+      </svg>`,
+
+      v4b: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <defs>
+          <radialGradient id="__PREFIX__bg-emerald" cx="50%" cy="50%" r="68%">
+            <stop offset="0%" stop-color="#10332C"/>
+            <stop offset="60%" stop-color="#0A221E"/>
+            <stop offset="100%" stop-color="#061513"/>
+          </radialGradient>
+          <linearGradient id="__PREFIX__brass-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFF2C2"/>
+            <stop offset="45%" stop-color="#F7CF65"/>
+            <stop offset="100%" stop-color="#C58D27"/>
+          </linearGradient>
+          <linearGradient id="__PREFIX__em-prism-tl" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFDF4"/>
+            <stop offset="100%" stop-color="#F7CF65"/>
+          </linearGradient>
+          <linearGradient id="__PREFIX__em-prism-tr" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#F7CF65"/>
+            <stop offset="100%" stop-color="#C58D27"/>
+          </linearGradient>
+          <linearGradient id="__PREFIX__em-prism-bl" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#B87624"/>
+            <stop offset="100%" stop-color="#E8B94B"/>
+          </linearGradient>
+          <linearGradient id="__PREFIX__em-prism-br" x1="100%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#7F4C16"/>
+            <stop offset="100%" stop-color="#C58D27"/>
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" fill="url(#__PREFIX__bg-emerald)"/>
+        <polygon points="186,112 326,112 400,186 400,326 326,400 186,400 112,326 112,186" fill="none" stroke="url(#__PREFIX__brass-gold)" stroke-width="4" opacity="0.82"/>
+        <polygon points="196,126 316,126 386,196 386,316 316,386 196,386 126,316 126,196" fill="none" stroke="#D47D45" stroke-width="2" opacity="0.58"/>
+        <g fill="none" stroke="#F7CF65" stroke-width="3" opacity="0.72">
+          <polyline points="154,136 136,136 136,154"/>
+          <polyline points="358,136 376,136 376,154"/>
+          <polyline points="154,376 136,376 136,358"/>
+          <polyline points="358,376 376,376 376,358"/>
+        </g>
+        <g stroke-linecap="square">
+          <line x1="256" y1="112" x2="256" y2="180" stroke="#F7CF65" stroke-width="4"/>
+          <line x1="256" y1="400" x2="256" y2="332" stroke="#F7CF65" stroke-width="4"/>
+          <line x1="112" y1="256" x2="184" y2="256" stroke="#F7CF65" stroke-width="4"/>
+          <line x1="400" y1="256" x2="328" y2="256" stroke="#F7CF65" stroke-width="4"/>
+          <line x1="149" y1="149" x2="218" y2="218" stroke="#F5EBD4" stroke-width="3.5"/>
+          <line x1="363" y1="149" x2="294" y2="218" stroke="#D47D45" stroke-width="3.5"/>
+          <line x1="149" y1="363" x2="218" y2="294" stroke="#D47D45" stroke-width="3.5"/>
+          <line x1="363" y1="363" x2="294" y2="294" stroke="#F5EBD4" stroke-width="3.5"/>
+        </g>
+        <polygon points="256,102 266,112 256,122 246,112" fill="#F7CF65"/>
+        <polygon points="256,390 266,400 256,410 246,400" fill="#F7CF65"/>
+        <polygon points="102,256 112,246 122,256 112,266" fill="#F7CF65"/>
+        <polygon points="390,256 400,246 410,256 400,266" fill="#F7CF65"/>
+        <polygon points="149,138 160,149 149,160 138,149" fill="#F5EBD4"/>
+        <polygon points="363,138 374,149 363,160 352,149" fill="#D47D45"/>
+        <polygon points="149,352 160,363 149,374 138,363" fill="#D47D45"/>
+        <polygon points="363,352 374,363 363,374 352,363" fill="#F5EBD4"/>
+        <polygon points="256,178 192,256 256,256" fill="url(#__PREFIX__em-prism-tl)"/>
+        <polygon points="256,178 320,256 256,256" fill="url(#__PREFIX__em-prism-tr)"/>
+        <polygon points="192,256 256,334 256,256" fill="url(#__PREFIX__em-prism-bl)"/>
+        <polygon points="320,256 256,334 256,256" fill="url(#__PREFIX__em-prism-br)"/>
+        <polygon points="256,216 226,256 256,296 286,256" fill="#FFFDF4" opacity="0.93"/>
+      </svg>`,
+
+      v4c: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <defs>
+          <radialGradient id="__PREFIX__bg-midnight-plum" cx="50%" cy="50%" r="68%">
+            <stop offset="0%" stop-color="#1D1426"/>
+            <stop offset="60%" stop-color="#120C19"/>
+            <stop offset="100%" stop-color="#0B0711"/>
+          </radialGradient>
+          <linearGradient id="__PREFIX__monolith-gold-l" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFF6DF"/>
+            <stop offset="42%" stop-color="#FFD66B"/>
+            <stop offset="100%" stop-color="#D19129"/>
+          </linearGradient>
+          <linearGradient id="__PREFIX__monolith-gold-r" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFD66B"/>
+            <stop offset="55%" stop-color="#D19129"/>
+            <stop offset="100%" stop-color="#9E5F24"/>
+          </linearGradient>
+          <linearGradient id="__PREFIX__chevron-bronze" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#E5A84A"/>
+            <stop offset="100%" stop-color="#9E5F24"/>
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" fill="url(#__PREFIX__bg-midnight-plum)"/>
+        <polyline points="200,148 256,104 312,148" fill="none" stroke="#FFD66B" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"/>
+        <polyline points="200,364 256,408 312,364" fill="none" stroke="url(#__PREFIX__chevron-bronze)" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"/>
+        <polyline points="148,200 104,256 148,312" fill="none" stroke="#FFF6DF" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter" opacity="0.9"/>
+        <polyline points="364,200 408,256 364,312" fill="none" stroke="#D19129" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"/>
+        <polygon points="144,126 162,144 144,162 126,144" fill="#FFD66B"/>
+        <polygon points="368,126 386,144 368,162 350,144" fill="#FFF6DF"/>
+        <polygon points="144,350 162,368 144,386 126,368" fill="#FFF6DF"/>
+        <polygon points="368,350 386,368 368,386 350,368" fill="#D19129"/>
+        <polygon points="256,156 186,256 256,356" fill="url(#__PREFIX__monolith-gold-l)"/>
+        <polygon points="256,156 326,256 256,356" fill="url(#__PREFIX__monolith-gold-r)"/>
+        <polygon points="256,204 220,256 256,308 292,256" fill="#FFF6DF"/>
+        <polygon points="256,232 238,256 256,280 274,256" fill="#FFFFFF"/>
+      </svg>`
+    };
+
+    document.querySelectorAll('[data-svg]').forEach((el, idx) => {
+      const key = el.getAttribute('data-svg');
+      const tpl = SVG_TEMPLATES[key];
+      if (tpl) {
+        el.innerHTML = tpl.replaceAll('__PREFIX__', `ad_${idx}_`);
+      }
+    });
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.body.classList.toggle('light-preview');
+    });
+
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.getAttribute('data-copy'));
+        if (!target) return;
+        navigator.clipboard?.writeText(target.textContent.trim()).then(() => {
+          const old = btn.textContent;
+          btn.textContent = 'Скопировано';
+          setTimeout(() => { btn.textContent = old; }, 1400);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

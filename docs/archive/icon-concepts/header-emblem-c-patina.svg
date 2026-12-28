@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="c-glow" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#FFF5D9" stop-opacity="0.65"/>
+      <stop offset="52%" stop-color="#6FA097" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#6FA097" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Кораллово-янтарный поток слева -->
+    <linearGradient id="c-stream-warm" x1="0%" y1="30%" x2="100%" y2="70%">
+      <stop offset="0%" stop-color="#C96A42" stop-opacity="0.12"/>
+      <stop offset="50%" stop-color="#DFAC69" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#FFF3CF" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <!-- Тёплая левая и патиново-бирюзовая правая стороны книги -->
+    <linearGradient id="c-page-warm" x1="0%" y1="0%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#D98B5F"/>
+      <stop offset="45%" stop-color="#E8D5B2"/>
+      <stop offset="100%" stop-color="#C9A272"/>
+    </linearGradient>
+    <linearGradient id="c-page-patina" x1="100%" y1="0%" x2="0%" y2="20%">
+      <stop offset="0%" stop-color="#5B8C85"/>
+      <stop offset="50%" stop-color="#8CB5AD"/>
+      <stop offset="100%" stop-color="#DFD7C4"/>
+    </linearGradient>
+
+    <!-- Кристалл с тёпло-золотым (слева) и патиновым (справа) переливом -->
+    <linearGradient id="c-facet-tl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="100%" stop-color="#F2C88B"/>
+    </linearGradient>
+    <linearGradient id="c-facet-tr" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D6EAE5"/>
+      <stop offset="100%" stop-color="#6FA097"/>
+    </linearGradient>
+    <linearGradient id="c-facet-bl" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C96A42"/>
+      <stop offset="100%" stop-color="#DFAC69"/>
+    </linearGradient>
+    <linearGradient id="c-facet-br" x1="100%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#3C615C"/>
+      <stop offset="100%" stop-color="#7EB0A6"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="128" cy="112" r="92" fill="url(#c-glow)"/>
+
+  <!-- Тёплые кораллово-янтарные потоки слева -->
+  <path d="M 22 78 C 54 74, 82 92, 114 108" fill="none" stroke="url(#c-stream-warm)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 18 108 C 52 102, 82 110, 114 114" fill="none" stroke="url(#c-stream-warm)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 30 134 C 60 128, 86 124, 116 120" fill="none" stroke="url(#c-stream-warm)" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Мини-карточки источников слева -->
+  <rect x="34" y="66" width="15" height="11" rx="2" transform="rotate(-12 41 71)" fill="#E8D5B2" stroke="#C96A42" stroke-width="1"/>
+  <rect x="58" y="86" width="13" height="10" rx="2" transform="rotate(8 64 91)" fill="#F5D39E" stroke="#BC7F3C" stroke-width="1"/>
+  <circle cx="44" cy="116" r="2.5" fill="#DFAC69"/>
+
+  <!-- Переплёт и книга -->
+  <path d="M 38 152 C 74 142, 106 148, 128 164 C 150 148, 182 142, 218 152 L 210 194 C 176 184, 148 190, 128 204 C 108 190, 80 184, 46 194 Z"
+        fill="#332018" stroke="#84633E" stroke-width="2"/>
+
+  <!-- Антикварные закладки-разделители справа (приглушённая патина и золото) -->
+  <rect x="208" y="144" width="10" height="12" rx="2" fill="#6FA097" stroke="#3C615C" stroke-width="1"/>
+  <rect x="212" y="158" width="10" height="12" rx="2" fill="#DFAC69" stroke="#6A4933" stroke-width="1"/>
+  <rect x="209" y="172" width="10" height="12" rx="2" fill="#4B7570" stroke="#2D4A46" stroke-width="1"/>
+
+  <!-- Страницы: тёплая слева, антикварная бирюзовая патина справа -->
+  <path d="M 52 134 C 82 126, 108 136, 127 158 L 127 188 C 108 172, 82 168, 56 178 Z"
+        fill="url(#c-page-warm)" stroke="#8A6438" stroke-width="1.2"/>
+  <path d="M 204 134 C 174 126, 148 136, 129 158 L 129 188 C 148 172, 174 168, 200 178 Z"
+        fill="url(#c-page-patina)" stroke="#4B7570" stroke-width="1.2"/>
+
+  <!-- Строки текста на правой странице -->
+  <g stroke="#2F4D49" stroke-width="1.5" stroke-linecap="round" opacity="0.55">
+    <line x1="146" y1="148" x2="188" y2="142"/>
+    <line x1="146" y1="157" x2="184" y2="152"/>
+    <line x1="146" y1="166" x2="180" y2="162"/>
+  </g>
+
+  <!-- Бордовая лента-закладка -->
+  <path d="M 134 196 L 146 196 L 154 226 L 144 219 L 136 227 Z"
+        fill="#B44332" stroke="#631C14" stroke-width="1"/>
+
+  <!-- Хрустальный кристалл с тёпло-золотым и патиновым переливом -->
+  <polygon points="128,44 92,104 128,104" fill="url(#c-facet-tl)" stroke="#FFFDF5" stroke-width="1"/>
+  <polygon points="128,44 164,104 128,104" fill="url(#c-facet-tr)" stroke="#E3F0ED" stroke-width="1"/>
+  <polygon points="128,44 82,104 92,104" fill="#F2C88B" opacity="0.85"/>
+  <polygon points="128,44 174,104 164,104" fill="#6FA097" opacity="0.85"/>
+  <polygon points="92,104 128,162 128,104" fill="url(#c-facet-bl)" stroke="#FFF3CF" stroke-width="1"/>
+  <polygon points="164,104 128,162 128,104" fill="url(#c-facet-br)" stroke="#9CC4BC" stroke-width="1"/>
+  <polygon points="82,104 128,162 92,104" fill="#DFAC69" opacity="0.9"/>
+  <polygon points="174,104 128,162 164,104" fill="#4B7570" opacity="0.9"/>
+
+  <line x1="82" y1="104" x2="174" y2="104" stroke="#FFFDF5" stroke-width="1.6" opacity="0.9"/>
+  <line x1="128" y1="44" x2="128" y2="162" stroke="#FFFDF5" stroke-width="1.4" opacity="0.78"/>
+</svg>

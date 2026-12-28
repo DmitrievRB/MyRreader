@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Благородный тёмно-бордовый / бронзовый фон -->
+    <radialGradient id="bg-burgundy" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#4A1E24"/>
+      <stop offset="58%" stop-color="#2B1115"/>
+      <stop offset="100%" stop-color="#17080B"/>
+    </radialGradient>
+
+    <!-- Тёплое золотое сияние светоча -->
+    <radialGradient id="beacon-aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF4CC" stop-opacity="1"/>
+      <stop offset="38%" stop-color="#F2B84B" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#F2B84B" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Градиент пламени / зерна знания -->
+    <linearGradient id="flame-gold" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="45%" stop-color="#FFD466"/>
+      <stop offset="100%" stop-color="#C97F24"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Полный фон -->
+  <rect width="512" height="512" fill="url(#bg-burgundy)"/>
+
+  <!-- Тиснёный круглый медальон (внутри safe-zone) -->
+  <circle cx="256" cy="256" r="154" fill="none" stroke="#C59244" stroke-width="4" opacity="0.55"/>
+  <circle cx="256" cy="256" r="142" fill="none" stroke="#C59244" stroke-width="1.5" opacity="0.35"/>
+
+  <!-- Линии притяжения от 6 узлов-источников к центру -->
+  <g stroke="#E3B15A" stroke-width="2.5" opacity="0.65">
+    <line x1="256" y1="126" x2="256" y2="256"/>
+    <line x1="368" y1="191" x2="256" y2="256"/>
+    <line x1="368" y1="321" x2="256" y2="256"/>
+    <line x1="256" y1="386" x2="256" y2="256"/>
+    <line x1="144" y1="321" x2="256" y2="256"/>
+    <line x1="144" y1="191" x2="256" y2="256"/>
+  </g>
+
+  <!-- Созвездие из 6 малых узлов-источников вокруг центра -->
+  <g>
+    <circle cx="256" cy="126" r="10" fill="#FFE08A"/>
+    <circle cx="368" cy="191" r="9" fill="#E8A94B"/>
+    <circle cx="368" cy="321" r="9" fill="#F2E2C4"/>
+    <circle cx="256" cy="386" r="10" fill="#E8A94B"/>
+    <circle cx="144" cy="321" r="9" fill="#FFE08A"/>
+    <circle cx="144" cy="191" r="9" fill="#F2E2C4"/>
+  </g>
+
+  <!-- Аура центрального светоча -->
+  <circle cx="256" cy="256" r="88" fill="url(#beacon-aura)"/>
+
+  <!-- Геометрический светоч / зерно знания в центре -->
+  <path d="M 256 184 C 282 218, 298 242, 298 268 C 298 294, 279 314, 256 314 C 233 314, 214 294, 214 268 C 214 242, 230 218, 256 184 Z"
+        fill="url(#flame-gold)"/>
+
+  <!-- Внутренний светящийся стержень пламени -->
+  <path d="M 256 218 C 269 238, 276 254, 276 270 C 276 284, 267 294, 256 294 C 245 294, 236 284, 236 270 C 236 254, 243 238, 256 218 Z"
+        fill="#FFFDF5"/>
+</svg>

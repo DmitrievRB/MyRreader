@@ -1,0 +1,50 @@
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <title>Новые поступления</title>
+  <subtitle>Свежие книги в библиотеке</subtitle>
+  <updated>2024-01-15T10:30:00Z</updated>
+  <id>tag:example.com,2024:/feed/new</id>
+  <link rel="self" href="/opds/new?page=1" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="next" href="/opds/new?page=2" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="up" href="/opds" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <opensearch:totalResults>45</opensearch:totalResults>
+  <entry>
+    <title>Хроники Архивариуса</title>
+    <id>tag:example.com,2024:/book/101</id>
+    <updated>2024-01-15T09:00:00Z</updated>
+    <published>2023-11-01T00:00:00Z</published>
+    <link rel="alternate" href="/b/101"/>
+    <link rel="http://opds-spec.org/image" href="/covers/1.jpg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="/covers/1_thumb.jpg"/>
+    <link rel="related" type="application/atom+xml;profile=opds-catalog" href="/opds/author/5" title="Все книги автора"/>
+    <link rel="enclosure" href="/b/101/fb2" type="application/fb2+zip" length="1048576" title="FB2 (ZIP)"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="/b/101/epub" type="application/epub+zip" length="2097152" title="EPUB"/>
+    <link rel="http://opds-spec.org/acquisition" href="/b/101/mobi" type="application/x-mobipocket-ebook" length="1572864" title="MOBI"/>
+    <summary type="html">&lt;p&gt;Увлекательный роман о тайнах старинной библиотеки.&lt;/p&gt;&lt;br/&gt;Серия: Архивариус #2</summary>
+    <content type="html">&lt;p&gt;Увлекательный роман о тайнах старинной библиотеки.&lt;/p&gt;&lt;br/&gt;Серия: Архивариус #2</content>
+    <author>
+      <name>Иван Петров</name>
+      <uri>http://example.com/authors/ivan-petrov</uri>
+    </author>
+    <category term="Фантастика" scheme="http://opds-spec.org/category"/>
+    <dc:creator>Иван Петров</dc:creator>
+    <dc:title>Хроники Архивариуса</dc:title>
+  </entry>
+  <entry>
+    <title>Огни Сибири</title>
+    <id>tag:example.com,2024:/book/102</id>
+    <updated>2024-01-15T09:30:00Z</updated>
+    <published>2023-12-10T00:00:00Z</published>
+    <link rel="alternate" href="/b/102"/>
+    <link rel="http://opds-spec.org/image" href="/covers/2.jpg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="/covers/2_thumb.jpg"/>
+    <link rel="enclosure" href="/b/102/epub" type="application/epub+zip" length="3145728" title="EPUB"/>
+    <summary>Приключенческий роман о поисках утраченного города в сибирской тайге. Автор раскрывает загадки древних цивилизаций и их связи с природой.</summary>
+    <author>
+      <name>Мария Соколова</name>
+      <uri>http://example.com/authors/maria-sokolova</uri>
+    </author>
+    <category term="Приключения" scheme="http://opds-spec.org/category"/>
+    <dc:creator>Мария Соколова</dc:creator>
+    <dc:title>Огни Сибири</dc:title>
+  </entry>
+</feed>

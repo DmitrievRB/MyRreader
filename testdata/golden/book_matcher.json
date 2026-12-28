@@ -1,0 +1,241 @@
+{
+  "scenarios": [
+    {
+      "name": "drive_id_unchanged_and_changed",
+      "localBooks": [
+        {
+          "id": 1,
+          "title": "Dune",
+          "author": "Herbert",
+          "filename": "dune.fb2.zip",
+          "filePath": "books/dune.fb2.zip",
+          "fileMd5": "aaa111",
+          "driveFileId": "drv-1"
+        },
+        {
+          "id": 2,
+          "title": "Foundation",
+          "author": "Asimov",
+          "filename": "foundation.fb2",
+          "filePath": "books/foundation.fb2",
+          "fileMd5": "bbb222",
+          "driveFileId": "drv-2"
+        }
+      ],
+      "remoteFiles": [
+        {
+          "id": "drv-1",
+          "name": "dune_renamed.fb2.zip",
+          "md5Checksum": "AAA111",
+          "isFolder": false,
+          "trashed": false
+        },
+        {
+          "id": "drv-2",
+          "name": "foundation.fb2",
+          "md5Checksum": "ccc333",
+          "isFolder": false,
+          "trashed": false
+        }
+      ],
+      "expected": [
+        {
+          "localBookId": 1,
+          "remoteFileId": "drv-1",
+          "matchedBy": "drive_id",
+          "needsLink": false,
+          "contentChanged": false
+        },
+        {
+          "localBookId": 2,
+          "remoteFileId": "drv-2",
+          "matchedBy": "drive_id",
+          "needsLink": false,
+          "contentChanged": true
+        }
+      ]
+    },
+    {
+      "name": "md5_tiebreak_by_filename",
+      "localBooks": [
+        {
+          "id": 10,
+          "title": "Solaris",
+          "author": "Lem",
+          "filename": "solaris.fb2.zip",
+          "filePath": "books/solaris.fb2.zip",
+          "fileMd5": "deadbeef",
+          "driveFileId": ""
+        }
+      ],
+      "remoteFiles": [
+        {
+          "id": "drv-copy",
+          "name": "solaris_copy.fb2.zip",
+          "md5Checksum": "deadbeef",
+          "isFolder": false,
+          "trashed": false
+        },
+        {
+          "id": "drv-exact",
+          "name": "Solaris.FB2.ZIP",
+          "md5Checksum": "DEADBEEF",
+          "isFolder": false,
+          "trashed": false
+        }
+      ],
+      "expected": [
+        {
+          "localBookId": 10,
+          "remoteFileId": "drv-exact",
+          "matchedBy": "md5",
+          "needsLink": true,
+          "contentChanged": false
+        },
+        {
+          "localBookId": 0,
+          "remoteFileId": "drv-copy",
+          "matchedBy": "remote_only",
+          "needsLink": false,
+          "contentChanged": false
+        }
+      ]
+    },
+    {
+      "name": "filename_case_insensitive_and_conflict",
+      "localBooks": [
+        {
+          "id": 20,
+          "title": "Book One",
+          "author": "A",
+          "filename": "Book.FB2.ZIP",
+          "filePath": "books/Book.FB2.ZIP",
+          "fileMd5": "",
+          "driveFileId": ""
+        },
+        {
+          "id": 21,
+          "title": "Book Two",
+          "author": "B",
+          "filename": "conflict.fb2",
+          "filePath": "books/conflict.fb2",
+          "fileMd5": "111111",
+          "driveFileId": ""
+        }
+      ],
+      "remoteFiles": [
+        {
+          "id": "drv-book",
+          "name": "book.fb2.zip",
+          "md5Checksum": "999999",
+          "isFolder": false,
+          "trashed": false
+        },
+        {
+          "id": "drv-conflict",
+          "name": "CONFLICT.FB2",
+          "md5Checksum": "222222",
+          "isFolder": false,
+          "trashed": false
+        }
+      ],
+      "expected": [
+        {
+          "localBookId": 20,
+          "remoteFileId": "drv-book",
+          "matchedBy": "filename",
+          "needsLink": true,
+          "contentChanged": false
+        },
+        {
+          "localBookId": 21,
+          "remoteFileId": "drv-conflict",
+          "matchedBy": "filename_conflict",
+          "needsLink": false,
+          "contentChanged": true
+        }
+      ]
+    },
+    {
+      "name": "filters_folders_trashed_unsupported_and_leaves_unmatched",
+      "localBooks": [
+        {
+          "id": 30,
+          "title": "Local Only",
+          "author": "L",
+          "filename": "local.epub",
+          "filePath": "books/local.epub",
+          "fileMd5": "abc",
+          "driveFileId": ""
+        }
+      ],
+      "remoteFiles": [
+        {
+          "id": "drv-folder",
+          "name": "Books.fb2",
+          "md5Checksum": "",
+          "isFolder": true,
+          "trashed": false
+        },
+        {
+          "id": "drv-trashed",
+          "name": "old.fb2.zip",
+          "md5Checksum": "def",
+          "isFolder": false,
+          "trashed": true
+        },
+        {
+          "id": "drv-po",
+          "name": "local.epub.po",
+          "md5Checksum": "123",
+          "isFolder": false,
+          "trashed": false
+        },
+        {
+          "id": "drv-pdf",
+          "name": "manual.pdf",
+          "md5Checksum": "456",
+          "isFolder": false,
+          "trashed": false
+        },
+        {
+          "id": "drv-remote-fb2",
+          "name": "remote.fb2",
+          "md5Checksum": "789",
+          "isFolder": false,
+          "trashed": false
+        },
+        {
+          "id": "drv-remote-epub",
+          "name": "remote.epub",
+          "md5Checksum": "012",
+          "isFolder": false,
+          "trashed": false
+        }
+      ],
+      "expected": [
+        {
+          "localBookId": 30,
+          "remoteFileId": "",
+          "matchedBy": "local_only",
+          "needsLink": false,
+          "contentChanged": false
+        },
+        {
+          "localBookId": 0,
+          "remoteFileId": "drv-remote-fb2",
+          "matchedBy": "remote_only",
+          "needsLink": false,
+          "contentChanged": false
+        },
+        {
+          "localBookId": 0,
+          "remoteFileId": "drv-remote-epub",
+          "matchedBy": "remote_only",
+          "needsLink": false,
+          "contentChanged": false
+        }
+      ]
+    }
+  ]
+}

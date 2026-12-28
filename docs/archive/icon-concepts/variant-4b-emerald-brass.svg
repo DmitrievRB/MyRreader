@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Глубокий изумрудно-малахитовый фон -->
+    <radialGradient id="bg-emerald" cx="50%" cy="50%" r="68%">
+      <stop offset="0%" stop-color="#10332C"/>
+      <stop offset="60%" stop-color="#0A221E"/>
+      <stop offset="100%" stop-color="#061513"/>
+    </radialGradient>
+
+    <!-- Сатиновое золото и латунь -->
+    <linearGradient id="brass-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2C2"/>
+      <stop offset="45%" stop-color="#F7CF65"/>
+      <stop offset="100%" stop-color="#C58D27"/>
+    </linearGradient>
+
+    <!-- Грани центральной призмы -->
+    <linearGradient id="em-prism-tl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF4"/>
+      <stop offset="100%" stop-color="#F7CF65"/>
+    </linearGradient>
+    <linearGradient id="em-prism-tr" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7CF65"/>
+      <stop offset="100%" stop-color="#C58D27"/>
+    </linearGradient>
+    <linearGradient id="em-prism-bl" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B87624"/>
+      <stop offset="100%" stop-color="#E8B94B"/>
+    </linearGradient>
+    <linearGradient id="em-prism-br" x1="100%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#7F4C16"/>
+      <stop offset="100%" stop-color="#C58D27"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Полный фон -->
+  <rect width="512" height="512" fill="url(#bg-emerald)"/>
+
+  <!-- Строгая восьмиугольная рамка Ар-Деко со срезанными углами (внутри safe-zone) -->
+  <polygon points="186,112 326,112 400,186 400,326 326,400 186,400 112,326 112,186"
+           fill="none" stroke="url(#brass-gold)" stroke-width="4" opacity="0.82"/>
+  <polygon points="196,126 316,126 386,196 386,316 316,386 196,386 126,316 126,196"
+           fill="none" stroke="#D47D45" stroke-width="2" opacity="0.58"/>
+
+  <!-- Угловые золотые скобки Ар-Деко -->
+  <g fill="none" stroke="#F7CF65" stroke-width="3" opacity="0.72">
+    <polyline points="154,136 136,136 136,154"/>
+    <polyline points="358,136 376,136 376,154"/>
+    <polyline points="154,376 136,376 136,358"/>
+    <polyline points="358,376 376,376 376,358"/>
+  </g>
+
+  <!-- 8 геометрических каналов от узлов-источников к центральной призме -->
+  <g stroke-linecap="square">
+    <!-- Кардинальные (золото) -->
+    <line x1="256" y1="112" x2="256" y2="180" stroke="#F7CF65" stroke-width="4"/>
+    <line x1="256" y1="400" x2="256" y2="332" stroke="#F7CF65" stroke-width="4"/>
+    <line x1="112" y1="256" x2="184" y2="256" stroke="#F7CF65" stroke-width="4"/>
+    <line x1="400" y1="256" x2="328" y2="256" stroke="#F7CF65" stroke-width="4"/>
+
+    <!-- Диагональные (слоновая кость и медь) -->
+    <line x1="149" y1="149" x2="218" y2="218" stroke="#F5EBD4" stroke-width="3.5"/>
+    <line x1="363" y1="149" x2="294" y2="218" stroke="#D47D45" stroke-width="3.5"/>
+    <line x1="149" y1="363" x2="218" y2="294" stroke="#D47D45" stroke-width="3.5"/>
+    <line x1="363" y1="363" x2="294" y2="294" stroke="#F5EBD4" stroke-width="3.5"/>
+  </g>
+
+  <!-- 8 гранёных ромбов-источников -->
+  <polygon points="256,102 266,112 256,122 246,112" fill="#F7CF65"/>
+  <polygon points="256,390 266,400 256,410 246,400" fill="#F7CF65"/>
+  <polygon points="102,256 112,246 122,256 112,266" fill="#F7CF65"/>
+  <polygon points="390,256 400,246 410,256 400,266" fill="#F7CF65"/>
+
+  <polygon points="149,138 160,149 149,160 138,149" fill="#F5EBD4"/>
+  <polygon points="363,138 374,149 363,160 352,149" fill="#D47D45"/>
+  <polygon points="149,352 160,363 149,374 138,363" fill="#D47D45"/>
+  <polygon points="363,352 374,363 363,374 352,363" fill="#F5EBD4"/>
+
+  <!-- Центральная многогранная призма-светоч -->
+  <polygon points="256,178 192,256 256,256" fill="url(#em-prism-tl)"/>
+  <polygon points="256,178 320,256 256,256" fill="url(#em-prism-tr)"/>
+  <polygon points="192,256 256,334 256,256" fill="url(#em-prism-bl)"/>
+  <polygon points="320,256 256,334 256,256" fill="url(#em-prism-br)"/>
+
+  <!-- Сияющее бело-золотое ядро -->
+  <polygon points="256,216 226,256 256,296 286,256" fill="#FFFDF4" opacity="0.93"/>
+</svg>

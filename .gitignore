@@ -1,0 +1,34 @@
+# Build artifacts
+*.exe
+*.syso
+build/bin/
+build/release/
+build/windows/installer/tmp/
+frontend/dist/
+frontend/node_modules/
+
+# Local app data
+/data/
+
+# Android build artifacts & local config
+android/.gradle/
+android/.idea/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+android/keystore.properties
+android/keystore/
+*.jks
+*.keystore
+*.apk
+*.aab
+
+# Secrets, credentials & local backups
+.env
+.env.*
+*.pem
+*.p12
+client_secret*.json
+google-services.json
+*.bundle

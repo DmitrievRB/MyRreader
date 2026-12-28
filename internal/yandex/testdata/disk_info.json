@@ -1,0 +1,10 @@
+{
+    "total_space":  10737418240,
+    "used_space":  2147483648,
+    "trash_size":  1048576,
+    "max_file_size":  1073741824,
+    "is_paid":  false,
+    "system_folders":  {
+                           "applications":  "disk:/Приложения"
+                       }
+}

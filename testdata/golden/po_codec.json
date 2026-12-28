@@ -1,0 +1,359 @@
+{
+  "parseCases": [
+    {
+      "name": "standard",
+      "input": "1789829259906*8@0#15099:42.7%",
+      "bom": false,
+      "wantError": false,
+      "want": {
+        "timestampMs": 1789829259906,
+        "chapter": 8,
+        "splitIndex": 0,
+        "charOffset": 15099,
+        "percent": 42.7
+      }
+    },
+    {
+      "name": "utf8_bom_prefix",
+      "input": "1700000000001*3@2#450:15.2%",
+      "bom": true,
+      "wantError": false,
+      "want": {
+        "timestampMs": 1700000000001,
+        "chapter": 3,
+        "splitIndex": 2,
+        "charOffset": 450,
+        "percent": 15.2
+      }
+    },
+    {
+      "name": "comma_decimal",
+      "input": "1700000000000*2@1#340:12,5%",
+      "bom": false,
+      "wantError": false,
+      "want": {
+        "timestampMs": 1700000000000,
+        "chapter": 2,
+        "splitIndex": 1,
+        "charOffset": 340,
+        "percent": 12.5
+      }
+    },
+    {
+      "name": "surrounding_spaces",
+      "input": "  1700000000002 * 4 @ 0 # 100 : 55.0%  ",
+      "bom": false,
+      "wantError": false,
+      "want": {
+        "timestampMs": 1700000000002,
+        "chapter": 4,
+        "splitIndex": 0,
+        "charOffset": 100,
+        "percent": 55.0
+      }
+    },
+    {
+      "name": "percent_clamped_over_100",
+      "input": "1700000000003*1@0#50:125.4%",
+      "bom": false,
+      "wantError": false,
+      "want": {
+        "timestampMs": 1700000000003,
+        "chapter": 1,
+        "splitIndex": 0,
+        "charOffset": 50,
+        "percent": 100.0
+      }
+    },
+    {
+      "name": "percent_without_sign",
+      "input": "1700000000004*5@0#200:33.3",
+      "bom": false,
+      "wantError": false,
+      "want": {
+        "timestampMs": 1700000000004,
+        "chapter": 5,
+        "splitIndex": 0,
+        "charOffset": 200,
+        "percent": 33.3
+      }
+    },
+    {
+      "name": "zero_position",
+      "input": "0*0@0#0:0%",
+      "bom": false,
+      "wantError": false,
+      "want": {
+        "timestampMs": 0,
+        "chapter": 0,
+        "splitIndex": 0,
+        "charOffset": 0,
+        "percent": 0.0
+      }
+    },
+    {
+      "name": "empty_string",
+      "input": "   ",
+      "bom": false,
+      "wantError": true
+    },
+    {
+      "name": "missing_star",
+      "input": "1700000000000-2@0#10:5%",
+      "bom": false,
+      "wantError": true
+    },
+    {
+      "name": "wrong_delimiter_order",
+      "input": "1700000000000@2*0#10:5%",
+      "bom": false,
+      "wantError": true
+    },
+    {
+      "name": "negative_timestamp",
+      "input": "-5*0@0#0:0%",
+      "bom": false,
+      "wantError": true
+    },
+    {
+      "name": "negative_chapter",
+      "input": "100*-1@0#0:0%",
+      "bom": false,
+      "wantError": true
+    },
+    {
+      "name": "negative_char_offset",
+      "input": "100*0@0#-10:0%",
+      "bom": false,
+      "wantError": true
+    },
+    {
+      "name": "non_numeric_percent",
+      "input": "100*0@0#10:abc%",
+      "bom": false,
+      "wantError": true
+    }
+  ],
+  "formatCases": [
+    {
+      "name": "normal",
+      "pos": {
+        "timestampMs": 1789829259906,
+        "chapter": 8,
+        "splitIndex": 0,
+        "charOffset": 15099,
+        "percent": 42.7
+      },
+      "want": "1789829259906*8@0#15099:42.7%"
+    },
+    {
+      "name": "negative_fields_clamped_to_zero",
+      "pos": {
+        "timestampMs": 123456,
+        "chapter": -2,
+        "splitIndex": -1,
+        "charOffset": -50,
+        "percent": 10.0
+      },
+      "want": "123456*0@0#0:10.0%"
+    },
+    {
+      "name": "percent_clamped_above_100",
+      "pos": {
+        "timestampMs": 999,
+        "chapter": 1,
+        "splitIndex": 0,
+        "charOffset": 10,
+        "percent": 145.9
+      },
+      "want": "999*1@0#10:100.0%"
+    },
+    {
+      "name": "percent_clamped_below_0",
+      "pos": {
+        "timestampMs": 999,
+        "chapter": 0,
+        "splitIndex": 0,
+        "charOffset": 0,
+        "percent": -12.3
+      },
+      "want": "999*0@0#0:0.0%"
+    },
+    {
+      "name": "rounding_one_decimal",
+      "pos": {
+        "timestampMs": 5000,
+        "chapter": 2,
+        "splitIndex": 1,
+        "charOffset": 42,
+        "percent": 42.76
+      },
+      "want": "5000*2@1#42:42.8%"
+    }
+  ],
+  "resolveCases": [
+    {
+      "name": "within_3_percent_threshold",
+      "po": {
+        "timestampMs": 1000,
+        "chapter": 1,
+        "splitIndex": 0,
+        "charOffset": 200,
+        "percent": 61.5
+      },
+      "chapters": [
+        { "index": 0, "startChar": 0, "charLength": 400 },
+        { "index": 1, "startChar": 400, "charLength": 400 },
+        { "index": 2, "startChar": 800, "charLength": 200 }
+      ],
+      "totalChars": 1000,
+      "want": {
+        "chapterIdx": 1,
+        "charOffset": 200,
+        "progressPercent": 61.5,
+        "usedPercentFallback": false,
+        "divergencePercent": 1.5
+      }
+    },
+    {
+      "name": "divergence_over_3_percent_triggers_fallback",
+      "po": {
+        "timestampMs": 1000,
+        "chapter": 0,
+        "splitIndex": 0,
+        "charOffset": 50,
+        "percent": 85.0
+      },
+      "chapters": [
+        { "index": 0, "startChar": 0, "charLength": 400 },
+        { "index": 1, "startChar": 400, "charLength": 400 },
+        { "index": 2, "startChar": 800, "charLength": 200 }
+      ],
+      "totalChars": 1000,
+      "want": {
+        "chapterIdx": 2,
+        "charOffset": 50,
+        "progressPercent": 85.0,
+        "usedPercentFallback": true,
+        "divergencePercent": 80.0
+      }
+    },
+    {
+      "name": "out_of_range_chapter_triggers_fallback",
+      "po": {
+        "timestampMs": 1000,
+        "chapter": 9,
+        "splitIndex": 0,
+        "charOffset": 100,
+        "percent": 50.0
+      },
+      "chapters": [
+        { "index": 0, "startChar": 0, "charLength": 400 },
+        { "index": 1, "startChar": 400, "charLength": 600 }
+      ],
+      "totalChars": 1000,
+      "want": {
+        "chapterIdx": 1,
+        "charOffset": 100,
+        "progressPercent": 50.0,
+        "usedPercentFallback": true,
+        "divergencePercent": 100.0
+      }
+    },
+    {
+      "name": "zero_total_chars_inferred_from_last_chapter",
+      "po": {
+        "timestampMs": 1000,
+        "chapter": 1,
+        "splitIndex": 0,
+        "charOffset": 100,
+        "percent": 50.0
+      },
+      "chapters": [
+        { "index": 0, "startChar": 0, "charLength": 400 },
+        { "index": 1, "startChar": 400, "charLength": 600 }
+      ],
+      "totalChars": 0,
+      "want": {
+        "chapterIdx": 1,
+        "charOffset": 100,
+        "progressPercent": 50.0,
+        "usedPercentFallback": false,
+        "divergencePercent": 0.0
+      }
+    },
+    {
+      "name": "empty_chapters_list",
+      "po": {
+        "timestampMs": 1000,
+        "chapter": 3,
+        "splitIndex": 0,
+        "charOffset": 120,
+        "percent": 27.5
+      },
+      "chapters": [],
+      "totalChars": 0,
+      "want": {
+        "chapterIdx": 3,
+        "charOffset": 120,
+        "progressPercent": 27.5,
+        "usedPercentFallback": false,
+        "divergencePercent": 0.0
+      }
+    },
+    {
+      "name": "zero_percent_adopts_candidate_percent_within_threshold",
+      "po": {
+        "timestampMs": 1000,
+        "chapter": 0,
+        "splitIndex": 0,
+        "charOffset": 20,
+        "percent": 0.0
+      },
+      "chapters": [
+        { "index": 0, "startChar": 0, "charLength": 500 },
+        { "index": 1, "startChar": 500, "charLength": 500 }
+      ],
+      "totalChars": 1000,
+      "want": {
+        "chapterIdx": 0,
+        "charOffset": 20,
+        "progressPercent": 2.0,
+        "usedPercentFallback": false,
+        "divergencePercent": 2.0
+      }
+    }
+  ],
+  "filenameCases": [
+    {
+      "input": "book.fb2.zip",
+      "poFilename": "book.fb2.zip.po",
+      "bookFromPo": "",
+      "isMoonPo": false
+    },
+    {
+      "input": "nested/dir/novel.epub",
+      "poFilename": "novel.epub.po",
+      "bookFromPo": "",
+      "isMoonPo": false
+    },
+    {
+      "input": ".po",
+      "poFilename": ".po.po",
+      "bookFromPo": "",
+      "isMoonPo": false
+    },
+    {
+      "input": "",
+      "poFilename": "",
+      "bookFromPo": "",
+      "isMoonPo": false
+    },
+    {
+      "input": "book.FB2.PO",
+      "poFilename": "book.FB2.PO.po",
+      "bookFromPo": "book.FB2",
+      "isMoonPo": true
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Тёмный обсидианово-сливовый фон -->
+    <radialGradient id="bg-plum" cx="50%" cy="50%" r="68%">
+      <stop offset="0%" stop-color="#2A1822"/>
+      <stop offset="62%" stop-color="#180E15"/>
+      <stop offset="100%" stop-color="#0E090D"/>
+    </radialGradient>
+
+    <!-- Золотые и медные грани Ар-Деко -->
+    <linearGradient id="deco-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE89E"/>
+      <stop offset="50%" stop-color="#E4AC3E"/>
+      <stop offset="100%" stop-color="#A86B1A"/>
+    </linearGradient>
+    <linearGradient id="deco-copper" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F2B484"/>
+      <stop offset="100%" stop-color="#B05B32"/>
+    </linearGradient>
+    <linearGradient id="crystal-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF2"/>
+      <stop offset="100%" stop-color="#F5C353"/>
+    </linearGradient>
+    <linearGradient id="crystal-r" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F9DC8C"/>
+      <stop offset="100%" stop-color="#C27821"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Полный фон -->
+  <rect width="512" height="512" fill="url(#bg-plum)"/>
+
+  <!-- Восьмиугольная рамка Ар-Деко (два повёрнутых квадрата внутри safe-zone) -->
+  <rect x="148" y="148" width="216" height="216" fill="none" stroke="url(#deco-gold)" stroke-width="3" opacity="0.55"/>
+  <rect x="148" y="148" width="216" height="216" transform="rotate(45 256 256)" fill="none" stroke="url(#deco-copper)" stroke-width="3" opacity="0.55"/>
+
+  <!-- Ступенчатые геометрические лучи от 8 узлов к центру -->
+  <g stroke-linecap="square">
+    <!-- Кардинальные лучи (золото) -->
+    <line x1="256" y1="104" x2="256" y2="178" stroke="#F6C453" stroke-width="4"/>
+    <line x1="256" y1="408" x2="256" y2="334" stroke="#F6C453" stroke-width="4"/>
+    <line x1="104" y1="256" x2="188" y2="256" stroke="#F6C453" stroke-width="4"/>
+    <line x1="408" y1="256" x2="324" y2="256" stroke="#F6C453" stroke-width="4"/>
+
+    <!-- Диагональные лучи (медь и слоновая кость) -->
+    <line x1="148" y1="148" x2="214" y2="214" stroke="#D97B48" stroke-width="3.5"/>
+    <line x1="364" y1="148" x2="298" y2="214" stroke="#EFE4CE" stroke-width="3.5"/>
+    <line x1="148" y1="364" x2="214" y2="298" stroke="#EFE4CE" stroke-width="3.5"/>
+    <line x1="364" y1="364" x2="298" y2="298" stroke="#D97B48" stroke-width="3.5"/>
+  </g>
+
+  <!-- 8 ромбовидных узлов-источников (чередование золота, меди и слоновой кости) -->
+  <!-- Верх / Низ / Лево / Право (золото) -->
+  <polygon points="256,94 266,104 256,114 246,104" fill="#FFE082"/>
+  <polygon points="256,398 266,408 256,418 246,408" fill="#FFE082"/>
+  <polygon points="94,256 104,246 114,256 104,266" fill="#FFE082"/>
+  <polygon points="398,256 408,246 418,256 408,266" fill="#FFE082"/>
+
+  <!-- Диагонали (медь и слоновая кость) -->
+  <polygon points="148,136 160,148 148,160 136,148" fill="#D97B48"/>
+  <polygon points="364,136 376,148 364,160 352,148" fill="#F2E7D2"/>
+  <polygon points="148,352 160,364 148,376 136,364" fill="#F2E7D2"/>
+  <polygon points="364,352 376,364 364,376 352,364" fill="#D97B48"/>
+
+  <!-- Гранёное геометрическое пламя-кристалл Ар-Деко в центре -->
+  <!-- Левая половина -->
+  <polygon points="256,174 206,256 256,338" fill="url(#crystal-l)"/>
+  <!-- Правая половина -->
+  <polygon points="256,174 306,256 256,338" fill="url(#crystal-r)"/>
+  <!-- Внутренний светящийся ромб-ядро -->
+  <polygon points="256,214 230,256 256,298 282,256" fill="#FFFDF5" opacity="0.92"/>
+  <!-- Тонкая вертикальная ось симметрии -->
+  <line x1="256" y1="184" x2="256" y2="328" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+</svg>

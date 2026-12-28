@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="b-cover" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A2C1D"/>
+      <stop offset="100%" stop-color="#28150C"/>
+    </linearGradient>
+    <linearGradient id="b-page-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DFAC69"/>
+      <stop offset="100%" stop-color="#F1DFBE"/>
+    </linearGradient>
+    <linearGradient id="b-page-r" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#C99658"/>
+      <stop offset="100%" stop-color="#E8D5B2"/>
+    </linearGradient>
+    <linearGradient id="b-prism-tl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F5D38E"/>
+    </linearGradient>
+    <linearGradient id="b-prism-tr" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE8AD"/>
+      <stop offset="100%" stop-color="#DFAC69"/>
+    </linearGradient>
+    <linearGradient id="b-prism-bl" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#BC7F3C"/>
+      <stop offset="100%" stop-color="#F0C674"/>
+    </linearGradient>
+    <linearGradient id="b-prism-br" x1="100%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#7A4816"/>
+      <stop offset="100%" stop-color="#C68737"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Чистая симметричная раскрытая книга (высокая читаемость в 28-36 px) -->
+  <path d="M 32 146 C 72 134, 106 142, 128 160 C 150 142, 184 134, 224 146 L 214 196 C 178 184, 148 192, 128 206 C 108 192, 78 184, 42 196 Z"
+        fill="url(#b-cover)" stroke="#DFAC69" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Страницы -->
+  <path d="M 44 128 C 78 120, 106 130, 126 154 L 126 188 C 106 170, 78 166, 48 176 Z"
+        fill="url(#b-page-l)" stroke="#3B1603" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M 212 128 C 178 120, 150 130, 130 154 L 130 188 C 150 170, 178 166, 208 176 Z"
+        fill="url(#b-page-r)" stroke="#3B1603" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Бордовая лента-закладка -->
+  <path d="M 136 196 L 150 196 L 158 232 L 146 223 L 138 232 Z"
+        fill="#A93B2C" stroke="#3B1603" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Крупный чёткий гранёный кристалл-призма -->
+  <polygon points="128,32 76,100 128,100" fill="url(#b-prism-tl)"/>
+  <polygon points="128,32 180,100 128,100" fill="url(#b-prism-tr)"/>
+  <polygon points="76,100 128,162 128,100" fill="url(#b-prism-bl)"/>
+  <polygon points="180,100 128,162 128,100" fill="url(#b-prism-br)"/>
+
+  <!-- Внутренние грани и толстый золотой контур -->
+  <polygon points="128,32 104,100 128,162 152,100" fill="#FFF7DF" opacity="0.32"/>
+  <polygon points="128,32 76,100 128,162 180,100" fill="none" stroke="#FFF4D4" stroke-width="3" stroke-linejoin="round"/>
+  <line x1="76" y1="100" x2="180" y2="100" stroke="#FFF4D4" stroke-width="2.5"/>
+  <line x1="128" y1="32" x2="128" y2="162" stroke="#FFF4D4" stroke-width="2"/>
+</svg>
