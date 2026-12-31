@@ -112,6 +112,8 @@ fun ReaderScreen(
             languageRepository = app.container.languageRepository,
             storage = app.container.storage,
             ttsManager = ttsManager,
+            wikiLookupClient = app.container.wikiLookupClient,
+            isOnlineProvider = { isNetworkAvailable(context) },
         )
     }
     val uiState by controller.uiState.collectAsState()
@@ -286,6 +288,7 @@ fun ReaderScreen(
         when {
             uiState.activeWordCheckBatch != null -> controller.dismissWordCheck()
             uiState.activeVocabSpot != null -> controller.dismissVocabSpot()
+            uiState.wordMeaningState != null -> controller.dismissWordMeaning()
             uiState.captureSheetState != null -> controller.closeCaptureSheet(clearSelection = true)
             uiState.activeSelection != null -> controller.clearActiveSelection()
             activePanel != null -> activePanel = null
@@ -652,7 +655,7 @@ fun ReaderScreen(
 
         // Floating non-blocking action bar for active touch selection (keeps Canvas handles draggable)
         val activeSel = uiState.activeSelection
-        if (activeSel != null && uiState.captureSheetState == null && activePanel == null) {
+        if (activeSel != null && uiState.captureSheetState == null && uiState.wordMeaningState == null && activePanel == null) {
             val selCenter = (activeSel.topRatio + activeSel.bottomRatio) * 0.5f
             val placeAtTop = selCenter > 0.50f
             Box(
@@ -664,6 +667,7 @@ fun ReaderScreen(
                     selection = activeSel,
                     onPickRole = { role -> controller.openCaptureMode(CaptureMode.QUOTE, role) },
                     onPickTagAnchor = { controller.openCaptureMode(CaptureMode.TAG_ANCHOR, QuoteRole.YELLOW) },
+                    onLookupMeaning = { controller.lookupSelectionMeaning(activeSel.text) },
                     onCopyText = { text ->
                         clipboardManager.setText(AnnotatedString(text))
                         controller.clearActiveSelection()
@@ -753,6 +757,26 @@ fun ReaderScreen(
                 ttsStatusMessage = uiState.ttsStatusMessage,
                 onSpeak = { text -> controller.speakEnglish(text) },
                 onDismiss = { controller.dismissVocabSpot() },
+            )
+        }
+
+        uiState.wordMeaningState?.let { meaningState ->
+            WordMeaningBottomSheet(
+                state = meaningState,
+                bookBackgroundColor = uiState.settings.backgroundColor,
+                bookTextColor = uiState.settings.textColor,
+                bookBackgroundImage = uiState.settings.backgroundImage,
+                onCopyText = { text ->
+                    clipboardManager.setText(AnnotatedString(text))
+                    controller.showStatusNotice("Значение скопировано")
+                },
+                onOpenUrl = { url ->
+                    openExternalWikipediaUrl(context, url) { errMsg ->
+                        controller.showStatusNotice(errMsg)
+                    }
+                },
+                onRetry = { controller.retryWordMeaning() },
+                onDismiss = { controller.dismissWordMeaning() },
             )
         }
 

@@ -62,6 +62,7 @@ import com.myreader.app.data.model.QuoteRole
 import com.myreader.app.data.model.QuoteWithTags
 import com.myreader.app.data.model.cleanTagDisplay
 import com.myreader.app.data.model.normalizeTagName
+import com.myreader.app.lookup.WikiLookupClient
 
 private val CaptureBg = Color(0xFFFBF8F1)
 private val CaptureInk = Color(0xFF24211E)
@@ -122,7 +123,9 @@ fun SelectionActionBar(
     onCopyText: (String) -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
+    onLookupMeaning: (() -> Unit)? = null,
 ) {
+    val showLookup = onLookupMeaning != null && WikiLookupClient.isEligible(selection.text)
     Surface(
         modifier = modifier
             .fillMaxWidth()
@@ -167,12 +170,22 @@ fun SelectionActionBar(
                     SelectionBarButton(
                         text = "🏷️ В тег",
                         onClick = onPickTagAnchor,
-                        modifier = Modifier.weight(1.2f),
+                        modifier = Modifier.weight(if (showLookup) 0.9f else 1.2f),
+                        compact = showLookup,
                     )
+                    if (showLookup) {
+                        SelectionBarButton(
+                            text = "📖 Значение",
+                            onClick = { onLookupMeaning?.invoke() },
+                            modifier = Modifier.weight(1.1f),
+                            compact = true,
+                        )
+                    }
                     SelectionBarButton(
                         text = "📋 Копировать",
                         onClick = { onCopyText(selection.text) },
-                        modifier = Modifier.weight(1.2f),
+                        modifier = Modifier.weight(if (showLookup) 1.2f else 1.2f),
+                        compact = showLookup,
                     )
                     Surface(
                         onClick = onDismiss,
@@ -204,6 +217,7 @@ private fun SelectionBarButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    compact: Boolean = false,
 ) {
     Surface(
         onClick = onClick,
@@ -213,13 +227,13 @@ private fun SelectionBarButton(
         modifier = modifier.heightIn(min = 38.dp),
     ) {
         Box(
-            modifier = Modifier.padding(horizontal = 6.dp, vertical = 8.dp),
+            modifier = Modifier.padding(horizontal = if (compact) 4.dp else 6.dp, vertical = 8.dp),
             contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = text,
                 color = CaptureBg,
-                fontSize = 12.sp,
+                fontSize = if (compact) 11.sp else 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

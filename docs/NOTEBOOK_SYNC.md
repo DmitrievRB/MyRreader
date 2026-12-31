@@ -1,71 +1,65 @@
 # Notebook Sync — Источник (MyRreader)
 
-- **Обновлено:** 2026-12-31 10:40
+- **Обновлено:** 2026-12-31 10:45
 - **Ветка:** `main`
-- **Последний коммит:** `a375a8d` (2026-12-31 — feat(reader): add Russian Wikipedia word meaning card UI (Stage Z2))
+- **Последний коммит:** `c50a164` (2026-12-31 — feat(android): stage Z3 Wikipedia lookup client and Room v5 cache)
 
 ## 1. Краткий статус этапов и активный шаг
-- **Статус:** `main` / Завершены этапы **1–15E**, аудит **QA-0 → QA-7** (`release-1.2`), **`ADR-012`** (**П1–П4**), **`release-1.3`** и **Этап З1–З3** (кнопка «Значение»: бэкенд+UI на ПК и Android-клиент Википедии + Room v5).
-- **Последняя проверка:** 2026-12-31 (Этап З3): `.\gradlew.bat :app:testDebugUnitTest --no-daemon --max-workers=1` (`161/161` PASS, 41 с, вкл. `WikiLookupClientTest` 9/9 и `Migration4To5Test` 1/1; схема Room `5.json` экспортирована) — **PASS**.
+- **Статус:** `main` / Завершены этапы **1–15E**, аудит **QA-0 → QA-7** (`release-1.2`), **`ADR-012`** (**П1–П4**), **`release-1.3`** и **Этапы З1–З4** (кнопка «Значение» на базе `ru.wikipedia.org`: бэкенд и UI на ПК + Android-клиент, Room v5 и Compose UI).
+- **Последняя проверка:** 2026-12-31 (Этап З4): `.\gradlew.bat :app:testDebugUnitTest --no-daemon --max-workers=1` (`165/165` PASS, 50 с, вкл. `WordMeaningControllerTest` 4/4) и `:app:assembleDebug --no-daemon --max-workers=1` (28 с) — **PASS**.
 
 | Этап | Кратко | Статус |
 |---|---|---|
-| Ранние (33) | См. подробную историю в `docs/CHANGELOG_STAGES.md` | Завершены |
-| Релиз `release-1.3` | Публичный релиз ПК (`MyRreader-portable-windows-amd64.zip`, 13,84 МБ) + Android (`MyRreader-android-v1.3.0.apk`, 5,46 МБ, `versionCode=4`), включает семейные профили (`ADR-012` П1–П4) и очистку модалки Author.Today | Завершён |
+| Ранние (34) | См. подробную историю в `docs/CHANGELOG_STAGES.md` | Завершены |
 | Этап З1 | Бэкенд кнопки «Значение» на ПК: `internal/models/lookup.go`, миграция SQLite v10 (`word_lookup_cache`) + `lookup_repo.go`, клиент `internal/lookup/wiki.go` (`ru.wikipedia.org` summary + `en` `langlinks` + `list=search`, таймауты, TTL 30 дней, stale fallback), `app_lookup.go` (`LookupWord`) + `frontend/src/api.js` + `wailsjs` | Завершён |
 | Этап З2 | UI кнопки «Значение» и карточки на ПК: кнопка `📖 Значение` в `quotePopover.js` (скрыта при >120 символах), `wordMeaningCard.js` + `wordMeaningLogic.js` + CSS в теме читалки (`resolveBookThemeColors`), все состояния, «Копировать», `BrowserOpenURL`, `Esc`/клик вне, защита от устаревшего ответа в `readerView.js`, 6 новых JS-тестов (`50/50`) | Завершён |
 | Этап З3 | Android-клиент Википедии и Room v5: `WordLookupModels.kt`, `WordLookupCacheEntity` + `WordLookupCacheDao` + `MIGRATION_4_5` (`schemas/.../5.json`), `WikiLookupClient.kt` (`ru` REST summary + `en` `langlinks` + `ru` `list=search`, таймауты, TTL 30 дн. + stale fallback), `RoomWordLookupCacheStore`, `AppContainer`, 9 тестов `WikiLookupClientTest` + `Migration4To5Test` (`161/161`) | Завершён |
+| Этап З4 | Android Compose UI кнопки «Значение» и карточки: `WikiLookupClient.normalizeQueryOrNull`/`isEligible`/`buildWikipediaSearchUrl`, кнопка `📖 Значение` в `SelectionActionBar` (`QuoteCaptureSheet.kt`), `WordMeaningBottomSheet` (`ReaderWordMeaningSheet.kt`) в теме читалки (`resolveReaderModalColors`), `ReaderController.lookupSelectionMeaning` с защитой от устаревшего ответа (`requestId`), `ReaderScreen.kt`, 4 теста `WordMeaningControllerTest` (`165/165` PASS + `assembleDebug`) | Завершён |
 
 ## 2. Изменённые файлы и последние коммиты
 ### Рабочее дерево (`git status --short`, без `data/`)
 ```text
- M android/app/src/main/java/com/myreader/app/MyReaderApplication.kt
- M android/app/src/main/java/com/myreader/app/data/db/Daos.kt
- M android/app/src/main/java/com/myreader/app/data/db/Entities.kt
- M android/app/src/main/java/com/myreader/app/data/db/MyReaderDatabase.kt
- M android/app/src/test/java/com/myreader/app/data/repository/LanguageRepositoryTest.kt
- M android/app/src/test/java/com/myreader/app/data/repository/QuotesRepositoryTest.kt
- M android/app/src/test/java/com/myreader/app/sync/Migration3To4Test.kt
+ M android/app/src/main/java/com/myreader/app/lookup/WikiLookupClient.kt
+ M android/app/src/main/java/com/myreader/app/reader/QuoteCaptureSheet.kt
+ M android/app/src/main/java/com/myreader/app/reader/ReaderController.kt
+ M android/app/src/main/java/com/myreader/app/reader/ReaderScreen.kt
  M docs/CHANGELOG_STAGES.md
  M docs/STATE.md
  M internal/db/repository.go
-?? android/app/schemas/com.myreader.app.data.db.MyReaderDatabase/5.json
-?? android/app/src/main/java/com/myreader/app/data/model/WordLookupModels.kt
-?? android/app/src/main/java/com/myreader/app/lookup/
-?? android/app/src/test/java/com/myreader/app/data/db/
-?? android/app/src/test/java/com/myreader/app/lookup/
-... и ещё 1
+?? android/app/src/main/java/com/myreader/app/reader/ReaderWordMeaningSheet.kt
+?? android/app/src/test/java/com/myreader/app/reader/WordMeaningControllerTest.kt
+?? app_relocate_test.go
 ```
 
 ### Последние 5 коммитов
+- `c50a164` (2026-12-31) feat(android): stage Z3 Wikipedia lookup client and Room v5 cache
 - `a375a8d` (2026-12-31) feat(reader): add Russian Wikipedia word meaning card UI (Stage Z2)
 - `29f929c` (2026-12-31) feat(lookup): stage Z1 - Russian Wikipedia lookup backend, SQLite v10 cache, Wails API
 - `dac9696` (2026-12-28) release: подготовить релиз 1.3 (семейные профили ПК + Android v1.3.0)
 - `5fa2664` (2026-12-28) refactor: удалить поиск на Флибусте из контекстного меню и модалки Author.Today
-- `0482c09` (2026-12-28) docs: обновить README.md с иллюстрациями модулей и скриншотами ПК и Android
 
 ### Топ-изменения за последние коммиты (без `data/`)
 ```text
-README.md                                        | 297 +++++++++++++++--
-android/app/build.gradle.kts                     |   4 +-
-app.go                                           |  47 ++-
-app_lookup.go                                    |  24 ++
-app_lookup_test.go                               |  67 ++++
-docs/CHANGELOG_STAGES.md                         |   4 +-
-docs/NOTEBOOK_SYNC.md                            |  59 +++-
-docs/STATE.md                                    |  15 +-
-docs/images/ecosystem_pc_android.png             | Bin 0 -> 1222883 bytes
-docs/images/english_in_context_showcase.png      | Bin 0 -> 1009835 bytes
-docs/images/hero_banner.png                      | Bin 0 -> 1892946 bytes
-docs/images/profiles_home_station.png            | Bin 0 -> 847308 bytes
-docs/images/quotes_pipeline.png                  | Bin 0 -> 1142289 bytes
-docs/images/sync_architecture.png                | Bin 0 -> 1351297 bytes
-frontend/src/api.js                              |   2 +
-... и ещё 21
+README.md                                          |    6 +-
+android/app/build.gradle.kts                       |    4 +-
+.../5.json                                         | 1887 ++++++++++++++++++++
+.../java/com/myreader/app/MyReaderApplication.kt   |    5 +
+.../src/main/java/com/myreader/app/data/db/Daos.kt |   15 +
+.../main/java/com/myreader/app/data/db/Entities.kt |   21 +
+.../com/myreader/app/data/db/MyReaderDatabase.kt   |   33 +-
+.../myreader/app/data/model/WordLookupModels.kt    |   33 +
+.../com/myreader/app/lookup/WikiLookupClient.kt    |  415 +++++
+.../myreader/app/lookup/WordLookupCacheStore.kt    |   47 +
+.../com/myreader/app/data/db/Migration4To5Test.kt  |  110 ++
+.../app/data/repository/LanguageRepositoryTest.kt  |    2 +-
+.../app/data/repository/QuotesRepositoryTest.kt    |    2 +-
+.../myreader/app/lookup/WikiLookupClientTest.kt    |  461 +++++
+.../com/myreader/app/sync/Migration3To4Test.kt     |    2 +-
+... и ещё 28
 ```
 
 ## 3. Файлы в фокусе и критичные инварианты
-- **Файлы в фокусе:** `android/app/src/main/java/com/myreader/app/reader/ReaderScreen.kt`, `android/app/src/main/java/com/myreader/app/reader/QuoteCaptureSheet.kt`, `android/app/src/main/java/com/myreader/app/reader/ReaderController.kt`, `android/app/src/main/java/com/myreader/app/lookup/WikiLookupClient.kt`.
+- **Файлы в фокусе:** `android/app/src/main/java/com/myreader/app/reader/ReaderWordMeaningSheet.kt`, `android/app/src/main/java/com/myreader/app/reader/ReaderController.kt`, `android/app/src/main/java/com/myreader/app/reader/ReaderScreen.kt`, `frontend/src/components/wordMeaningCard.js`.
 
 ### Инварианты и запреты (из `GEMINI.md`)
 - Никакого CGO: только `modernc.org/sqlite` (имя драйвера `"sqlite"`).
@@ -92,7 +86,7 @@ frontend/src/api.js                              |   2 +
 - **ADR-012** (Домашняя станция с профилями и мультипрофильный LAN): Изоляция профилей по папкам `data/profiles/<id>/` + общий кэш `data/shared/` (`fonts`, `layers`, `directsync` TLS + `directsync_secrets.dpapi`); переключение через перезапуск `--profile`; мультипрофильный LAN-хаб без изменений Android; без PIN.
 
 ## 4. Следующий шаг / открытые вопросы
-- **Критерий готовности:** В Android-читалке при выделении слова/короткой фразы доступна кнопка «Значение», открывается карточка с определением из Википедии / кэша (или экраном «не найдено» / ошибки сети), `./gradlew :app:testDebugUnitTest --no-daemon --max-workers=1` — PASS.
+- **Критерий готовности:** Проверены на устройстве/ПК сценарии выделения слова (`standard`, `disambiguation`, `fromCache`, `not_found`, офлайн-ошибка + «Повторить», >120 символов), тема карточки, «Копировать» и «Открыть в Википедии».
 
 ### Открытые вопросы и актуальные ограничения
 - Пост-аудит завершён (19.12): мусор удалён, закрыта утечка Basic Auth OPDS (ПК + Android), добавлен `scripts/verify.ps1` с `staticcheck` (исправлены `SA4011` в `lmstudio_ensure.go` и 2 `U1000`), обновлены `README.md`, `frontend/jsconfig.json`, golden-тесты Go ↔ Kotlin, `app.go` разрезан на 6 файлов, текстуры ПК (13,37 → 2,51 МБ) и 2 тяжёлых Android-ресурса (1,55 → 0,17 МБ) пережаты в WebP. На решение пользователя: ручная чистка `data/backups_*`.

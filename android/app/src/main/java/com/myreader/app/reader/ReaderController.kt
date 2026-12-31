@@ -24,17 +24,20 @@ import com.myreader.app.data.model.UpdateQuoteRequest
 import com.myreader.app.data.model.VocabEventType
 import com.myreader.app.data.model.WordCheckBatch
 import com.myreader.app.data.model.WordCheckItem
+import com.myreader.app.data.model.WordLookupResult
 import com.myreader.app.data.model.normalizeFileHash
 import com.myreader.app.data.model.normalizeVocabLemma
 import com.myreader.app.data.repository.LanguageRepository
 import com.myreader.app.data.repository.LibraryRepository
 import com.myreader.app.data.repository.QuotesRepository
 import com.myreader.app.data.storage.AppStorage
+import com.myreader.app.lookup.WikiLookupClient
 import com.myreader.app.parser.FootnoteContent
 import com.myreader.app.parser.ParsedBook
 import com.myreader.app.parser.ParsedChapter
 import com.myreader.app.parser.TocItem
 import com.myreader.app.sync.SyncCoordinator
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -190,6 +193,7 @@ data class ReaderUiState(
     val searchResults: List<SearchMatch> = emptyList(),
     val activeSelection: SelectionPayload? = null,
     val captureSheetState: QuoteCaptureUiState? = null,
+    val wordMeaningState: WordMeaningUiState? = null,
     val languageSettings: LanguageSettings = LanguageSettings(),
     val bookLayerStatus: String = "",
     val bookLayerEntriesCount: Int = 0,
@@ -226,6 +230,9 @@ class ReaderController(
     private val languageRepository: LanguageRepository? = null,
     private val storage: AppStorage? = null,
     private val ttsManager: AndroidTtsManager? = null,
+    private val wikiLookupClient: WikiLookupClient? = null,
+    private val wordLookupRunner: (suspend (String) -> WordLookupResult)? = null,
+    private val isOnlineProvider: () -> Boolean = { true },
 ) : ReaderBridgeListener {
 
     private val _uiState = MutableStateFlow(ReaderUiState())
@@ -252,6 +259,8 @@ class ReaderController(
     private var tagCountsJob: Job? = null
     private var ttsJob: Job? = null
     private var noticeJob: Job? = null
+    private var wordMeaningJob: Job? = null
+    private var wordMeaningSeq: Long = 0L
     @Volatile
     private var closeSyncDispatched = false
     private var pendingInitialTarget: ReaderJumpTarget? = null
@@ -260,6 +269,7 @@ class ReaderController(
         closeSyncDispatched = false
         pendingInitialTarget = initialTarget
         openSyncJob?.cancel()
+        invalidateWordMeaning()
         sessionManager.activeBookId = bookId
         bookmarksJob?.cancel()
         bookmarksJob = scope.launch {
@@ -541,6 +551,7 @@ class ReaderController(
 
     override fun onAnnotationClick(payload: AnnotationClickPayload) {
         val state = _uiState.value
+        invalidateWordMeaning()
         if (payload.kind == QuoteKind.TAG_ANCHOR) {
             val tag = state.allTags.firstOrNull { it.id == payload.id } ?: return
             _uiState.update {
@@ -597,6 +608,7 @@ class ReaderController(
                 activeVocabSpot = enriched,
             )
         }
+        invalidateWordMeaning()
         val langRepo = languageRepository ?: return
         persistScope.launch(Dispatchers.IO) {
             withContext(NonCancellable) {
@@ -686,6 +698,90 @@ class ReaderController(
     fun dismissWordCheck() {
         ttsManager?.stop()
         _uiState.update { it.copy(activeWordCheckBatch = null) }
+    }
+
+    fun lookupSelectionMeaning(rawText: String? = _uiState.value.activeSelection?.text) {
+        val norm = rawText?.let { WikiLookupClient.normalizeQueryOrNull(it) } ?: return
+        wordMeaningJob?.cancel()
+        val reqId = ++wordMeaningSeq
+        _uiState.update {
+            it.copy(
+                chromeVisible = false,
+                activeFootnote = null,
+                wordMeaningState = buildWordMeaningLoadingState(requestId = reqId, query = norm),
+            )
+        }
+        val runner: (suspend (String) -> WordLookupResult)? = when {
+            wordLookupRunner != null -> wordLookupRunner
+            wikiLookupClient != null -> { query -> wikiLookupClient.lookup(query) }
+            else -> null
+        }
+        if (runner == null) {
+            _uiState.update { state ->
+                if (wordMeaningSeq != reqId || state.wordMeaningState?.requestId != reqId) {
+                    state
+                } else {
+                    state.copy(
+                        wordMeaningState = buildWordMeaningErrorState(
+                            requestId = reqId,
+                            query = norm,
+                            error = IllegalStateException("Сервис поиска недоступен"),
+                            isOnline = isOnlineProvider(),
+                        ),
+                    )
+                }
+            }
+            return
+        }
+        wordMeaningJob = scope.launch {
+            val nextState = try {
+                val result = runner(norm)
+                buildWordMeaningResultState(requestId = reqId, query = norm, result = result)
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (err: Throwable) {
+                buildWordMeaningErrorState(
+                    requestId = reqId,
+                    query = norm,
+                    error = err,
+                    isOnline = isOnlineProvider(),
+                )
+            }
+            _uiState.update { state ->
+                if (wordMeaningSeq != reqId || state.wordMeaningState?.requestId != reqId) {
+                    state
+                } else {
+                    state.copy(wordMeaningState = nextState)
+                }
+            }
+        }
+    }
+
+    fun retryWordMeaning() {
+        val current = _uiState.value.wordMeaningState ?: return
+        if (current.query.isBlank()) return
+        lookupSelectionMeaning(current.query)
+    }
+
+    fun dismissWordMeaning(clearSelection: Boolean = true) {
+        invalidateWordMeaning()
+        if (clearSelection) {
+            _uiState.update { state ->
+                state.copy(
+                    activeSelection = null,
+                    pendingClearSelectionVersion = state.pendingClearSelectionVersion + 1L,
+                )
+            }
+        }
+    }
+
+    private fun invalidateWordMeaning() {
+        wordMeaningJob?.cancel()
+        wordMeaningJob = null
+        wordMeaningSeq += 1L
+        _uiState.update { state ->
+            if (state.wordMeaningState == null) state else state.copy(wordMeaningState = null)
+        }
     }
 
     fun speakEnglish(text: String, rate: Float = 1.0f) {
@@ -998,6 +1094,7 @@ class ReaderController(
                 activeFootnote = null,
             )
         }
+        invalidateWordMeaning()
         dispatchChapter(parsed, entity, safeIdx, state.settings, restore, state.customFonts)
         if (safeIdx > prevIdx) {
             maybeTriggerWordCheck(prevIdx, safeIdx)

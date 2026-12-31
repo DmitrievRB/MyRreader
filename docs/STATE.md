@@ -1,7 +1,7 @@
 # Текущее состояние проекта
 
-- **Ветка / Статус:** `main` / Завершены этапы **1–15E**, аудит **QA-0 → QA-7** (`release-1.2`), **`ADR-012`** (**П1–П4**), **`release-1.3`** и **Этап З1–З3** (кнопка «Значение»: бэкенд+UI на ПК и Android-клиент Википедии + Room v5).
-- **Последняя проверка:** 2026-12-31 (Этап З3): `.\gradlew.bat :app:testDebugUnitTest --no-daemon --max-workers=1` (`161/161` PASS, 41 с, вкл. `WikiLookupClientTest` 9/9 и `Migration4To5Test` 1/1; схема Room `5.json` экспортирована) — **PASS**.
+- **Ветка / Статус:** `main` / Завершены этапы **1–15E**, аудит **QA-0 → QA-7** (`release-1.2`), **`ADR-012`** (**П1–П4**), **`release-1.3`** и **Этапы З1–З4** (кнопка «Значение» на базе `ru.wikipedia.org`: бэкенд и UI на ПК + Android-клиент, Room v5 и Compose UI).
+- **Последняя проверка:** 2026-12-31 (Этап З4): `.\gradlew.bat :app:testDebugUnitTest --no-daemon --max-workers=1` (`165/165` PASS, 50 с, вкл. `WordMeaningControllerTest` 4/4) и `:app:assembleDebug --no-daemon --max-workers=1` (28 с) — **PASS**.
 
 ## Завершённые этапы
 *(Детализация по каждому этапу вынесена в [CHANGELOG_STAGES.md](CHANGELOG_STAGES.md).)*
@@ -45,12 +45,13 @@
 | Этап З1 | Бэкенд кнопки «Значение» на ПК: `internal/models/lookup.go`, миграция SQLite v10 (`word_lookup_cache`) + `lookup_repo.go`, клиент `internal/lookup/wiki.go` (`ru.wikipedia.org` summary + `en` `langlinks` + `list=search`, таймауты, TTL 30 дней, stale fallback), `app_lookup.go` (`LookupWord`) + `frontend/src/api.js` + `wailsjs` | Завершён |
 | Этап З2 | UI кнопки «Значение» и карточки на ПК: кнопка `📖 Значение` в `quotePopover.js` (скрыта при >120 символах), `wordMeaningCard.js` + `wordMeaningLogic.js` + CSS в теме читалки (`resolveBookThemeColors`), все состояния, «Копировать», `BrowserOpenURL`, `Esc`/клик вне, защита от устаревшего ответа в `readerView.js`, 6 новых JS-тестов (`50/50`) | Завершён |
 | Этап З3 | Android-клиент Википедии и Room v5: `WordLookupModels.kt`, `WordLookupCacheEntity` + `WordLookupCacheDao` + `MIGRATION_4_5` (`schemas/.../5.json`), `WikiLookupClient.kt` (`ru` REST summary + `en` `langlinks` + `ru` `list=search`, таймауты, TTL 30 дн. + stale fallback), `RoomWordLookupCacheStore`, `AppContainer`, 9 тестов `WikiLookupClientTest` + `Migration4To5Test` (`161/161`) | Завершён |
+| Этап З4 | Android Compose UI кнопки «Значение» и карточки: `WikiLookupClient.normalizeQueryOrNull`/`isEligible`/`buildWikipediaSearchUrl`, кнопка `📖 Значение` в `SelectionActionBar` (`QuoteCaptureSheet.kt`), `WordMeaningBottomSheet` (`ReaderWordMeaningSheet.kt`) в теме читалки (`resolveReaderModalColors`), `ReaderController.lookupSelectionMeaning` с защитой от устаревшего ответа (`requestId`), `ReaderScreen.kt`, 4 теста `WordMeaningControllerTest` (`165/165` PASS + `assembleDebug`) | Завершён |
 
 ## Следующая задача в очереди
-- **Текущая задача:** **Этап З4 — Android Compose UI кнопки «Значение» и карточки** (кнопка `📖 Значение` в панели выделения `SelectionActionBar` / `ReaderScreen.kt`, скрытие при >120 символах / пустой нормализации, Compose-карточка/BottomSheet в теме читалки со всеми состояниями `loading`/`result`/`disambiguation`/`fromCache`/`not_found`/`error`, действиями «Копировать», «Открыть в Википедии», «Повторить», защитой от устаревших ответов и тестами).
-- **Файлы в фокусе:** `android/app/src/main/java/com/myreader/app/reader/ReaderScreen.kt`, `android/app/src/main/java/com/myreader/app/reader/QuoteCaptureSheet.kt`, `android/app/src/main/java/com/myreader/app/reader/ReaderController.kt`, `android/app/src/main/java/com/myreader/app/lookup/WikiLookupClient.kt`.
-- **Критерий готовности:** В Android-читалке при выделении слова/короткой фразы доступна кнопка «Значение», открывается карточка с определением из Википедии / кэша (или экраном «не найдено» / ошибки сети), `./gradlew :app:testDebugUnitTest --no-daemon --max-workers=1` — PASS.
-- **Отложено в бэклог:** ручная UI-приёмка профилей (`ADR-012`, П1–П4) на ПК; полное удаление `bookmarks` (оставить только цитаты с якорями `TextQuoteSelector` на ПК и Android).
+- **Текущая задача:** **Ручная UI-приёмка фичи «Значение» (ПК + Android) и профилей (`ADR-012`)** (при необходимости — полный прогон `scripts\verify.ps1` и сборка релиза).
+- **Файлы в фокусе:** `android/app/src/main/java/com/myreader/app/reader/ReaderWordMeaningSheet.kt`, `android/app/src/main/java/com/myreader/app/reader/ReaderController.kt`, `android/app/src/main/java/com/myreader/app/reader/ReaderScreen.kt`, `frontend/src/components/wordMeaningCard.js`.
+- **Критерий готовности:** Проверены на устройстве/ПК сценарии выделения слова (`standard`, `disambiguation`, `fromCache`, `not_found`, офлайн-ошибка + «Повторить», >120 символов), тема карточки, «Копировать» и «Открыть в Википедии».
+- **Отложено в бэклог:** полное удаление `bookmarks` (оставить только цитаты с якорями `TextQuoteSelector` на ПК и Android).
 
 ## Актуальные грабли / Окружение
 - Единая проверка: `powershell -ExecutionPolicy Bypass -File scripts\verify.ps1` (`-SkipAndroid`, `-SkipFrontendBuild`). Актуальные метрики прогонов — в поле «Последняя проверка» выше.

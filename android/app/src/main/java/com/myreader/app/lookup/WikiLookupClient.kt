@@ -385,6 +385,23 @@ class WikiLookupClient(
             return norm
         }
 
+        fun normalizeQueryOrNull(raw: String): String? =
+            try {
+                normalizeQuery(raw)
+            } catch (_: WordLookupException.EmptyQuery) {
+                null
+            } catch (_: WordLookupException.QueryTooLong) {
+                null
+            }
+
+        fun isEligible(raw: String): Boolean = normalizeQueryOrNull(raw) != null
+
+        fun buildWikipediaSearchUrl(query: String): String {
+            val clean = query.trim()
+            if (clean.isEmpty()) return DEFAULT_RU_BASE_URL
+            return "$DEFAULT_RU_BASE_URL/w/index.php?search=${encodeQueryParam(clean)}"
+        }
+
         fun cacheKey(norm: String): String = norm.lowercase(Locale.ROOT)
 
         fun isLatinOnly(s: String): Boolean {
