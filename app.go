@@ -15,6 +15,7 @@ import (
 	"MyRreader/internal/db"
 	"MyRreader/internal/directsync"
 	"MyRreader/internal/gdrive"
+	"MyRreader/internal/lookup"
 	"MyRreader/internal/models"
 	"MyRreader/internal/opds"
 	"MyRreader/internal/parser"
@@ -48,6 +49,7 @@ type App struct {
 	sync          *syncpkg.Engine
 	opds   *opds.Client
 	at     *authortoday.Client
+	lookup *lookup.Client
 
 	importMu  sync.Mutex
 	catalogMu sync.Mutex
@@ -90,6 +92,7 @@ func NewApp(p *paths.AppPaths) *App {
 		lastNormalWin: models.DefaultWindowState(),
 		opds:          opds.NewClient(),
 		at:            authortoday.NewClient(),
+		lookup:        lookup.NewClient(),
 	}
 	a.cache = bookcache.New(bookcache.DefaultCapacity, a.loadParsedBook)
 	a.initGDrive()
@@ -351,6 +354,7 @@ func (a *App) initStore(conn *sql.DB) {
 	} else {
 		a.cache.SetLoader(a.loadParsedBook)
 	}
+	a.relocateMovedBookFiles()
 	a.backfillMissingMD5()
 	_, _ = a.SyncLibraryCatalog()
 	a.initSync()
@@ -554,7 +558,48 @@ func (a *App) loadParsedBook(bookID int64) (*parser.ParsedBook, error) {
 	if err != nil {
 		return nil, err
 	}
-	return parser.ParseBookWithOptions(book.FilePath, parser.ParseOptions{BookID: bookID})
+	filePath := book.FilePath
+	if fixed, ok := a.resolveMovedBookPath(filePath); ok {
+		filePath = fixed
+		_ = a.repo.UpdateBookFilePath(bookID, fixed)
+	}
+	return parser.ParseBookWithOptions(filePath, parser.ParseOptions{BookID: bookID})
+}
+
+// resolveMovedBookPath returns a corrected path inside the active profile's BooksDir when the
+// stored absolute path no longer exists (legacy data/books moved into data/profiles/<id>/books,
+// or the app folder was relocated). ok=false means no correction is needed or possible.
+func (a *App) resolveMovedBookPath(stored string) (string, bool) {
+	if stored == "" || a.paths == nil || a.paths.BooksDir == "" {
+		return "", false
+	}
+	if _, err := os.Stat(stored); err == nil {
+		return "", false
+	}
+	candidate := filepath.Join(a.paths.BooksDir, filepath.Base(stored))
+	if filepath.Clean(candidate) == filepath.Clean(stored) {
+		return "", false
+	}
+	if st, err := os.Stat(candidate); err == nil && !st.IsDir() {
+		return candidate, true
+	}
+	return "", false
+}
+
+// relocateMovedBookFiles repairs stale absolute file_path values in the DB at startup.
+func (a *App) relocateMovedBookFiles() {
+	if a.repo == nil {
+		return
+	}
+	books, err := a.repo.ListBooks()
+	if err != nil {
+		return
+	}
+	for _, b := range books {
+		if fixed, ok := a.resolveMovedBookPath(b.FilePath); ok {
+			_ = a.repo.UpdateBookFilePath(b.ID, fixed)
+		}
+	}
 }
 
 // lookupBookAsset resolves an internal illustration from the RAM book cache for AssetServer.

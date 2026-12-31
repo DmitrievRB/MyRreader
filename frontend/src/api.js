@@ -134,6 +134,7 @@ import {
     DeleteProfile,
     SwitchProfile,
     ShareBookToProfile,
+    LookupWord,
 } from '../wailsjs/go/main/App';
 import { EventsOn, BrowserOpenURL } from '../wailsjs/runtime/runtime';
 
@@ -281,5 +282,6 @@ export const api = {
     deleteProfile: (id) => DeleteProfile(id),
     switchProfile: (id) => SwitchProfile(id),
     shareBookToProfile: (bookId, targetProfileId) => ShareBookToProfile(bookId, targetProfileId),
+    lookupWord: (word) => LookupWord(word),
     onEvent: (name, cb) => EventsOn(name, cb),
 };

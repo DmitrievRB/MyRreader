@@ -1,31 +1,43 @@
 # Notebook Sync — Источник (MyRreader)
 
-- **Обновлено:** 2026-12-28 15:18
+- **Обновлено:** 2026-12-31 10:32
 - **Ветка:** `main`
-- **Последний коммит:** `5fa2664` (2026-12-28 — refactor: удалить поиск на Флибусте из контекстного меню и модалки Author.Today)
+- **Последний коммит:** `dac9696` (2026-12-28 — release: подготовить релиз 1.3 (семейные профили ПК + Android v1.3.0))
 
 ## 1. Краткий статус этапов и активный шаг
-- **Статус:** `main` / Завершены этапы **1–15E**, полный сквозной аудит **QA-0 → QA-7** (`release-1.2`), все этапы **`ADR-012`** (**П1–П4**) и опубликован релиз **`release-1.3`** (Windows portable + Android `v1.3.0`).
-- **Последняя проверка:** 2026-12-28 (Релиз `release-1.3`): `scripts/verify.ps1 -SkipAndroid` (`go vet` 0,4 с, `staticcheck` 0,4 с, `go test` 6,3 с — все пакеты PASS, `node --test` 44/44 0,6 с, `npm run build` 1,0 с — `70 modules`, `index` 361,81 кБ), `package-windows.ps1` (`MyRreader-portable-windows-amd64.zip`, 13,84 МБ) и `package-android.ps1` (`testDebugUnitTest` + `assembleRelease` + `apksigner v2`, `MyRreader-android-v1.3.0.apk`, 5,46 МБ) — **PASS**.
+- **Статус:** `main` / Завершены этапы **1–15E**, аудит **QA-0 → QA-7** (`release-1.2`), **`ADR-012`** (**П1–П4**), **`release-1.3`** и **Этап З1** (кнопка «Значение»: бэкенд `ru.wikipedia.org` + SQLite v10 + Wails API).
+- **Последняя проверка:** 2026-12-31 (Этап З1): `scripts/verify.ps1 -SkipAndroid` (`go vet` 0,3 с, `staticcheck` 1,0 с, `go test` 6,1 с — все пакеты PASS вкл. `internal/db` v10, `internal/lookup` и `app_lookup_test`, `node --test` 44/44 0,6 с, `npm run build` 1,0 с — `70 modules`, `index` 361,88 кБ) — **PASS**.
 
 | Этап | Кратко | Статус |
 |---|---|---|
-| Ранние (30) | См. подробную историю в `docs/CHANGELOG_STAGES.md` | Завершены |
-| Этап П2 | Мультипрофильный LAN (`ADR-012`): общий `directsync_secrets.dpapi` + миграция из `default`, `PairedClient.ProfileID`, роутинг `sync_hub/` с `HubCoordinator` на профиль, автозапуск LAN, фильтрация UI | Завершён |
+| Ранние (31) | См. подробную историю в `docs/CHANGELOG_STAGES.md` | Завершены |
 | Этап П3 | Wails API профилей (`ADR-012`): `app_profiles.go` (CRUD + защита активного/последнего), `SwitchProfile` (winstate + остановка синков/LAN + WAL + перезапуск `--profile`), `ShareBookToProfile` (копия + дедупликация MD5/SHA-256), тесты | Завершён |
 | Этап П4 | UI профилей (`ADR-012`): обёртки `wailsjs`/`api.js`, компактный переключатель в шапке (`ADR-007`), ленивая модалка управления (`profilesModal.js`, `index` 363,64 кБ), «Поделиться в профиль» (`ShareBookToProfile`) в `libraryBookModal.js`, тесты `profileLogic.test.mjs` | Завершён |
 | Релиз `release-1.3` | Публичный релиз ПК (`MyRreader-portable-windows-amd64.zip`, 13,84 МБ) + Android (`MyRreader-android-v1.3.0.apk`, 5,46 МБ, `versionCode=4`), включает семейные профили (`ADR-012` П1–П4) и очистку модалки Author.Today | Завершён |
+| Этап З1 | Бэкенд кнопки «Значение» на ПК: `internal/models/lookup.go`, миграция SQLite v10 (`word_lookup_cache`) + `lookup_repo.go`, клиент `internal/lookup/wiki.go` (`ru.wikipedia.org` summary + `en` `langlinks` + `list=search`, таймауты, TTL 30 дней, stale fallback), `app_lookup.go` (`LookupWord`) + `frontend/src/api.js` + `wailsjs` | Завершён |
 
 ## 2. Изменённые файлы и последние коммиты
 ### Рабочее дерево (`git status --short`, без `data/`)
 ```text
- M README.md
- M android/app/build.gradle.kts
+ M app.go
  M docs/STATE.md
- M scripts/package-android.ps1
+ M frontend/src/api.js
+ M frontend/wailsjs/go/main/App.d.ts
+ M frontend/wailsjs/go/main/App.js
+ M frontend/wailsjs/go/models.ts
+ M internal/db/db.go
+ M internal/db/repository.go
+?? app_lookup.go
+?? app_lookup_test.go
+?? app_relocate_test.go
+?? internal/db/lookup_repo.go
+?? internal/db/lookup_test.go
+?? internal/lookup/
+?? internal/models/lookup.go
 ```
 
 ### Последние 5 коммитов
+- `dac9696` (2026-12-28) release: подготовить релиз 1.3 (семейные профили ПК + Android v1.3.0)
 - `5fa2664` (2026-12-28) refactor: удалить поиск на Флибусте из контекстного меню и модалки Author.Today
 - `0482c09` (2026-12-28) docs: обновить README.md с иллюстрациями модулей и скриншотами ПК и Android
 - `8fdeec1` (2026-12-28) Initial public release of Источник (MyRreader)
@@ -33,7 +45,10 @@
 ### Топ-изменения за последние коммиты (без `data/`)
 ```text
 README.md                                   | 297 ++++++++++++++++++---
+android/app/build.gradle.kts                |   4 +-
 docs/CHANGELOG_STAGES.md                    |   2 +-
+docs/NOTEBOOK_SYNC.md                       |  38 ++-
+docs/STATE.md                               |   5 +-
 docs/images/ecosystem_pc_android.png        | Bin 0 -> 1222883 bytes
 docs/images/english_in_context_showcase.png | Bin 0 -> 1009835 bytes
 docs/images/hero_banner.png                 | Bin 0 -> 1892946 bytes
@@ -44,10 +59,11 @@ frontend/src/components/authorTodayPanel.js |  52 +---
 frontend/src/components/libraryView.js      |  28 +-
 frontend/src/components/opdsView.js         | 386 ----------------------------
 frontend/src/styles/library.css             |  27 --
+... и ещё 1
 ```
 
 ## 3. Файлы в фокусе и критичные инварианты
-- **Файлы в фокусе:** `frontend/src/components/libraryHeader.js`, `frontend/src/components/profilesModal.js`, `frontend/src/components/libraryBookModal.js`, `frontend/src/components/profileLogic.js`.
+- **Файлы в фокусе:** `frontend/src/components/quotePopover.js`, `frontend/src/components/wordMeaningCard.js`, `frontend/src/components/readerView.js`, `frontend/src/api.js`.
 
 ### Инварианты и запреты (из `GEMINI.md`)
 - Никакого CGO: только `modernc.org/sqlite` (имя драйвера `"sqlite"`).
@@ -74,7 +90,7 @@ frontend/src/styles/library.css             |  27 --
 - **ADR-012** (Домашняя станция с профилями и мультипрофильный LAN): Изоляция профилей по папкам `data/profiles/<id>/` + общий кэш `data/shared/` (`fonts`, `layers`, `directsync` TLS + `directsync_secrets.dpapi`); переключение через перезапуск `--profile`; мультипрофильный LAN-хаб без изменений Android; без PIN.
 
 ## 4. Следующий шаг / открытые вопросы
-- **Критерий готовности:** Все сценарии профилей проверены пользователем на живом ПК-сборке (`wails dev` / `wails build`); для бэклога по `bookmarks` — удаление устаревших методов/таблиц с сохранением зелёного `scripts/verify.ps1`.
+- **Критерий готовности:** В читалке ПК выделенное слово можно открыть по кнопке «Значение» и увидеть карточку `ru.wikipedia.org` (загрузка, результат, `disambiguation`, «Не найдено», ошибка/офлайн, «Копировать», «Открыть в Википедии», закрытие по `Esc`/клику вне); `scripts/verify.ps1 -SkipAndroid` — PASS.
 
 ### Открытые вопросы и актуальные ограничения
 - Пост-аудит завершён (19.12): мусор удалён, закрыта утечка Basic Auth OPDS (ПК + Android), добавлен `scripts/verify.ps1` с `staticcheck` (исправлены `SA4011` в `lmstudio_ensure.go` и 2 `U1000`), обновлены `README.md`, `frontend/jsconfig.json`, golden-тесты Go ↔ Kotlin, `app.go` разрезан на 6 файлов, текстуры ПК (13,37 → 2,51 МБ) и 2 тяжёлых Android-ресурса (1,55 → 0,17 МБ) пережаты в WebP. На решение пользователя: ручная чистка `data/backups_*`.

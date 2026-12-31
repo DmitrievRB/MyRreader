@@ -14,7 +14,7 @@ import (
 )
 
 // CurrentSchemaVersion is the latest SQLite schema version managed by migrations.
-const CurrentSchemaVersion = 9
+const CurrentSchemaVersion = 10
 
 // Open opens (or creates) the SQLite database at dbPath using pure-Go modernc.org/sqlite,
 // configures WAL + synchronous=NORMAL pragmas, and applies versioned schema migrations.
@@ -117,7 +117,38 @@ func migrate(conn *sql.DB, dbPath string) error {
 			return fmt.Errorf("migrate v9: %w", err)
 		}
 	}
+	if version < 10 {
+		if err := migrateToV10(conn); err != nil {
+			return fmt.Errorf("migrate v10: %w", err)
+		}
+	}
 	return nil
+}
+
+func migrateToV10(conn *sql.DB) error {
+	tx, err := conn.Begin()
+	if err != nil {
+		return err
+	}
+	defer func() { _ = tx.Rollback() }()
+
+	const ddlV10 = `
+CREATE TABLE IF NOT EXISTS word_lookup_cache (
+	query_norm  TEXT PRIMARY KEY,
+	title       TEXT NOT NULL DEFAULT '',
+	description TEXT NOT NULL DEFAULT '',
+	extract     TEXT NOT NULL DEFAULT '',
+	page_type   TEXT NOT NULL DEFAULT 'standard',
+	url         TEXT NOT NULL DEFAULT '',
+	source      TEXT NOT NULL DEFAULT 'ru.wikipedia.org',
+	cached_at   TEXT NOT NULL DEFAULT ''
+);
+PRAGMA user_version = 10;
+`
+	if _, err := tx.Exec(ddlV10); err != nil {
+		return err
+	}
+	return tx.Commit()
 }
 
 func migrateToV9(conn *sql.DB) error {

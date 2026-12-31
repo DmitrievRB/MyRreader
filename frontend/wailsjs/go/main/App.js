@@ -310,6 +310,10 @@ export function ListReflectionNotes(arg1) {
   return window['go']['main']['App']['ListReflectionNotes'](arg1);
 }
 
+export function LookupWord(arg1) {
+  return window['go']['main']['App']['LookupWord'](arg1);
+}
+
 export function MergeReflectionClusters(arg1, arg2, arg3) {
   return window['go']['main']['App']['MergeReflectionClusters'](arg1, arg2, arg3);
 }

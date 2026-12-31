@@ -1,7 +1,7 @@
 # Текущее состояние проекта
 
-- **Ветка / Статус:** `main` / Завершены этапы **1–15E**, полный сквозной аудит **QA-0 → QA-7** (`release-1.2`), все этапы **`ADR-012`** (**П1–П4**) и опубликован релиз **`release-1.3`** (Windows portable + Android `v1.3.0`).
-- **Последняя проверка:** 2026-12-28 (Релиз `release-1.3`): `scripts/verify.ps1 -SkipAndroid` (`go vet` 0,4 с, `staticcheck` 0,4 с, `go test` 6,3 с — все пакеты PASS, `node --test` 44/44 0,6 с, `npm run build` 1,0 с — `70 modules`, `index` 361,81 кБ), `package-windows.ps1` (`MyRreader-portable-windows-amd64.zip`, 13,84 МБ) и `package-android.ps1` (`testDebugUnitTest` + `assembleRelease` + `apksigner v2`, `MyRreader-android-v1.3.0.apk`, 5,46 МБ) — **PASS**.
+- **Ветка / Статус:** `main` / Завершены этапы **1–15E**, аудит **QA-0 → QA-7** (`release-1.2`), **`ADR-012`** (**П1–П4**), **`release-1.3`** и **Этап З1** (кнопка «Значение»: бэкенд `ru.wikipedia.org` + SQLite v10 + Wails API).
+- **Последняя проверка:** 2026-12-31 (Этап З1): `scripts/verify.ps1 -SkipAndroid` (`go vet` 0,3 с, `staticcheck` 1,0 с, `go test` 6,1 с — все пакеты PASS вкл. `internal/db` v10, `internal/lookup` и `app_lookup_test`, `node --test` 44/44 0,6 с, `npm run build` 1,0 с — `70 modules`, `index` 361,88 кБ) — **PASS**.
 
 ## Завершённые этапы
 *(Детализация по каждому этапу вынесена в [CHANGELOG_STAGES.md](CHANGELOG_STAGES.md).)*
@@ -42,12 +42,13 @@
 | Этап П3 | Wails API профилей (`ADR-012`): `app_profiles.go` (CRUD + защита активного/последнего), `SwitchProfile` (winstate + остановка синков/LAN + WAL + перезапуск `--profile`), `ShareBookToProfile` (копия + дедупликация MD5/SHA-256), тесты | Завершён |
 | Этап П4 | UI профилей (`ADR-012`): обёртки `wailsjs`/`api.js`, компактный переключатель в шапке (`ADR-007`), ленивая модалка управления (`profilesModal.js`, `index` 363,64 кБ), «Поделиться в профиль» (`ShareBookToProfile`) в `libraryBookModal.js`, тесты `profileLogic.test.mjs` | Завершён |
 | Релиз `release-1.3` | Публичный релиз ПК (`MyRreader-portable-windows-amd64.zip`, 13,84 МБ) + Android (`MyRreader-android-v1.3.0.apk`, 5,46 МБ, `versionCode=4`), включает семейные профили (`ADR-012` П1–П4) и очистку модалки Author.Today | Завершён |
+| Этап З1 | Бэкенд кнопки «Значение» на ПК: `internal/models/lookup.go`, миграция SQLite v10 (`word_lookup_cache`) + `lookup_repo.go`, клиент `internal/lookup/wiki.go` (`ru.wikipedia.org` summary + `en` `langlinks` + `list=search`, таймауты, TTL 30 дней, stale fallback), `app_lookup.go` (`LookupWord`) + `frontend/src/api.js` + `wailsjs` | Завершён |
 
 ## Следующая задача в очереди
-- **Текущая задача:** Ручная UI-приёмка профилей (`ADR-012`, П1–П4) на ПК (переключение, создание/переименование/удаление, передача книги между профилями) и переход к следующей задаче бэклога: **полное удаление `bookmarks`** (оставить только цитаты с якорями `TextQuoteSelector` на ПК и Android).
-- **Файлы в фокусе:** `frontend/src/components/libraryHeader.js`, `frontend/src/components/profilesModal.js`, `frontend/src/components/libraryBookModal.js`, `frontend/src/components/profileLogic.js`.
-- **Критерий готовности:** Все сценарии профилей проверены пользователем на живом ПК-сборке (`wails dev` / `wails build`); для бэклога по `bookmarks` — удаление устаревших методов/таблиц с сохранением зелёного `scripts/verify.ps1`.
-- **Отложено в бэклог:** полное удаление `bookmarks` (оставить только цитаты с якорями `TextQuoteSelector` на ПК и Android).
+- **Текущая задача:** **Этап З2 — UI кнопки «Значение» и карточки на ПК** (добавить кнопку `📖 Значение` рядом с `📋 Копировать` в `quotePopover.js`, всплывающую карточку `wordMeaningCard.js` в теме читалки со всеми состояниями, связку в `readerView.js`, unit-тесты и `verify.ps1 -SkipAndroid`; далее З3 — Android клиент + Room кэш, З4 — Android Compose UI).
+- **Файлы в фокусе:** `frontend/src/components/quotePopover.js`, `frontend/src/components/wordMeaningCard.js`, `frontend/src/components/readerView.js`, `frontend/src/api.js`.
+- **Критерий готовности:** В читалке ПК выделенное слово можно открыть по кнопке «Значение» и увидеть карточку `ru.wikipedia.org` (загрузка, результат, `disambiguation`, «Не найдено», ошибка/офлайн, «Копировать», «Открыть в Википедии», закрытие по `Esc`/клику вне); `scripts/verify.ps1 -SkipAndroid` — PASS.
+- **Отложено в бэклог:** ручная UI-приёмка профилей (`ADR-012`, П1–П4) на ПК; полное удаление `bookmarks` (оставить только цитаты с якорями `TextQuoteSelector` на ПК и Android).
 
 ## Актуальные грабли / Окружение
 - Единая проверка: `powershell -ExecutionPolicy Bypass -File scripts\verify.ps1` (`-SkipAndroid`, `-SkipFrontendBuild`). Актуальные метрики прогонов — в поле «Последняя проверка» выше.

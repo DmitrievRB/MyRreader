@@ -2250,6 +2250,35 @@ export namespace models {
 		    return a;
 		}
 	}
+	
+	export class WordLookupResult {
+	    query: string;
+	    title: string;
+	    description: string;
+	    extract: string;
+	    type: string;
+	    url: string;
+	    source: string;
+	    cachedAt: string;
+	    fromCache: boolean;
+	
+	    static createFrom(source: any = {}) {
+	        return new WordLookupResult(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.query = source["query"];
+	        this.title = source["title"];
+	        this.description = source["description"];
+	        this.extract = source["extract"];
+	        this.type = source["type"];
+	        this.url = source["url"];
+	        this.source = source["source"];
+	        this.cachedAt = source["cachedAt"];
+	        this.fromCache = source["fromCache"];
+	    }
+	}
 
 }
 

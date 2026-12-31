@@ -164,6 +164,8 @@ export function ListQuotes(arg1:models.QuoteFilter):Promise<Array<models.Quote>>
 
 export function ListReflectionNotes(arg1:string):Promise<Array<models.ReflectionNote>>;
 
+export function LookupWord(arg1:string):Promise<models.WordLookupResult>;
+
 export function MergeReflectionClusters(arg1:number,arg2:Array<number>,arg3:string):Promise<models.ReflectionWorkspaceData>;
 
 export function MigrateGDriveLegacyToPublic():Promise<main.SyncProfileView>;
