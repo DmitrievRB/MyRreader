@@ -10,6 +10,9 @@ import com.myreader.app.data.repository.LibraryRepository
 import com.myreader.app.data.repository.QuotesRepository
 import com.myreader.app.data.storage.AppStorage
 import com.myreader.app.library.BookImporter
+import com.myreader.app.lookup.RoomWordLookupCacheStore
+import com.myreader.app.lookup.WikiLookupClient
+import com.myreader.app.lookup.WordLookupCacheStore
 import com.myreader.app.opds.OpdsClient
 import com.myreader.app.reader.BookSessionManager
 import com.myreader.app.sync.DriveCredentialStore
@@ -54,6 +57,8 @@ class AppContainer(
     val sessionManager: BookSessionManager = BookSessionManager(storage)
     val bookImporter: BookImporter = BookImporter(storage, repository, quotesRepository, languageRepository)
     val opdsClient: OpdsClient = OpdsClient(repository, storage, bookImporter)
+    val wordLookupCacheStore: WordLookupCacheStore = RoomWordLookupCacheStore(database.wordLookupCacheDao())
+    val wikiLookupClient: WikiLookupClient = WikiLookupClient(cacheStore = wordLookupCacheStore)
 
     val credentialStore: DriveCredentialStore = DriveCredentialStore(storage)
     val syncCredentialStore: SyncCredentialStore = SyncCredentialStore(

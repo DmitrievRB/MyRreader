@@ -81,7 +81,7 @@ class Migration3To4Test {
             MyReaderDatabase::class.java,
             dbName,
         )
-            .addMigrations(MyReaderDatabase.MIGRATION_3_4)
+            .addMigrations(*MyReaderDatabase.ALL_MIGRATIONS)
             .allowMainThreadQueries()
             .build()
 

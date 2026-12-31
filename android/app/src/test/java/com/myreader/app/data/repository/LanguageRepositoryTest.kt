@@ -539,7 +539,7 @@ class LanguageRepositoryTest {
         raw.close()
 
         val migrated = Room.databaseBuilder(context, MyReaderDatabase::class.java, dbFile.absolutePath)
-            .addMigrations(MyReaderDatabase.MIGRATION_1_2, MyReaderDatabase.MIGRATION_2_3, MyReaderDatabase.MIGRATION_3_4)
+            .addMigrations(*MyReaderDatabase.ALL_MIGRATIONS)
             .allowMainThreadQueries()
             .build()
         try {

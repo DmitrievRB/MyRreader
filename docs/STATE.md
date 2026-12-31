@@ -1,7 +1,7 @@
 # Текущее состояние проекта
 
-- **Ветка / Статус:** `main` / Завершены этапы **1–15E**, аудит **QA-0 → QA-7** (`release-1.2`), **`ADR-012`** (**П1–П4**), **`release-1.3`** и **Этап З1–З2** (кнопка «Значение» на ПК: бэкенд `ru.wikipedia.org` + SQLite v10 + UI карточки).
-- **Последняя проверка:** 2026-12-31 (Этап З2): `scripts/verify.ps1 -SkipAndroid` (`go vet` 0,3 с, `staticcheck` 0,4 с, `go test` 6,2 с — все пакеты PASS, `node --test` 50/50 0,7 с вкл. `quotePopover.test.mjs` и `wordMeaningCard.test.mjs`, `npm run build` 1,1 с — `72 modules`, `index` 371,17 кБ) — **PASS**.
+- **Ветка / Статус:** `main` / Завершены этапы **1–15E**, аудит **QA-0 → QA-7** (`release-1.2`), **`ADR-012`** (**П1–П4**), **`release-1.3`** и **Этап З1–З3** (кнопка «Значение»: бэкенд+UI на ПК и Android-клиент Википедии + Room v5).
+- **Последняя проверка:** 2026-12-31 (Этап З3): `.\gradlew.bat :app:testDebugUnitTest --no-daemon --max-workers=1` (`161/161` PASS, 41 с, вкл. `WikiLookupClientTest` 9/9 и `Migration4To5Test` 1/1; схема Room `5.json` экспортирована) — **PASS**.
 
 ## Завершённые этапы
 *(Детализация по каждому этапу вынесена в [CHANGELOG_STAGES.md](CHANGELOG_STAGES.md).)*
@@ -44,11 +44,12 @@
 | Релиз `release-1.3` | Публичный релиз ПК (`MyRreader-portable-windows-amd64.zip`, 13,84 МБ) + Android (`MyRreader-android-v1.3.0.apk`, 5,46 МБ, `versionCode=4`), включает семейные профили (`ADR-012` П1–П4) и очистку модалки Author.Today | Завершён |
 | Этап З1 | Бэкенд кнопки «Значение» на ПК: `internal/models/lookup.go`, миграция SQLite v10 (`word_lookup_cache`) + `lookup_repo.go`, клиент `internal/lookup/wiki.go` (`ru.wikipedia.org` summary + `en` `langlinks` + `list=search`, таймауты, TTL 30 дней, stale fallback), `app_lookup.go` (`LookupWord`) + `frontend/src/api.js` + `wailsjs` | Завершён |
 | Этап З2 | UI кнопки «Значение» и карточки на ПК: кнопка `📖 Значение` в `quotePopover.js` (скрыта при >120 символах), `wordMeaningCard.js` + `wordMeaningLogic.js` + CSS в теме читалки (`resolveBookThemeColors`), все состояния, «Копировать», `BrowserOpenURL`, `Esc`/клик вне, защита от устаревшего ответа в `readerView.js`, 6 новых JS-тестов (`50/50`) | Завершён |
+| Этап З3 | Android-клиент Википедии и Room v5: `WordLookupModels.kt`, `WordLookupCacheEntity` + `WordLookupCacheDao` + `MIGRATION_4_5` (`schemas/.../5.json`), `WikiLookupClient.kt` (`ru` REST summary + `en` `langlinks` + `ru` `list=search`, таймауты, TTL 30 дн. + stale fallback), `RoomWordLookupCacheStore`, `AppContainer`, 9 тестов `WikiLookupClientTest` + `Migration4To5Test` (`161/161`) | Завершён |
 
 ## Следующая задача в очереди
-- **Текущая задача:** **Этап З3 — Android клиент Википедии + Room кэш** (HTTP-клиент `ru.wikipedia.org` с `en` `langlinks` + `list=search` и таймаутами, миграция Room + `WordLookupCacheEntity`/`Dao` со схемой и Robolectric-тестом миграции, unit-тесты клиента; далее З4 — Android Compose UI).
-- **Файлы в фокусе:** `android/app/src/main/java/com/myreader/app/data/`, `android/app/src/main/java/com/myreader/app/reader/`, `android/app/build.gradle.kts`, `android/app/schemas/`.
-- **Критерий готовности:** В Android-клиенте реализован и покрыт unit/Robolectric-тестами клиент `ru.wikipedia.org` и Room-кэш `word_lookup_cache` (TTL 30 дней + stale fallback), `./gradlew :app:testDebugUnitTest --no-daemon --max-workers=1` — PASS.
+- **Текущая задача:** **Этап З4 — Android Compose UI кнопки «Значение» и карточки** (кнопка `📖 Значение` в панели выделения `SelectionActionBar` / `ReaderScreen.kt`, скрытие при >120 символах / пустой нормализации, Compose-карточка/BottomSheet в теме читалки со всеми состояниями `loading`/`result`/`disambiguation`/`fromCache`/`not_found`/`error`, действиями «Копировать», «Открыть в Википедии», «Повторить», защитой от устаревших ответов и тестами).
+- **Файлы в фокусе:** `android/app/src/main/java/com/myreader/app/reader/ReaderScreen.kt`, `android/app/src/main/java/com/myreader/app/reader/QuoteCaptureSheet.kt`, `android/app/src/main/java/com/myreader/app/reader/ReaderController.kt`, `android/app/src/main/java/com/myreader/app/lookup/WikiLookupClient.kt`.
+- **Критерий готовности:** В Android-читалке при выделении слова/короткой фразы доступна кнопка «Значение», открывается карточка с определением из Википедии / кэша (или экраном «не найдено» / ошибки сети), `./gradlew :app:testDebugUnitTest --no-daemon --max-workers=1` — PASS.
 - **Отложено в бэклог:** ручная UI-приёмка профилей (`ADR-012`, П1–П4) на ПК; полное удаление `bookmarks` (оставить только цитаты с якорями `TextQuoteSelector` на ПК и Android).
 
 ## Актуальные грабли / Окружение

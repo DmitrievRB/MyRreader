@@ -413,3 +413,24 @@ data class RemoteStateEntity(
     @ColumnInfo(name = "provider_id", defaultValue = "''") val providerId: String = "",
     @ColumnInfo(name = "synced_at", defaultValue = "0") val syncedAt: Long = 0L,
 )
+
+@Entity(tableName = "word_lookup_cache")
+data class WordLookupCacheEntity(
+    @PrimaryKey
+    @ColumnInfo(name = "query_norm")
+    val queryNorm: String,
+    @ColumnInfo(defaultValue = "''")
+    val title: String = "",
+    @ColumnInfo(defaultValue = "''")
+    val description: String = "",
+    @ColumnInfo(defaultValue = "''")
+    val extract: String = "",
+    @ColumnInfo(name = "page_type", defaultValue = "'standard'")
+    val pageType: String = "standard",
+    @ColumnInfo(defaultValue = "''")
+    val url: String = "",
+    @ColumnInfo(defaultValue = "'ru.wikipedia.org'")
+    val source: String = "ru.wikipedia.org",
+    @ColumnInfo(name = "cached_at", defaultValue = "''")
+    val cachedAt: String = "",
+)

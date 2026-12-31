@@ -586,3 +586,18 @@ interface RemoteStateDao {
     @Query("DELETE FROM remote_state WHERE transport_id = :transportId")
     suspend fun deleteByTransport(transportId: String)
 }
+
+@Dao
+interface WordLookupCacheDao {
+    @Query("SELECT * FROM word_lookup_cache WHERE query_norm = :queryNorm LIMIT 1")
+    suspend fun getByQueryNorm(queryNorm: String): WordLookupCacheEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(entry: WordLookupCacheEntity)
+
+    @Query("DELETE FROM word_lookup_cache WHERE query_norm = :queryNorm")
+    suspend fun deleteByQueryNorm(queryNorm: String)
+
+    @Query("DELETE FROM word_lookup_cache")
+    suspend fun clearAll()
+}

@@ -26,8 +26,9 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         VocabEventEntity::class,
         VocabSyncQueueEntity::class,
         RemoteStateEntity::class,
+        WordLookupCacheEntity::class,
     ],
-    version = 4,
+    version = 5,
     exportSchema = true,
 )
 abstract class MyReaderDatabase : RoomDatabase() {
@@ -39,6 +40,7 @@ abstract class MyReaderDatabase : RoomDatabase() {
     abstract fun quoteDao(): QuoteDao
     abstract fun languageDao(): LanguageDao
     abstract fun remoteStateDao(): RemoteStateDao
+    abstract fun wordLookupCacheDao(): WordLookupCacheDao
 
     companion object {
         const val DB_NAME = "library.db"
@@ -341,13 +343,40 @@ abstract class MyReaderDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `word_lookup_cache` (
+                        `query_norm` TEXT NOT NULL,
+                        `title` TEXT NOT NULL DEFAULT '',
+                        `description` TEXT NOT NULL DEFAULT '',
+                        `extract` TEXT NOT NULL DEFAULT '',
+                        `page_type` TEXT NOT NULL DEFAULT 'standard',
+                        `url` TEXT NOT NULL DEFAULT '',
+                        `source` TEXT NOT NULL DEFAULT 'ru.wikipedia.org',
+                        `cached_at` TEXT NOT NULL DEFAULT '',
+                        PRIMARY KEY(`query_norm`)
+                    )
+                    """.trimIndent()
+                )
+            }
+        }
+
+        val ALL_MIGRATIONS = arrayOf(
+            MIGRATION_1_2,
+            MIGRATION_2_3,
+            MIGRATION_3_4,
+            MIGRATION_4_5,
+        )
+
         fun build(context: Context): MyReaderDatabase {
             return Room.databaseBuilder(
                 context.applicationContext,
                 MyReaderDatabase::class.java,
                 DB_NAME,
             )
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                .addMigrations(*ALL_MIGRATIONS)
                 .setJournalMode(JournalMode.WRITE_AHEAD_LOGGING)
                 .build()
         }
