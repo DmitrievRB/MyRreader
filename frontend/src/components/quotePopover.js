@@ -1,4 +1,5 @@
 import { cleanTagDisplay, normalizeTagName } from '../textAnchor.js';
+import { normalizeLookupText } from './wordMeaningLogic.js';
 
 const ROLE_META = {
     yellow: { icon: '🟡', label: 'Цитата', title: 'Цитата / Контекст' },
@@ -13,6 +14,7 @@ export function createQuotePopover(containerEl, {
     onDeleteQuote,
     onSubmitTagAnchor,
     onCopyText,
+    onLookupWord,
     onClose,
 }) {
     const el = document.createElement('div');
@@ -158,6 +160,8 @@ export function createQuotePopover(containerEl, {
 
     function renderReasonStep() {
         el.className = 'quote-popover quote-popover--bar';
+        const lookupInfo = normalizeLookupText(draft?.text);
+        const canLookup = lookupInfo.valid && typeof onLookupWord === 'function';
         el.innerHTML = `
             <div class="qp-bar" role="toolbar" aria-label="Действия с выделением">
                 <button type="button" class="qp-reason-btn qp-reason-btn--yellow" data-pick-role="yellow" title="Цитата / Контекст">🟡 Цитата</button>
@@ -165,6 +169,11 @@ export function createQuotePopover(containerEl, {
                 <button type="button" class="qp-reason-btn qp-reason-btn--red" data-pick-role="red" title="Спорно / «Против»">🔴 Спорно</button>
                 <span class="qp-sep"></span>
                 <button type="button" class="qp-reason-btn qp-reason-btn--tag" data-pick-tag="1" title="Превратить выделение в тег-якорь">🏷️ В тег</button>
+                ${
+                    canLookup
+                        ? '<button type="button" class="qp-reason-btn qp-reason-btn--lookup" data-pick-lookup="1" title="Узнать значение в русской Википедии">📖 Значение</button>'
+                        : ''
+                }
                 <button type="button" class="qp-reason-btn qp-reason-btn--copy" data-pick-copy="1" title="Скопировать текст">📋 Копировать</button>
             </div>
         `;
@@ -189,6 +198,14 @@ export function createQuotePopover(containerEl, {
                     inp.select();
                 }
             }, 10);
+        });
+
+        el.querySelector('[data-pick-lookup]')?.addEventListener('click', () => {
+            const payload = draft ? { ...draft } : null;
+            close(false);
+            if (typeof onLookupWord === 'function' && payload?.text) {
+                onLookupWord(payload);
+            }
         });
 
         el.querySelector('[data-pick-copy]')?.addEventListener('click', () => {

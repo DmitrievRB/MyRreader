@@ -11,6 +11,7 @@ import {
 } from '../textAnchor.js';
 import { createQuotePopover } from './quotePopover.js';
 import { createVocabPopover } from './vocabPopover.js';
+import { createWordMeaningCard } from './wordMeaningCard.js';
 import { PaginatorEngine } from '../reader/PaginatorEngine.js';
 import { VocabExposureTracker } from '../reader/vocabExposureTracker.js';
 import { WordCheckWindowTracker, WORD_CHECK_MIN_ITEMS } from '../reader/wordCheckLogic.js';
@@ -197,6 +198,7 @@ export function renderReaderView(root, { onExit, showToast, applyAppearanceToDOM
         activeSelection: null,
         quotePopover: null,
         vocabPopover: null,
+        wordMeaningCard: null,
         wordCheckModal: null,
         wordCheckTracker: null,
         pendingExposureFlushes: [],
@@ -227,6 +229,7 @@ export function renderReaderView(root, { onExit, showToast, applyAppearanceToDOM
                 if (ctx.destroyed) return;
                 ctx.userHasNavigated = true;
                 ctx.vocabPopover?.close(false);
+                ctx.wordMeaningCard?.close(false);
                 syncVisibleVocab();
                 const pos = getCurrentPosition(ctx);
                 updateStatusBar(pos, ctx.currentChapter, toc, ctx);
@@ -234,6 +237,7 @@ export function renderReaderView(root, { onExit, showToast, applyAppearanceToDOM
             },
             onFootnoteClick: (noteId, clientX, clientY) => {
                 ctx.vocabPopover?.close(false);
+                ctx.wordMeaningCard?.close(false);
                 showFootnotePopoverAt(noteId, clientX, clientY);
             },
             onChapterEdge: (dir) => {
@@ -248,17 +252,20 @@ export function renderReaderView(root, { onExit, showToast, applyAppearanceToDOM
                 if (ctx.destroyed || !payload) return;
                 closeFootnote();
                 ctx.vocabPopover?.close(false);
+                ctx.wordMeaningCard?.close(false);
                 ctx.activeSelection = payload;
                 ctx.quotePopover?.openForSelection(payload);
             },
             onSelectionClear: () => {
                 ctx.activeSelection = null;
                 ctx.quotePopover?.close(false);
+                ctx.wordMeaningCard?.close(false);
             },
             onAnnotationClick: (ann, clientX, clientY) => {
                 if (ctx.destroyed || !ann) return;
                 closeFootnote();
                 ctx.vocabPopover?.close(false);
+                ctx.wordMeaningCard?.close(false);
                 ctx.activeSelection = null;
                 ctx.renderer?.clearSelection?.();
                 ctx.quotePopover?.openForAnnotation(ann, clientX, clientY);
@@ -269,6 +276,7 @@ export function renderReaderView(root, { onExit, showToast, applyAppearanceToDOM
                 ctx.activeSelection = null;
                 ctx.renderer?.clearSelection?.();
                 ctx.quotePopover?.close(false);
+                ctx.wordMeaningCard?.close(false);
                 ctx.vocabPopover?.open(hit.entry, clientX, clientY);
                 ctx.exposureTracker?.markHintUsed(hit.entry.entryId);
                 api.recordVocabEvent({
@@ -515,6 +523,7 @@ export function renderReaderView(root, { onExit, showToast, applyAppearanceToDOM
                 ctx.wordCheckTracker.markWindowShown(windowChapters);
                 ctx.vocabPopover?.close(false);
                 ctx.quotePopover?.close(false);
+                ctx.wordMeaningCard?.close(false);
                 closeFootnote();
                 modal.open(batch);
             } else {
@@ -527,17 +536,35 @@ export function renderReaderView(root, { onExit, showToast, applyAppearanceToDOM
         }
     }
 
+    async function copyTextToClipboard(text) {
+        try {
+            if (navigator.clipboard?.writeText) {
+                await navigator.clipboard.writeText(text);
+            }
+            showToast('Текст скопирован в буфер');
+        } catch (_) {
+            showToast('Не удалось скопировать текст', true);
+        }
+    }
+
+    ctx.wordMeaningCard = createWordMeaningCard(viewport.parentElement, {
+        lookupWord: (word) => api.lookupWord(word),
+        getBookSettings: () => state.settings,
+        onCopyText: copyTextToClipboard,
+        onOpenUrl: (url) => api.openExternalURL(url),
+        onClose: () => {
+            ctx.activeSelection = null;
+            ctx.renderer?.clearSelection?.();
+        },
+    });
+
     ctx.quotePopover = createQuotePopover(viewport.parentElement, {
         getAvailableTags: () => ctx.allTags || [],
-        onCopyText: async (text) => {
-            try {
-                if (navigator.clipboard?.writeText) {
-                    await navigator.clipboard.writeText(text);
-                }
-                showToast('Текст скопирован в буфер');
-            } catch (_) {
-                showToast('Не удалось скопировать текст', true);
-            }
+        onCopyText: copyTextToClipboard,
+        onLookupWord: (payload) => {
+            closeFootnote();
+            ctx.vocabPopover?.close(false);
+            ctx.wordMeaningCard?.openForSelection(payload);
         },
         onSubmitTagAnchor: async ({ name, excerpt }) => {
             const sel = ctx.activeSelection;
@@ -753,6 +780,7 @@ export function renderReaderView(root, { onExit, showToast, applyAppearanceToDOM
         ctx.exposureTracker?.flushAll(Date.now());
         ctx.vocabPopover?.close(false);
         ctx.quotePopover?.close(true);
+        ctx.wordMeaningCard?.close(false);
         const pos = getCurrentPosition(ctx);
         if (pos) {
             savePositionToBackend(book, pos);
@@ -864,6 +892,7 @@ export function renderReaderView(root, { onExit, showToast, applyAppearanceToDOM
         const token = ++ctx.loadToken;
         ctx.exposureTracker?.flushAll(Date.now());
         ctx.vocabPopover?.close(false);
+        ctx.wordMeaningCard?.close(false);
         closeFootnote();
 
         if (!ctx.chapterCache.has(clampedIdx) && loadingEl) {
@@ -1031,6 +1060,9 @@ export function renderReaderView(root, { onExit, showToast, applyAppearanceToDOM
         if (ctx.quotePopover?.isOpen() && !ctx.quotePopover.contains(e.target)) {
             ctx.quotePopover.close(false);
         }
+        if (ctx.wordMeaningCard?.isOpen() && !ctx.wordMeaningCard.contains(e.target)) {
+            ctx.wordMeaningCard.close(false);
+        }
         ctx.renderer?.onPointerDown(e);
     };
     const onPointerMove = (e) => ctx.renderer?.onPointerMove(e);
@@ -1043,6 +1075,9 @@ export function renderReaderView(root, { onExit, showToast, applyAppearanceToDOM
     const onWheel = (e) => {
         if (ctx.quotePopover?.isOpen()) {
             ctx.quotePopover.close(true);
+        }
+        if (ctx.wordMeaningCard?.isOpen()) {
+            ctx.wordMeaningCard.close(false);
         }
         ctx.renderer?.onWheel(e);
     };
@@ -1065,6 +1100,9 @@ export function renderReaderView(root, { onExit, showToast, applyAppearanceToDOM
         if (ctx.quotePopover?.isOpen() && !ctx.quotePopover.contains(e.target) && !(ctx.quotePopover.el && path.includes(ctx.quotePopover.el)) && e.target !== canvas) {
             ctx.quotePopover.close(true);
         }
+        if (ctx.wordMeaningCard?.isOpen() && !ctx.wordMeaningCard.contains(e.target) && !(ctx.wordMeaningCard.el && path.includes(ctx.wordMeaningCard.el)) && e.target !== canvas) {
+            ctx.wordMeaningCard.close(true);
+        }
     };
     document.addEventListener('click', onDocumentClick);
 
@@ -1076,6 +1114,7 @@ export function renderReaderView(root, { onExit, showToast, applyAppearanceToDOM
 
         if (e.code === 'Escape') {
             if (ctx.wordCheckModal?.handleEscape()) return;
+            if (ctx.wordMeaningCard?.isOpen()) { ctx.wordMeaningCard.close(true); return; }
             if (ctx.vocabPopover?.isOpen()) { ctx.vocabPopover.close(false); return; }
             if (ctx.quotePopover?.isOpen()) { ctx.quotePopover.close(true); return; }
             if (!footnotePopover.hidden) { closeFootnote(); return; }
@@ -1140,6 +1179,7 @@ export function renderReaderView(root, { onExit, showToast, applyAppearanceToDOM
         ctx.theme = resolveReaderTheme(state.settings);
         ctx.paginator.invalidateCache();
         ctx.renderer?.setTheme(ctx.theme);
+        ctx.wordMeaningCard?.refreshTheme?.();
 
         if (!relayout) {
             ctx.pendingAnchorOnRelayout = null;
@@ -1278,6 +1318,7 @@ export function renderReaderView(root, { onExit, showToast, applyAppearanceToDOM
         ctx.wordCheckModal?.destroy();
         ctx.vocabPopover?.destroy();
         ctx.quotePopover?.destroy();
+        ctx.wordMeaningCard?.destroy();
         ctx.renderer?.destroy();
         ctx.paginator?.destroy();
     };

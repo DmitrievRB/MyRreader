@@ -268,3 +268,48 @@ test('vocabPopover stops click propagation to document', () => {
     assert.equal(docClicks, 0);
     assert.equal(pop.isOpen(), true);
 });
+
+test('quotePopover renders 📖 Значение for <= 120 chars and hides it for > 120 chars', () => {
+    const { doc, body } = installMiniDom();
+    const container = doc.createElement('div');
+    body.appendChild(container);
+
+    let lookupPayloads = [];
+    let closedByOnClose = 0;
+    const popover = createQuotePopover(container, {
+        getAvailableTags: () => [],
+        onSubmitQuote: async () => {},
+        onUpdateQuote: async () => {},
+        onDeleteQuote: async () => {},
+        onSubmitTagAnchor: async () => {},
+        onCopyText: () => {},
+        onLookupWord: (payload) => lookupPayloads.push(payload),
+        onClose: () => {
+            closedByOnClose++;
+        },
+    });
+
+    const shortSelection = {
+        text: '«Агорафобия»',
+        clientRect: { left: 100, top: 100, right: 200, bottom: 120, width: 100, height: 20 },
+    };
+    popover.openForSelection(shortSelection);
+    const lookupBtn = popover.el.querySelector('[data-pick-lookup]');
+    const copyBtn = popover.el.querySelector('[data-pick-copy]');
+    assert.ok(lookupBtn, 'expected 📖 Значение button for short selection');
+    assert.ok(copyBtn, 'expected 📋 Копировать button');
+
+    lookupBtn.dispatchEvent(new MiniEvent('click', lookupBtn));
+    assert.equal(lookupPayloads.length, 1);
+    assert.equal(lookupPayloads[0].text, '«Агорафобия»');
+    assert.equal(popover.isOpen(), false);
+    assert.equal(closedByOnClose, 0);
+
+    const longText = 'а'.repeat(121);
+    popover.openForSelection({
+        text: longText,
+        clientRect: { left: 100, top: 100, right: 200, bottom: 120, width: 100, height: 20 },
+    });
+    assert.equal(popover.el.querySelector('[data-pick-lookup]'), null, 'expected 📖 Значение to be hidden for > 120 chars');
+    assert.ok(popover.el.querySelector('[data-pick-copy]'), 'copy button must still be visible for long selections');
+});

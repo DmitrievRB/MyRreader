@@ -1,42 +1,39 @@
 # Notebook Sync — Источник (MyRreader)
 
-- **Обновлено:** 2026-12-31 10:32
+- **Обновлено:** 2026-12-31 10:35
 - **Ветка:** `main`
-- **Последний коммит:** `dac9696` (2026-12-28 — release: подготовить релиз 1.3 (семейные профили ПК + Android v1.3.0))
+- **Последний коммит:** `29f929c` (2026-12-31 — feat(lookup): stage Z1 - Russian Wikipedia lookup backend, SQLite v10 cache, Wails API)
 
 ## 1. Краткий статус этапов и активный шаг
-- **Статус:** `main` / Завершены этапы **1–15E**, аудит **QA-0 → QA-7** (`release-1.2`), **`ADR-012`** (**П1–П4**), **`release-1.3`** и **Этап З1** (кнопка «Значение»: бэкенд `ru.wikipedia.org` + SQLite v10 + Wails API).
-- **Последняя проверка:** 2026-12-31 (Этап З1): `scripts/verify.ps1 -SkipAndroid` (`go vet` 0,3 с, `staticcheck` 1,0 с, `go test` 6,1 с — все пакеты PASS вкл. `internal/db` v10, `internal/lookup` и `app_lookup_test`, `node --test` 44/44 0,6 с, `npm run build` 1,0 с — `70 modules`, `index` 361,88 кБ) — **PASS**.
+- **Статус:** `main` / Завершены этапы **1–15E**, аудит **QA-0 → QA-7** (`release-1.2`), **`ADR-012`** (**П1–П4**), **`release-1.3`** и **Этап З1–З2** (кнопка «Значение» на ПК: бэкенд `ru.wikipedia.org` + SQLite v10 + UI карточки).
+- **Последняя проверка:** 2026-12-31 (Этап З2): `scripts/verify.ps1 -SkipAndroid` (`go vet` 0,3 с, `staticcheck` 0,4 с, `go test` 6,2 с — все пакеты PASS, `node --test` 50/50 0,7 с вкл. `quotePopover.test.mjs` и `wordMeaningCard.test.mjs`, `npm run build` 1,1 с — `72 modules`, `index` 371,17 кБ) — **PASS**.
 
 | Этап | Кратко | Статус |
 |---|---|---|
-| Ранние (31) | См. подробную историю в `docs/CHANGELOG_STAGES.md` | Завершены |
-| Этап П3 | Wails API профилей (`ADR-012`): `app_profiles.go` (CRUD + защита активного/последнего), `SwitchProfile` (winstate + остановка синков/LAN + WAL + перезапуск `--profile`), `ShareBookToProfile` (копия + дедупликация MD5/SHA-256), тесты | Завершён |
+| Ранние (32) | См. подробную историю в `docs/CHANGELOG_STAGES.md` | Завершены |
 | Этап П4 | UI профилей (`ADR-012`): обёртки `wailsjs`/`api.js`, компактный переключатель в шапке (`ADR-007`), ленивая модалка управления (`profilesModal.js`, `index` 363,64 кБ), «Поделиться в профиль» (`ShareBookToProfile`) в `libraryBookModal.js`, тесты `profileLogic.test.mjs` | Завершён |
 | Релиз `release-1.3` | Публичный релиз ПК (`MyRreader-portable-windows-amd64.zip`, 13,84 МБ) + Android (`MyRreader-android-v1.3.0.apk`, 5,46 МБ, `versionCode=4`), включает семейные профили (`ADR-012` П1–П4) и очистку модалки Author.Today | Завершён |
 | Этап З1 | Бэкенд кнопки «Значение» на ПК: `internal/models/lookup.go`, миграция SQLite v10 (`word_lookup_cache`) + `lookup_repo.go`, клиент `internal/lookup/wiki.go` (`ru.wikipedia.org` summary + `en` `langlinks` + `list=search`, таймауты, TTL 30 дней, stale fallback), `app_lookup.go` (`LookupWord`) + `frontend/src/api.js` + `wailsjs` | Завершён |
+| Этап З2 | UI кнопки «Значение» и карточки на ПК: кнопка `📖 Значение` в `quotePopover.js` (скрыта при >120 символах), `wordMeaningCard.js` + `wordMeaningLogic.js` + CSS в теме читалки (`resolveBookThemeColors`), все состояния, «Копировать», `BrowserOpenURL`, `Esc`/клик вне, защита от устаревшего ответа в `readerView.js`, 6 новых JS-тестов (`50/50`) | Завершён |
 
 ## 2. Изменённые файлы и последние коммиты
 ### Рабочее дерево (`git status --short`, без `data/`)
 ```text
- M app.go
+ M docs/CHANGELOG_STAGES.md
  M docs/STATE.md
- M frontend/src/api.js
- M frontend/wailsjs/go/main/App.d.ts
- M frontend/wailsjs/go/main/App.js
- M frontend/wailsjs/go/models.ts
- M internal/db/db.go
+ M frontend/src/components/quotePopover.js
+ M frontend/src/components/quotePopover.test.mjs
+ M frontend/src/components/readerView.js
+ M frontend/src/styles/reader.css
  M internal/db/repository.go
-?? app_lookup.go
-?? app_lookup_test.go
 ?? app_relocate_test.go
-?? internal/db/lookup_repo.go
-?? internal/db/lookup_test.go
-?? internal/lookup/
-?? internal/models/lookup.go
+?? frontend/src/components/wordMeaningCard.js
+?? frontend/src/components/wordMeaningCard.test.mjs
+?? frontend/src/components/wordMeaningLogic.js
 ```
 
 ### Последние 5 коммитов
+- `29f929c` (2026-12-31) feat(lookup): stage Z1 - Russian Wikipedia lookup backend, SQLite v10 cache, Wails API
 - `dac9696` (2026-12-28) release: подготовить релиз 1.3 (семейные профили ПК + Android v1.3.0)
 - `5fa2664` (2026-12-28) refactor: удалить поиск на Флибусте из контекстного меню и модалки Author.Today
 - `0482c09` (2026-12-28) docs: обновить README.md с иллюстрациями модулей и скриншотами ПК и Android
@@ -46,24 +43,24 @@
 ```text
 README.md                                   | 297 ++++++++++++++++++---
 android/app/build.gradle.kts                |   4 +-
+app.go                                      |  47 +++-
+app_lookup.go                               |  24 ++
+app_lookup_test.go                          |  67 +++++
 docs/CHANGELOG_STAGES.md                    |   2 +-
-docs/NOTEBOOK_SYNC.md                       |  38 ++-
-docs/STATE.md                               |   5 +-
+docs/NOTEBOOK_SYNC.md                       |  60 ++++-
+docs/STATE.md                               |  14 +-
 docs/images/ecosystem_pc_android.png        | Bin 0 -> 1222883 bytes
 docs/images/english_in_context_showcase.png | Bin 0 -> 1009835 bytes
 docs/images/hero_banner.png                 | Bin 0 -> 1892946 bytes
 docs/images/profiles_home_station.png       | Bin 0 -> 847308 bytes
 docs/images/quotes_pipeline.png             | Bin 0 -> 1142289 bytes
 docs/images/sync_architecture.png           | Bin 0 -> 1351297 bytes
-frontend/src/components/authorTodayPanel.js |  52 +---
-frontend/src/components/libraryView.js      |  28 +-
-frontend/src/components/opdsView.js         | 386 ----------------------------
-frontend/src/styles/library.css             |  27 --
-... и ещё 1
+frontend/src/api.js                         |   2 +
+... и ещё 14
 ```
 
 ## 3. Файлы в фокусе и критичные инварианты
-- **Файлы в фокусе:** `frontend/src/components/quotePopover.js`, `frontend/src/components/wordMeaningCard.js`, `frontend/src/components/readerView.js`, `frontend/src/api.js`.
+- **Файлы в фокусе:** `android/app/src/main/java/com/myreader/app/data/`, `android/app/src/main/java/com/myreader/app/reader/`, `android/app/build.gradle.kts`, `android/app/schemas/`.
 
 ### Инварианты и запреты (из `GEMINI.md`)
 - Никакого CGO: только `modernc.org/sqlite` (имя драйвера `"sqlite"`).
@@ -90,7 +87,7 @@ frontend/src/styles/library.css             |  27 --
 - **ADR-012** (Домашняя станция с профилями и мультипрофильный LAN): Изоляция профилей по папкам `data/profiles/<id>/` + общий кэш `data/shared/` (`fonts`, `layers`, `directsync` TLS + `directsync_secrets.dpapi`); переключение через перезапуск `--profile`; мультипрофильный LAN-хаб без изменений Android; без PIN.
 
 ## 4. Следующий шаг / открытые вопросы
-- **Критерий готовности:** В читалке ПК выделенное слово можно открыть по кнопке «Значение» и увидеть карточку `ru.wikipedia.org` (загрузка, результат, `disambiguation`, «Не найдено», ошибка/офлайн, «Копировать», «Открыть в Википедии», закрытие по `Esc`/клику вне); `scripts/verify.ps1 -SkipAndroid` — PASS.
+- **Критерий готовности:** В Android-клиенте реализован и покрыт unit/Robolectric-тестами клиент `ru.wikipedia.org` и Room-кэш `word_lookup_cache` (TTL 30 дней + stale fallback), `./gradlew :app:testDebugUnitTest --no-daemon --max-workers=1` — PASS.
 
 ### Открытые вопросы и актуальные ограничения
 - Пост-аудит завершён (19.12): мусор удалён, закрыта утечка Basic Auth OPDS (ПК + Android), добавлен `scripts/verify.ps1` с `staticcheck` (исправлены `SA4011` в `lmstudio_ensure.go` и 2 `U1000`), обновлены `README.md`, `frontend/jsconfig.json`, golden-тесты Go ↔ Kotlin, `app.go` разрезан на 6 файлов, текстуры ПК (13,37 → 2,51 МБ) и 2 тяжёлых Android-ресурса (1,55 → 0,17 МБ) пережаты в WebP. На решение пользователя: ручная чистка `data/backups_*`.
